@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -111,6 +111,30 @@
 
     .back-link:hover { color: var(--accent-color); }
 
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lang-link {
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .lang-link:hover {
+      color: var(--accent-color);
+    }
+
+    .lang-switch {
+      color: var(--text-sub);
+    }
+
+    .lang-current {
+      color: var(--text-main);
+    }
+
     .theme-toggle {
       background: none;
       border: 1px solid var(--border-color);
@@ -208,7 +232,7 @@
       background-color: var(--box-bg);
     }
 
-    .quote-block p { text-indent: 1.2em; margin: 0 0 1em 0; }
+    .quote-block p { text-indent: 0em; margin: 0 0 1em 0; }
     .quote-block p:last-child { margin-bottom: 0; }
 
     .nav-bottom {
@@ -281,10 +305,7 @@
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
-      <a href="./" class="back-link">← Physika Index</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">☾ Dark</button>
-    </div>
+    <div class="top-bar"> <a href="./" class="back-link">← Physika Index</a> <div class="top-controls"> <span class="lang-switch"> <span class="lang-current">English</span> / <a href="./ja/chapter1.html" class="lang-link">日本語</a> </span><button class="theme-toggle" id="themeToggle" aria-label="Toggle Light Mode">☀ Light</button></div></div>
 
     <header>
       <p class="series-title">Physika of Numbers as Tones — 数と音の自然学</p>
@@ -1273,16 +1294,12 @@
       toggleBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
     }
 
-    if (savedTheme) {
-      root.setAttribute('data-theme', savedTheme);
-      updateButton(savedTheme === 'dark');
-    } else {
-      updateButton(window.matchMedia('(prefers-color-scheme: dark)').matches);
-    }
+    const initialTheme = savedTheme || 'dark';
+    root.setAttribute('data-theme', initialTheme);
+    updateButton(initialTheme === 'dark');
 
     toggleBtn.addEventListener('click', () => {
-      const currentDark = root.getAttribute('data-theme') === 'dark' ||
-        (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const currentDark = root.getAttribute('data-theme') === 'dark';
       const nextTheme = currentDark ? 'light' : 'dark';
       root.setAttribute('data-theme', nextTheme);
       localStorage.setItem('theme', nextTheme);
