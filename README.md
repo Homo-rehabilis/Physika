@@ -6,9 +6,6 @@
 > — *Lüshi Chunqiu* (*Master Lü's Spring and Autumn Annals*), “Dayue” (“Great Music”) / 『呂氏春秋』「大樂」
 
 ---
-
-## English
-
 **Physika of Numbers as Tones** is an interdisciplinary inquiry into the mathematical, physical, and philosophical foundations of Just Intonation, harmonic proportions, and musical cosmology. Bridging ancient Greek harmonic theory (Pythagoras, Philolaus, Archytas), projective geometry, and structural anthropology (Claude Lévi-Strauss), this work formulates **Universal Harmonic Proportions**—an autonomous algorithm through which irrational discontinuities undergo dimensional phase transitions into higher-order natural ratios.
 
 ### Web Publication
@@ -26,9 +23,6 @@ A Japanese Naturalist. Director of the small-scale publishing house *"Aratama No
 Portal: [https://github.io](https://github.io)
 
 ---
-
-## 日本語
-
 『**数と音の自然学**』（*Physika of Numbers as Tones*）は、純正律・調和比例・音楽宇宙論の数理的・物理学的・哲学的基盤を探求する論考です。ピュタゴラス、フィロラオス、アルキタスら古代ギリシアの調和理論から、射影幾何学、クロード・レヴィ＝ストロースの構造人類学までを架橋し、低次の整数比に潜む無比数（断絶）が次元の跳躍と役割の置換を経て高次の自然な整数比へと相転移する自己生成的アルゴリズム「**普遍的調和比例**」を定式化します。
 
 ### 公開ページ
