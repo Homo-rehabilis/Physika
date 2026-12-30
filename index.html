@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -257,7 +257,7 @@
         <span class="lang-switch">
           <span class="lang-current">English</span> / <a href="./ja/index.html" class="lang-link">日本語</a>
         </span>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">☾ Dark</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Light Mode">☀ Light</button>
       </div>
     </div>
 
@@ -308,16 +308,12 @@
       toggleBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
     }
 
-    if (savedTheme) {
-      root.setAttribute('data-theme', savedTheme);
-      updateButton(savedTheme === 'dark');
-    } else {
-      updateButton(window.matchMedia('(prefers-color-scheme: dark)').matches);
-    }
+    const initialTheme = savedTheme || 'dark';
+    root.setAttribute('data-theme', initialTheme);
+    updateButton(initialTheme === 'dark');
 
     toggleBtn.addEventListener('click', () => {
-      const currentDark = root.getAttribute('data-theme') === 'dark' ||
-        (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const currentDark = root.getAttribute('data-theme') === 'dark';
       const nextTheme = currentDark ? 'light' : 'dark';
       root.setAttribute('data-theme', nextTheme);
       localStorage.setItem('theme', nextTheme);
