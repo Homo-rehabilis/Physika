@@ -76,14 +76,28 @@
       font-size: 0.85rem;
     }
 
-    .back-link {
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-link, .lang-link {
       color: var(--text-sub);
       text-decoration: none;
       transition: color 0.2s ease;
     }
 
-    .back-link:hover {
+    .back-link:hover, .lang-link:hover {
       color: var(--accent-color);
+    }
+
+    .lang-switch {
+      color: var(--text-sub);
+    }
+
+    .lang-current {
+      color: var(--text-main);
     }
 
     .theme-toggle {
@@ -197,7 +211,12 @@
   <div class="container">
     <div class="top-bar">
       <a href="https://homo-rehabilis.github.io" class="back-link">← トップへ戻る</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">☾ Dark</button>
+      <div class="top-controls">
+        <span class="lang-switch">
+          <a href="../index.html" class="lang-link">English</a> / <span class="lang-current">日本語</span>
+        </span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">☾ Dark</button>
+      </div>
     </div>
 
     <header>
