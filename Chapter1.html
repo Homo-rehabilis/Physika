@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: Definition of Universal Harmonic Proportions — Physika of Numbers as Tones</title>
+  <script>
+    (function() {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = [
+        'https://fonts.',
+        'googleapis.',
+        'com/css2?family=EB+Garamond:ital,wght@0,400;1,400',
+        '&family=Montserrat:wght@400',
+        '&family=Zen+Kaku+Gothic+Antique:wght@400',
+        '&family=Zen+Old+Mincho:wght@400;600',
+        '&display=swap'
+      ].join('');
+      document.head.appendChild(link);
+
+      const katexCss = document.createElement('link');
+      katexCss.rel = 'stylesheet';
+      katexCss.href = ['https://cdn.js', 'delivr.net/npm/katex@0.16.11/dist/katex.min.css'].join('');
+      document.head.appendChild(katexCss);
+
+      const s1 = document.createElement('script');
+      s1.src = ['https://cdn.js', 'delivr.net/npm/katex@0.16.11/dist/katex.min.js'].join('');
+      s1.onload = function() {
+        const s2 = document.createElement('script');
+        s2.src = ['https://cdn.js', 'delivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'].join('');
+        s2.onload = function() {
+          renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+          });
+        };
+        document.head.appendChild(s2);
+      };
+      document.head.appendChild(s1);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-main: #000000;
+      --text-sub: rgba(0, 0, 0, 0.65);
+      --accent-color: #bf8b38;
+      --border-color: rgba(0, 0, 0, 0.16);
+      --hover-bg: rgba(191, 139, 56, 0.06);
+      --box-bg: rgba(0, 0, 0, 0.03);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-color: #211e19;
+        --text-main: #f2efe9;
+        --text-sub: rgba(242, 239, 233, 0.68);
+        --accent-color: #d4a04b;
+        --border-color: rgba(242, 239, 233, 0.18);
+        --hover-bg: rgba(212, 160, 75, 0.08);
+        --box-bg: rgba(255, 255, 255, 0.04);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-color: #211e19;
+      --text-main: #f2efe9;
+      --text-sub: rgba(242, 239, 233, 0.68);
+      --accent-color: #d4a04b;
+      --border-color: rgba(242, 239, 233, 0.18);
+      --hover-bg: rgba(212, 160, 75, 0.08);
+      --box-bg: rgba(255, 255, 255, 0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: "EB Garamond", "Zen Old Mincho", serif;
+      line-height: 1.85;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 120px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      font-family: "Montserrat", "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .back-link {
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover { color: var(--accent-color); }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .series-title { font-size: 0.95rem; color: var(--text-sub); margin: 0 0 8px 0; }
+    .series-gr { font-family: "EB Garamond", serif; font-style: italic; font-size: 0.98rem; color: var(--text-sub); margin: 0 0 16px 0; }
+    .epigraph { font-size: 0.95rem; color: var(--text-sub); border-left: 2px solid var(--accent-color); padding: 8px 16px; margin: 0 0 28px 0; background-color: var(--hover-bg); }
+    h1 { font-size: 1.95rem; font-weight: 400; letter-spacing: 0.02em; margin: 0; line-height: 1.35; }
+
+    .chapter-toc {
+      background-color: var(--box-bg);
+      border: 1px solid var(--border-color);
+      padding: 24px 28px;
+      margin-bottom: 56px;
+      border-radius: 2px;
+    }
+
+    .chapter-toc-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+      margin: 0 0 14px 0;
+    }
+
+    .chapter-toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+    }
+
+    @media (max-width: 600px) { .chapter-toc ul { grid-template-columns: 1fr; } }
+
+    .chapter-toc a { font-size: 0.95rem; color: var(--text-main); text-decoration: none; }
+    .chapter-toc a:hover { color: var(--accent-color); }
+
+    article section { margin-bottom: 64px; }
+    article h2 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin: 0 0 24px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 32px;
+    }
+
+    article p { font-size: 1.08rem; margin: 0 0 1.4em 0; text-indent: 1.2em; }
+
+    .math-block {
+      background-color: var(--box-bg);
+      border-left: 2px solid var(--accent-color);
+      padding: 16px 24px;
+      margin: 24px 0;
+      font-size: 1.04rem;
+      line-height: 1.95;
+      overflow-x: auto;
+    }
+
+    .math-center {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 1.12rem;
+      overflow-x: auto;
+    }
+
+    .quote-block {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      border-left: 2px solid var(--border-color);
+      padding: 12px 20px;
+      margin: 24px 0;
+      background-color: var(--box-bg);
+    }
+
+    .quote-block p { text-indent: 1.2em; margin: 0 0 1em 0; }
+    .quote-block p:last-child { margin-bottom: 0; }
+
+    .nav-bottom {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      font-family: "Montserrat", "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .nav-bottom a { color: var(--text-main); text-decoration: none; }
+    .nav-bottom a:hover { color: var(--accent-color); }
+    .doi-meta {
+      margin-top: 16px;
+      font-family: "Montserrat", "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .doi-meta a {
+      color: var(--accent-color);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .doi-meta a:hover {
+      border-bottom-color: var(--accent-color);
+    }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .author-label {
+      font-family: "Montserrat", "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 6px 0;
+    }
+
+    .author-name {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin: 0 0 12px 0;
+    }
+
+    .author-bio {
+      font-family: "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.86rem;
+      margin: 0;
+      line-height: 1.85;
+    }
+
+    .copyright {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin: 24px 0 0 0;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="./" class="back-link">← Physika Index</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">☾ Dark</button>
+    </div>
+
+    <header>
+      <p class="series-title">Physika of Numbers as Tones — 数と音の自然学</p>
+      <p class="series-gr">Περὶ φυσικῶν τῶν ἀριθμῶν ὡς τόνων</p>
+      <blockquote class="epigraph">“The origin of music lies far back; it arises from measure and is rooted in the Great One.” — <em>Lüshi Chunqiu</em>, “Great Music” (<em>Dayue</em>)</blockquote>
+      <h1>Chapter 1: Definition of Universal Harmonic Proportions</h1>
+      <p class="doi-meta">DOI: <a href="https://doi.org" target="_blank" rel="noopener">10.5281/zenodo.25791652</a></p>
+    </header>
+
+    <nav class="chapter-toc" aria-label="Chapter Contents">
+      <p class="chapter-toc-title">Contents</p>
+      <ul>
+        <li><a href="#sec1">§1 Classical Harmonic Proportions</a></li>
+        <li><a href="#sec2">§2 Just Intonation and Numbers as Elements of Tones</a></li>
+        <li><a href="#sec3">§3 The Co-existing String</a></li>
+        <li><a href="#sec4">§4 The Second Pythagorean Number Space</a></li>
+        <li><a href="#sec5">§5 The Diagonal of a Square</a></li>
+        <li><a href="#sec6">§6 Universal Harmonic Proportions</a></li>
+        <li><a href="#sec7">§7 Mathematical Verification of the Minimal Path</a></li>
+        <li><a href="#sec8">§8 Doubling the Cube</a></li>
+        <li><a href="#sec9">§9 The Savage Mind</a></li>
+      </ul>
+    </nav>
+
+    <article>
+      <section id="sec1">
+        <h2>§1 Classical Harmonic Proportions</h2>
+        <p>The treatise <em>De institutione musica</em> by the ancient Roman philosopher Boethius is said to be a transmission and Latin translation of ancient Greek music theory. According to this work, a proportion such as “$3:4:6$”—in which the ratio of the difference between the first and second terms to the difference between the second and third terms equals the ratio of the first term to the third term—is called a “Harmonic Proportion” (<em>Proportiones harmonicae</em>).</p>
+
+        <div class="math-block">
+          1st &nbsp; 2nd &nbsp; 3rd<br>
+          $3 : 4 : 6$<br>
+          $(4 - 3) : (6 - 4) = 1 : 2 = 3 : 6$
+        </div>
+
+        <p>Letting the first term be $a$, the second term be $b$, and the third term be $c$, the defining equation of harmonic proportion is:</p>
+
+        <div class="math-block">
+          $(b - a) : (c - b) = a : c$
+        </div>
+
+        <p>Here, setting $a=2, b=3, c=6$, we obtain:</p>
+
+        <div class="math-block">
+          $(3 - 2) : (6 - 3) = 1 : 3 = 2 : 6$
+        </div>
+
+        <p>which shows that $2:3:6$ is also a harmonic proportion.</p>
+        <p>In the foundational harmonic proportion $3:4:6$, $4:3$ is the “Perfect 4th,” $3:2$ ($=6:4$) is the “Perfect 5th,” and $2:1$ ($=6:3$) is the “Octave,” forming as a whole the relation “Perfect 4th + Perfect 5th = Octave.”</p>
+        <p>In music theory, the term “Perfect” signifies that when two tones are sounded simultaneously, interference is minimal and the resonance is stable; in actual physical phenomena as well, the smaller the whole-number ratio, the more tightly the waveforms drawn by the two tones overlap.</p>
+        <p>Because the sum of intervals is obtained by multiplying the fractions of the second terms when the first term is taken as $1$, we have:</p>
+
+        <div class="math-block">
+          Perfect 4th + Perfect 5th = Octave<br>
+          Perfect 4th: $4:3 = 1 : \frac{3}{4}$<br>
+          Perfect 5th: $3:2 = 1 : \frac{2}{3}$<br>
+          Octave: $2:1 = 1 : \frac{1}{2}$<br>
+          $\frac{3}{4} \times \frac{2}{3} = \frac{6}{12} = \frac{1}{2}$
+        </div>
+
+        <p>Let us call the harmonic proportions $3:4:6$ and $2:3:6$ thus defined “Classical Harmonic Proportions.”</p>
+        <p>The discovery of these relationships between intervals and numerical ratios—that the octave is $2:1$ and the perfect 5th is $3:2$—is attributed to the ancient Greek philosopher Pythagoras (Πυθαγόρας, c. 570–496 BCE). For him and his disciples, Number (<em>Arithmos</em> / Ἀριθμός) was not mere quantity, but the origin of all things.</p>
+        <p>Observing the tones produced by a vibrating string, he discovered that halving the length of a string sounding a given tone ($A_1$) produces a tone one octave higher ($A_2$) that is most consonant with the original tone ($A_1$), while reducing its length to $2/3$ produces another tone ($E_1$) that is likewise consonant with the original tone ($A_1$). In Western music theory, “consonance” denotes agreement, harmony, and resonance, and tones standing in a consonant relation to one another are called “consonances.”</p>
+        <p>The concept of “harmonic proportion” described thus far has its foundation in “Fragment B6,” left by the philosopher Philolaus (Φιλόλαος, c. 470–390 BCE), a disciple of Pythagoras. Let us translate its full text here.</p>
+
+        <div class="quote-block">
+          <p>“Concerning <em>physis</em> [nature, φύσιος] and <em>harmonia</em> [harmony, ἁρμονίας], the matter stands thus: the <em>estō</em> [being/essence, ἐστὼ] of things is <em>aidios</em> [unceasing, ἀίδιος: duration], and <em>physis</em> [nature] itself is likewise so. For they admit of <em>theion</em> [universal, θείον] <em>gnōsis</em> [knowledge, γνῶσιν], and not that of <em>anthrōpina</em> [human, ἀνθρωπίνην: the closed cognitive state of human society].</p>
+          <p>Except for this [recognition]: that it would have been impossible for any of the things that now exist and are known by us to have come into being, had there not pre-existed the <em>estō</em> [essence] of the things from which the <em>kosmos</em> [world, κόσμος] was composed—namely, both the <em>apeira</em> [unlimiteds, ἀπείρων] and the <em>perainonta</em> [limiters, περαινόντων].”</p>
+        </div>
+        <p><em>Aidios</em> (ἀίδιος) is customarily translated as “eternal.” Here, however, in order to express accurately the literal sense of “that which is unceasing,” I have used Henri-Louis Bergson’s philosophical term “duration” (<em>durée</em>), which signifies “that which is immediately given to consciousness” or “essential time.” Similarly, although the standard translation of <em>theion</em> (θείον) is “divine,” to avoid its being taken in a purely religious sense, I have chosen “the universal” as a deeper epistemological rendering.</p>
+        <p>The phrase expressed through an extraordinarily intricate syntax—“it would have been impossible for any of the things that now exist and are known by us to have come into being”—signifies the “inseparability of measurement and state.” Here Philolaus states that “harmony” arises for the first time when “the unlimited” (<em>apeiron</em> ἄπειρον: the infinite and indeterminate) is bound together with “the limiter” (<em>perainon</em> περαῖνον: limitation, number).</p>
+
+        <div class="quote-block">
+          <p>“Now, since these <em>archai</em> [principles, ἀρχαὶ] existed neither as <em>homoiai</em> [like in kind, ὁμοῖαι] nor as <em>homophyloi</em> [of the same tribe, ὁμόφυλοι], it would have been utterly impossible for them to be ordered into a cosmos if <em>harmonia</em> [harmony] had not supervened—in whatever manner it came to be.</p>
+          <p>For things that were alike and of the same kind had no need of <em>harmonia</em> [harmony]; whereas things that were <em>anomoia</em> [unlike, ἀνόμοια], <em>allophyla</em> [of different tribes, ἀλλόφυλα], and not even <em>isotachē</em> [of equal speed, ἰσοταχῆ]—such things had of <em>ananka</em> [necessity, ἀνάγκα] to be locked together by precisely such a <em>harmonia</em> [harmony] as would hold them fast within the <em>kosmos</em> [world].”</p>
+        </div>
+
+        <p>Philolaus is also known for proposing a cosmological model in which a “Central Fire” resides at the center of the universe while the Earth and the Sun revolve around it. In the latter half of Fragment B6, he describes how the structure of the cosmos is grounded in numerical ratios, linking it directly to musical harmony as follows:</p>
+
+        <div class="quote-block">
+          <p>“And the magnitude of <em>harmonia</em> [harmony] is <em>syllaba</em> [that which is grasped together, συλλαβὰ: the perfect 4th] and <em>di’ oxeian</em> [that which passes through the high tones, δι᾽ ὀξειᾶν: the perfect 5th]. Moreover, the perfect 5th is greater than the perfect 4th by an <em>epogdoon</em> [the ratio $1\frac{1}{8}$, ἐπόγδοον: the whole tone $9:8$].</p>
+          <p>For from <em>hypatē</em> [the longest string, ὑπάτα: tonic $1/1$] to <em>mesē</em> [the middle tone, μέσα: $3/4$] is a perfect 4th [$(1/1):(3/4)$], and from <em>mesē</em> [$3/4$] to <em>nētē</em> [the shortest string, νήτα: octave $1/2$] is a perfect 5th [$(3/4):(1/2)=(1/1):(2/3)$]. Furthermore, from <em>nētē</em> [$1/2$] to <em>tritē</em> [the third tone, τρίτα: $2/3$] is a perfect 4th [$(1/2):(2/3)=(1/1):(4/3)$], and from <em>tritē</em> [$2/3$] to <em>hypatē</em> [$1/1$] is a perfect 5th [$(2/3):(1/1)=(1/1):(3/2)$].</p>
+          <p>And what lies between <em>mesē</em> [$3/4$] and <em>tritē</em> [$2/3$] is the <em>epogdoon</em> [whole tone $9:8$] [$(3/4):(2/3)=9:8$]. The perfect 4th is an <em>epitriton</em> [the ratio $1\frac{1}{3}$, ἐπίτριτον: $(4:3)$], the perfect 5th is a <em>hēmiolion</em> [the ratio $1\frac{1}{2}$, ἡμιόλιον: $(3:2)$], and <em>dia pasān</em> [that which runs through all, διὰ πασᾶν: the octave] is a <em>diplasion</em> [the double ratio, διπλάσιον: $(2:1)$].</p>
+          <p>Thus, <em>harmonia</em> [harmony] consists of five <em>epogdoa</em> [$9:8$] and two <em>dieses</em> [$256:243$, δίεσις: the Pythagorean limma]; the perfect 5th consists of three <em>epogdoa</em> [$9:8$] and one <em>diesis</em> [$256:243$]; and the perfect 4th consists of two <em>epogdoa</em> [$9:8$] and one <em>diesis</em> [$256:243$].”</p>
+        </div>
+
+        <p>The passages quoted above are translated based on the corresponding section (DK 44 B6) of the fragment collection compiled by Diels and Kranz. When the ancient Greek terms and ratio calculations used here are organized into four musical intervals, the following relationships emerge:</p>
+
+        <div class="math-block">
+          ① <em>Hypatē</em> (ὑπάτα): Tonic $(1/1)$<br>
+          ② <em>Mesē</em> (μέσα): String length $(3/4)$<br>
+          &nbsp;&nbsp;&nbsp;= <em>Syllaba</em> (συλλαβὰ): Perfect 4th<br>
+          &nbsp;&nbsp;&nbsp;= <em>Epitriton</em> (ἐπίτριτον): Ratio $(4:3)$<br>
+          ③ <em>Tritē</em> (τρίτα): String length $(2/3)$<br>
+          &nbsp;&nbsp;&nbsp;= <em>Di’ oxeian</em> (δι᾽ ὀξειᾶν): Perfect 5th<br>
+          &nbsp;&nbsp;&nbsp;= <em>Hēmiolion</em> (ἡμιόλιον): Ratio $(3:2)$<br>
+          ④ <em>Nētē</em> (νήτα): String length $(1/2)$<br>
+          &nbsp;&nbsp;&nbsp;= <em>Dia pasān</em> (διὰ πασᾶν): Octave<br>
+          &nbsp;&nbsp;&nbsp;= <em>Diplasion</em> (διπλάσιον): Ratio $(2:1)$<br>
+          &nbsp;&nbsp;&nbsp;= <em>Harmonia</em> (ἁρμονία): Harmony<br><br>
+          ① : ② : ③ : ④ $= 1 : \frac{3}{4} : \frac{2}{3} : \frac{1}{2} = 12 : 9 : 8 : 6$<br>
+          ① : ② : ④ $= 4 : 3 : 2$ &nbsp;&nbsp;&nbsp;&nbsp; ① : ③ : ④ $= 6 : 4 : 3$
+        </div>
+        <p>Philolaus is said to have called this ratio $12:9:8:6$ “Geometrical Harmony” (<em>Geometrike harmonia</em>). Within the system of the octave ($12:6=2:1$), the arithmetic mean ($9$) and the harmonic mean ($8$) encounter one another, and the ratio of these two numbers gives birth to the whole tone ($9:8$). This is the minimal unit by which the cosmos of Pythagorean tuning—composed of the numbers $(1,2,3)$—gives form to geometrical harmony.</p>
+        <p>Here, the “Arithmetic Mean,” which appears as the number $9$, is the middle term $m$ of a three-term proportion $a:m:b$ arranged so that the differences between adjacent terms are equal, defined as:</p>
+
+        <div class="math-center">$m = \frac{a+b}{2}$</div>
+
+        <p>This is also called the “arithmetic average.” Literally an “averaging by number,” the difference between consecutive terms is an identical numerical value. Since in the proportion $12:9:6$,</p>
+
+        <div class="math-center">$\frac{12+6}{2} = 9$</div>
+
+        <p>the difference between terms is $3$, and the middle term $9$ is the arithmetic mean. Dividing this by $3$ yields the proportion $4:3:2$, whose middle term $3$ is also an arithmetic mean; this proportion expresses the state in which the Perfect 4th ($4:3$) and Perfect 5th ($3:2$) are nested within the octave ($4:2=2:1$). Thus, Philolaus’s fragment may be read as:</p>
+
+        <div class="quote-block">
+          <p>“From the tonic ($1/1$) to the arithmetic mean ($3/4$) is a Perfect 4th ($4:3$), and from the arithmetic mean ($3/4$) to the octave ($1/2$) is a Perfect 5th ($3:2$).”</p>
+        </div>
+
+        <p>and understood through the equations $(1/1):(3/4)=4:3, \ (3/4):(1/2)=3:2$.</p>
+        <p>The other mean, the “Harmonic Mean,” refers to the middle term $h$ of a proportion $a:h:b$ in which the ratio of the differences from the middle term to the two outer terms $a,b$ equals the ratio of the two outer terms themselves. This is the middle term of the “harmonic proportion” already defined above.</p>
+
+        <div class="math-center">$(h - a) : (b - h) = a : b$</div>
+
+        <p>Hence,</p>
+
+        <div class="math-block">
+          $\frac{h - a}{b - h} = \frac{a}{b}$<br>
+          $h - a = \frac{a(b - h)}{b}$<br>
+          $hb - ab = ab - ha$<br>
+          $h(a + b) = 2ab$
+        </div>
+
+        <p>and thus it is defined by the formula:</p>
+
+        <div class="math-center">$h = \frac{2ab}{a + b}$</div>
+
+        <p>This is also called the “harmonic average.” It represents an “averaging through tonal harmony,” demonstrating that averaging possesses two distinct criteria: “equal division by number” and “division by tonal harmony.” Since in the proportion $6:8:12$,</p>
+
+        <div class="math-center">$\frac{2 \times 12 \times 6}{12 + 6} = \frac{144}{18} = 8$</div>
+
+        <p>the middle term $8$ is the harmonic mean. Dividing this by $2$ yields the proportion $3:4:6$, whose middle term $4$ is likewise a harmonic mean, enabling us to read Philolaus’s fragment as:</p>
+
+        <div class="quote-block">
+          <p>“From the octave ($1/2$) to the harmonic mean ($2/3$) is the inversion of the Perfect 4th ($3:4$), and from the harmonic mean ($2/3$) to the tonic ($1/1$) is the inversion of the Perfect 5th ($2:3$).”</p>
+        </div>
+
+        <p>and understand it through the equations $(1/2):(2/3)=3:4, \ (2/3):(1/1)=2:3$. Let us compare the four equations thus obtained:</p>
+
+        <div class="math-block">
+          Arithmetic Mean &nbsp; $(1/1):(3/4)=4:3, \quad (3/4):(1/2)=3:2$<br>
+          $12:9:6=4:3:2, \quad 12:9=4:3, \quad 9:6=3:2$<br><br>
+          Harmonic Mean &nbsp; $(1/2):(2/3)=3:4, \quad (2/3):(1/1)=2:3$<br>
+          $6:8:12=3:4:6, \quad 6:8=3:4, \quad 8:12=2:3$
+        </div>
+
+        <p>Here, the arithmetic mean expresses the “ascent of tone” from the tonic ($1/1$) via the arithmetic mean of the Perfect 4th ($3/4$) to the octave ($1/2$), whereas the harmonic mean expresses the “landing of tone” from the octave ($1/2$) via the harmonic mean of the Perfect 5th ($2/3$) back to the tonic ($1/1$).</p>
+        <p>At the center where these two movements intersect ($9$ and $8$), the margin of the whole tone ($9:8$) is born. This is the phase difference lying between “equal division by number” and “division by tonal harmony.” The recognition that the musical harmony of the world is sustained by this margin (phase difference) of the whole tone ($9:8$) constitutes the essence of Philolaus’s “limitation.” Let us organize the terms and equations recorded at the end of Fragment B6:</p>
+
+        <div class="math-block">
+          ・<em>Epogdoon</em> (ἐπόγδοον) &nbsp; Whole tone &nbsp; Ratio $(9:8)$<br>
+          ・<em>Diesis</em> (δίεσις) &nbsp; Ratio $(256:243)$<br>
+          　= Pythagorean Limma (λείμμα) &nbsp; The remainder<br><br>
+          Octave = $5$ whole tones + $2$ <em>dieses</em><br>
+          Perfect 5th = $3$ whole tones + $1$ <em>diesis</em><br>
+          Perfect 4th = $2$ whole tones + $1$ <em>diesis</em>
+        </div>
+
+        <p>By contrast, according to Boethius’s <em>De institutione musica</em> cited earlier:</p>
+
+        <div class="math-block">
+          Perfect 5th + Perfect 4th = Octave<br>
+          Perfect 5th − Perfect 4th = Whole tone<br>
+          Perfect 4th − $2$ whole tones = Semitone
+        </div>
+
+        <p>Here, “semitone” corresponds to the “diesis” ($256:243$) in Philolaus’s Fragment B6. In modern music theory, this ratio $256:243$ is called the “Pythagorean Limma,” and is distinct from the equal-tempered “semitone.” That is:</p>
+
+        <div class="math-block">
+          A &nbsp; Perfect 5th + Perfect 4th = Octave<br>
+          B &nbsp; Perfect 5th = Whole tone + Perfect 4th<br>
+          C &nbsp; Perfect 4th = $2$ whole tones + Limma<br>
+          D &nbsp; Perfect 5th = $3$ whole tones + Limma
+        </div>
+
+        <p>Since the sum of intervals is obtained by multiplying the fractions of the second terms when the first term is set to $1$, we obtain:</p>
+
+        <div class="math-block">
+          A &nbsp; $\frac{2}{3} \times \frac{3}{4} = \frac{1}{2}$<br>
+          B &nbsp; $\frac{2}{3} = \frac{8}{9} \times \frac{3}{4}$<br>
+          C &nbsp; $\frac{3}{4} = \left(\frac{8}{9}\right)^2 \times \frac{243}{256}$<br>
+          D &nbsp; $\frac{2}{3} = \left(\frac{8}{9}\right)^3 \times \frac{243}{256}$
+        </div>
+
+        <p>Therefore,</p>
+
+        <div class="math-block">
+          Relative to the starting tonic $(1/1)$:<br>
+          A tone a “whole tone” above has string length $\frac{8}{9}$<br>
+          A tone a “limma” above has string length $\frac{243}{256}$
+        </div>
+
+        <p>such a hypothesis is derived. From these premises arises the definition that “since 4th + 5th = Octave, an octave consists of 5 whole tones + 2 limmas,” which is proven as follows:</p>
+
+        <div class="math-block">
+          $\frac{1}{2} = \left(\frac{8}{9}\right)^5 \times \left(\frac{243}{256}\right)^2$<br>
+          $\frac{1}{2} = \frac{32768}{59049} \times \frac{59049}{65536}$<br>
+          $\frac{1}{2} = \frac{32768}{65536}$
+        </div>
+
+        <p>Furthermore, if we summarize the intervals defined by Philolaus as a tuning system—either for the ancient seven-stringed lyre or an expanded eight-stringed version—we obtain the following:</p>
+
+        <div class="math-block">
+          Tonic &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Whole tone &nbsp;&nbsp;&nbsp;$8/9 \quad [(1/1):(8/9)=9:8]$<br>
+          P-3rd &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$64/81 \quad [(8/9):(64/81)=9:8]$<br>
+          Perfect 4th &nbsp;&nbsp;$3/4 \quad [(64/81):(3/4)=256:243]$<br>
+          Perfect 5th &nbsp;&nbsp;$2/3 \quad [(3/4):(2/3)=9:8]$<br>
+          P-6th &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$16/27 \quad [(2/3):(16/27)=9:8]$<br>
+          P-7th &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$128/243 \quad [(16/27):(128/243)=9:8]$<br>
+          Octave &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/2 \quad [(128/243):(1/2)=256:243]$
+        </div>
+
+        <p>Let us provisionally call this “Pythagorean Tuning Based on Philolaus’s Fragment B6,” where “P” takes the shared initial of Pythagoras and Philolaus. This is the oldest tuning system in the world grounded in theoretical written documentation using explicit numerical ratios.</p>
+      </section>
+      <section id="sec2">
+        <h2>§2 Just Intonation and Numbers as Elements of Tones</h2>
+        <p>In addition to the relationships of the octave, perfect 5th, and perfect 4th examined thus far, a tuning system in which, relative to the starting tonic $1/1$, a tone with string length $4/5$ is defined as a “Just Major 3rd” and a tone with string length $3/5$ as a “Just Major 6th” is called the major mode of “Just Intonation.”</p>
+        <p>Just Intonation refers to a tuning system constructed solely from intervals whose “string-length ratios”—or their reciprocals, “frequency ratios”—are natural numbers. A “Natural number” is a sequence of numbers obtained by repeatedly adding $1$ to $1$—that is, positive integers—and is denoted by the letter $n$, taking the initial letter of “natural.”</p>
+        <p>Furthermore, the term “frequency” denotes a numerical value representing how many cycles per unit time (customarily one second) a given object in the natural world vibrates, measured in units of Hz (hertz), and is sometimes translated as “vibration number” depending on context.</p>
+        <p>In the “Diatonic Scale” (scale based on whole tones) of the Major Key in Just Intonation, the frequencies of each pitch are determined using the relationships of the “Perfect 5th” ($3/2$ times), “Perfect 4th” ($4/3$ times), and “Just Major 3rd” ($5/4$ times). The term “Diatonic Scale” refers to a scale composed of seven tones contained within the span of a single octave. Although this term is commonly translated into Japanese as <em>zen’onkai</em> (“whole-tone scale”), that translation invites confusion and is therefore avoided here.</p>
+        <p>The English prefix “dia-” in <em>diatonic</em> means “through” or “via,” while “tonic” derives from the Greek <em>tonos</em>, meaning “tone” or “whole tone.” Combined, “Diatonic” indicates a structure that “passes through or traverses whole tones.”</p>
+        <p>In ancient Greek music theory, the four-tone sequence played on a four-stringed lyre, the “Tetrachord,” was classified into three genera according to how its intervals were arranged. Among these, the one “constructed primarily around intervals of the whole tone <em>tonos</em>” was called the “Diatonic genus” (<em>Diatonikos</em>). As stated earlier, since</p>
+
+        <div class="math-block">
+          A &nbsp; Perfect 5th + Perfect 4th = Octave<br>
+          B &nbsp; Perfect 5th = Whole tone + Perfect 4th<br>
+          C &nbsp; Perfect 4th = <em>Diesis</em> + $2$ whole tones<br>
+          E &nbsp; Octave = Perfect 4th + Whole tone + Perfect 4th
+        </div>
+
+        <p><em>Diatonikos</em> signifies that a “Perfect 4th” composed of “<em>diesis</em> + $2$ whole tones” passes via one whole tone and joins with another “Perfect 4th” to form a single octave. Because music theory since ancient Greece has not adopted the “concept of zero,” intervals are counted in degrees like temperature or angles, yet without a zero degree: the starting “Tonic” is counted as the “Perfect 1st” (Unison). Thus, the “first Perfect 4th relation” in Just Intonation major consists of the four tones of the tetrachord:</p>
+
+        <div class="math-block">
+          Perfect 1st &nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Just Major 2nd &nbsp;$9/8$ times ($3/2 \times 3/2 \times 1/2$)<br>
+          Just Major 3rd &nbsp;$5/4$ times<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times
+        </div>
+
+        <p>In this context, the “Diatonic Scale” is “two distinct tetrachords joined together into one via a single whole tone.” Consequently, one octave can be recognized as:</p>
+
+        <div class="math-block">
+          Tonic (A) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Just Major 2nd &nbsp;$9/8$ times ($3/2 \times 3/2 \times 1/2$)<br>
+          Just Major 3rd &nbsp;$5/4$ times<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times<br>
+          (Interval of $1$ whole tone $9/8$)<br>
+          Tonic (E) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/1 \quad \rightarrow \quad 4/3 \times 9/8 = 3/2$<br>
+          Minor Major 2nd $10/9$ times $\quad \rightarrow \quad 3/2 \times 10/9 = 5/3$<br>
+          Just Major 3rd &nbsp;$5/4$ times $\quad \rightarrow \quad 3/2 \times 5/4 = 15/8$<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times $\quad \rightarrow \quad 3/2 \times 4/3 = 2/1$
+        </div>
+
+        <p>The Minor Major 2nd ($10/9$) appearing here is also called the “Minor Whole Tone,” demonstrating mathematically that in music “there exist whole tones of different sizes.” Accordingly, the Just Major 2nd ($9/8$) came to be called the “Major Whole Tone.” In this context, the Diatonic Scale becomes “a scale traversing through two different whole tones.” Combining these two distinct tetrachords yields:</p>
+
+        <div class="math-block">
+          Perfect 1st &nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Just Major 2nd &nbsp;$9/8$ times ($3/2 \times 3/2 \times 1/2$)<br>
+          Just Major 3rd &nbsp;$5/4$ times<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times<br>
+          Perfect 5th &nbsp;&nbsp;&nbsp;&nbsp;$3/2$ times<br>
+          Just Major 6th &nbsp;$5/3$ times ($4/3 \times 5/4$)<br>
+          Just Major 7th &nbsp;$15/8$ times ($3/2 \times 5/4$)<br>
+          Perfect 8th &nbsp;&nbsp;&nbsp;&nbsp;$2/1$ times
+        </div>
+
+        <p>In a scale thus composed of seven tones from the Perfect 1st (tonic) to the 7th, the tone one octave above the tonic is the “8th” degree, whose etymology lies in the Latin <em>octavus</em> (“eighth”); hence the octave is also called the “Perfect 8th.”</p>
+        <p>Let us also examine the “Natural Minor Scale” of the Minor Key in Just Intonation. In Just Intonation, the minor 3rd stands in the ratio $5:6$—meaning that relative to the tonic ($1$st), the string length is $5/6$ and the frequency is $6/5$ times—while the just minor 6th stands in a “Perfect 4th” relation to the just minor 3rd, and the just minor 7th stands in a “Perfect 5th” relation to the just minor 3rd. Thus, the natural minor scale in Just Intonation is:</p>
+
+        <div class="math-block">
+          Perfect 1st &nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Just Major 2nd &nbsp;$9/8$ times<br>
+          Just Minor 3rd &nbsp;$6/5$ times<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times<br>
+          Perfect 5th &nbsp;&nbsp;&nbsp;&nbsp;$3/2$ times<br>
+          Just Minor 6th &nbsp;$8/5$ times ($6/5 \times 4/3$)<br>
+          Just Minor 7th &nbsp;$9/5$ times ($6/5 \times 3/2$)<br>
+          Perfect 8th &nbsp;&nbsp;&nbsp;&nbsp;$2/1$ times
+        </div>
+
+        <p>Decomposing this further into two distinct tetrachords yields:</p>
+
+        <div class="math-block">
+          Tonic (A) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Just Major 2nd &nbsp;$9/8$ times<br>
+          Just Minor 3rd &nbsp;$6/5$ times<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times<br>
+          (Interval of $1$ whole tone $9/8$)<br>
+          Tonic (E) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/1 \quad \rightarrow \quad 4/3 \times 9/8 = 3/2$<br>
+          Just Minor 2nd &nbsp;$16/15$ times $\quad \rightarrow \quad 3/2 \times 16/15 = 8/5$<br>
+          Just Minor 3rd &nbsp;$6/5$ times $\quad \rightarrow \quad 3/2 \times 6/5 = 9/5$<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times $\quad \rightarrow \quad 3/2 \times 4/3 = 2/1$
+        </div>
+
+        <p>Here, the “Just Minor 2nd” ($16/15$) makes its appearance. Also known as the “Just Diatonic Semitone,” this constitutes a third kind of whole-tone step. Now, let us also add two Perfect 4ths together:</p>
+
+        <div class="math-center">$4/3 \times 4/3 = 16/9$</div>
+
+        <p>Including this “Small Minor 7th” ($16/9$), let us gather all the intervals obtained thus far into a single list:</p>
+
+        <div class="math-block">
+          Perfect 1st &nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          Just Minor 2nd &nbsp;$16/15$ times ($6/5 \times (4/3)^2 \times 1/2$)<br>
+          Minor Major 2nd $10/9$ times ($5/4 \times (4/3)^2 \times 1/2$)<br>
+          Just Major 2nd &nbsp;$9/8$ times ($3/2 \times 3/2 \times 1/2$)<br>
+          Just Minor 3rd &nbsp;$6/5$ times<br>
+          Just Major 3rd &nbsp;$5/4$ times<br>
+          Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;$4/3$ times<br>
+          Perfect 5th &nbsp;&nbsp;&nbsp;&nbsp;$3/2$ times<br>
+          Just Minor 6th &nbsp;$8/5$ times ($6/5 \times 4/3$)<br>
+          Just Major 6th &nbsp;$5/3$ times ($5/4 \times 4/3$)<br>
+          Just Minor 7th &nbsp;$9/5$ times ($6/5 \times 3/2$)<br>
+          Small Minor 7th $16/9$ times ($4/3 \times 4/3$)<br>
+          Just Major 7th &nbsp;$15/8$ times ($5/4 \times 3/2$)<br>
+          Perfect 8th &nbsp;&nbsp;&nbsp;&nbsp;$2/1$ times
+        </div>
+
+        <p>A set of intervals constructed from numbers up to the prime $5$ ($2, 3, 5$) in this manner is called “5-limit Just Intonation.” A “Prime number” is a natural number greater than $1$ (i.e., $2$ or above) that cannot be divided evenly by any number other than $1$ and itself. Every natural number greater than $1$ can be expressed as a multiplication of “prime numbers = the elements of numbers,” a process called “Prime Factorization” (decomposition into elemental number factors). Since a “Factor” is a constituent element or component, factorization is nothing other than a “component analysis of number.”</p>
+        <p>Here, in order to carry out a component analysis of Numbers as Tones, let us introduce the concept of the “chord.” In modern music theory, the word “Chord” is a confluence of two distinct etymological roots.</p>
+        <p>The French word <em>accord</em>—meaning agreement or harmony of mind—derives from the Old French <em>accorder</em> (“to bring into agreement”) and earlier from the Latin <em>accordare</em>, coming in music to denote “multiple tones sounding together in harmony.” This French word <em>accord</em> crossed the channel and was shortened to <em>cord</em> in sixteenth-century England. Let us call this $\text{cord}_1$.</p>
+        <p>Separately, there is the word <em>cord</em> (“string, thread”), which derives from the Greek <em>chorde</em> (gut, and by extension the string of a musical instrument) and the Latin <em>chorda</em>, likewise entering English via French. The “chord” of a tetrachord is this string. Let us call this $\text{cord}_2$. Although $\text{cord}_1$ and $\text{cord}_2$ were long conflated in England, in scholarly contexts around the eighteenth century an <em>h</em> was inserted on the model of the Greek <em>chorde</em>, establishing the spelling <em>Chord</em> for $\text{cord}_1$.</p>
+        <p>Within this concept of the “Chord”—the agreement of tones sounding together in harmony—a consonant combination of tones composed of the $1$st, $3$rd, and $5$th degrees is called a “Triad.” Specifically, the combination of the $1$st, Just Major 3rd, and Perfect 5th is called a “Major Triad,” and that of the $1$st, Just Minor 3rd, and Perfect 5th a “Minor Triad.” These tones stand in the following ratios:</p>
+
+        <div class="math-block">
+          1st : Just Major 3rd : Perfect 5th<br>
+          $= 1 : (5/4) : (3/2) = 4 : 5 : 6$<br>
+          Perfect 4th : Just Major 6th : Perfect 8th<br>
+          $= (4/3) : (5/3) : 2 = 4 : 5 : 6$<br>
+          Perfect 5th : Just Major 7th : Just Major 2nd $\times 2$<br>
+          $= (3/2) : (15/8) : (2 \times 9/8) = 4 : 5 : 6$<br>
+          (Just Major 2nd $\times 2$ is Just Major 2nd + Octave)<br><br>
+          1st : Just Minor 3rd : Perfect 5th<br>
+          $= 1 : (6/5) : (3/2) = 10 : 12 : 15$<br>
+          Perfect 4th : Just Minor 6th : Perfect 8th<br>
+          $= (4/3) : (8/5) : 2 = 10 : 12 : 15$<br>
+          Perfect 5th : Just Minor 7th : Just Major 2nd $\times 2$<br>
+          $= (3/2) : (9/5) : (2 \times 9/8) = 10 : 12 : 15$
+        </div>
+
+        <p>As shown above, the frequency ratios of the primary triads in Just Intonation major are all $4:5:6$, while those of the primary triads in Just Intonation minor are all $10:12:15$. Since</p>
+
+        <div class="math-block">
+          $(b - a) : (c - b) = a : c$<br>
+          $(12 - 10) : (15 - 12) = 2 : 3$
+        </div>
+
+        <p>it follows that $10:12:15$, just like $3:4:6$ and $2:3:6$, is also a “Classical Harmonic Proportion.”</p>
+      </section>
+      <section id="sec3">
+        <h2>§3 The Co-existing String</h2>
+        <p>Suppose that in an $XY$-plane coordinate system intersecting perpendicularly at the origin $O$, there is a circle centered at $O$ with “diameter $1$ (radius $1/2$),” and let the intersection of the $X$-axis and the circle where $x = 1/2$ be $P(1/2, 0)$. Suppose further that a point $A$ moves counterclockwise along the circumference of this circle of diameter $1$ from point $P$ by a distance of $\theta$ (theta). Here, since it is known that</p>
+
+        <div class="math-center">$\text{Circumference} = 2\pi \times \text{Radius}$</div>
+
+        <p>and the radius of the circle is $1/2$, we have</p>
+
+        <div class="math-center">$\text{Circumference} = 2\pi \times \frac{1}{2}$</div>
+
+        <p>That is, by taking diameter $1$ as our measure, we obtain $\text{Circumference} = \pi$. At this point, let us define the angle $\angle O$ formed by line segments $OP$ and $OA$ as $\theta$.</p>
+        <p>The Greek letter symbol $\pi$ (pi), representing the ratio of a circle’s circumference to its diameter, was first adopted by the Welsh mathematician William Jones in his 1706 work <em>Synopsis Palmariorum Matheseos</em>, derived from the Greek words <em>perimetros</em> (περίμετρος, “circumference”) and <em>periphereia</em> (περιφέρεια, “periphery”). As noted above, although the full angle of a circle, $360^\circ$, is customarily written as $2\pi$, in its literal sense $\text{Circumference} = \pi$ is exact.</p>
+        <p>Now, from point $A$, drop a perpendicular line segment to the $X$-axis of the $XY$-coordinate system intersecting at the origin $O$; let its point of intersection be $Q$, and extend this line segment further to intersect the circumference at point $C$. Thus, “$AOQ$ is a right triangle.” Next, draw a straight line extending from point $A$ through the origin $O$ to intersect the circumference at point $B$, and connect points $B$ and $C$ with a straight line to form “triangle $ABC$.”</p>
+        <p>Because triangle $ABC$ is similar to right triangle $AOQ$ with all sides doubled in length, “$ABC$ is also a right triangle.” In right triangle $ABC$, where $\angle C$ is $90^\circ$, let the length of side $AC$ be $a$, the length of side $BC$ be $b$, and the length of the hypotenuse $AB$ be $c$; then the ratio of the lengths of $AB$ to $AC$, the ratio of $AB$ to $BC$, and the ratio of $BC$ to $AC$ can be expressed respectively as:</p>
+
+        <div class="math-block">
+          $AB : AC$ &nbsp;&nbsp; $c : a = 1 : (a/c)$<br>
+          $AB : BC$ &nbsp;&nbsp; $c : b = 1 : (b/c)$<br>
+          $BC : AC$ &nbsp;&nbsp; $b : a = 1 : (a/b)$
+        </div>
+
+        <p>Expressing these ratios using “trigonometric functions,” since $\angle B$ is equal to $\angle O$ of right triangle $AOQ$, namely $\theta$, we obtain:</p>
+
+        <div class="math-block">
+          Sine &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $\sin(\theta) = a/c$<br>
+          Cosine &nbsp;&nbsp;&nbsp; $\cos(\theta) = b/c$<br>
+          Tangent &nbsp;&nbsp; $\tan(\theta) = a/b = \sin(\theta)/\cos(\theta)$
+        </div>
+
+        <p>“Sine” is the numerical value representing the ratio of side length $a$ to hypotenuse length $c$; “cosine” is the numerical value representing the ratio of side length $b$ to hypotenuse length $c$; and “tangent” is the numerical value representing the ratio of $a$ to $b$. Collectively, these are called trigonometric ratios.</p>
+        <p>The English word <em>tangent</em> means “a line that touches,” and in trigonometry it refers to a line segment that touches the circumference of a true circle at a single point while forming a right angle with the radius from the circle’s center.</p>
+        <p>The reason why the tangent line corresponds to $a/b$ can be explained as follows: consider the tangent line touching the circle of radius $1/2$ centered at origin $O$ at point $A$ and intersecting the extension of line segment $BC$ in the positive $X$-direction at point $D$. In right triangle $ABD$, where $\angle A$ is $90^\circ$, side $AB$ has length $1$, and triangle $ABD$ is similar to right triangle $ABC$. Therefore, for line segment $AD$ lying along the tangent, the relation</p>
+
+        <div class="math-center">$AB : AD = BC : AC \quad b : a = 1 : (a/b)$</div>
+
+        <p>holds true. Thus, the tangent is the length $a/b$ of the tangent segment $AD$ when the diameter $AB$ of the circle is $1$.</p>
+        <p>How, then, are we to understand the meaning of sine as a “string”? In mathematics, a line segment connecting two points on a circumference or curve is called a “chord”—an image derived from the string stretched across a bow. Yet in English, this geometric string is not called <em>sine</em>, but <em>chord</em>, a word derived from the Latin <em>chorda</em> meaning “bowstring.”</p>
+        <p>What, then, is <em>sine</em>? The etymology of <em>sine</em> traces back to the Sanskrit word <em>jiva</em> (meaning “bowstring”), which was transliterated into Arabic as <em>jaib</em> (a word that also carried the meaning “bay” or “inlet”); when twelfth-century European scholars translated this into Latin, they mistranslated it as <em>sinus</em>, meaning “bay” or “fold.”</p>
+        <p>In short, since its root word <em>jiva</em> unquestionably means “string,” let us envision line segments $AC$ and $BC$ as the strings of a musical instrument stretched between points on the circumference. Indeed, one of the primary English words for musical sound, <em>tone</em>, derives from the Greek <em>tonos</em>, meaning “the tension of a string.” From this emerges the profound relationship between Numbers and Tones.</p>
+        <p>Suppose, for instance, that the diameter $AB$ of the circle is $5$ and line segment $BC$ is $3$; then, by the “Pythagorean theorem,” which states that for a right triangle formed by three sides $a,b,c$ where the angle $\angle C$ opposite the hypotenuse $c$ is a right angle,</p>
+
+        <div class="math-center">$a^2 + b^2 = c^2$</div>
+
+        <p>holds true—that is,</p>
+
+        <div class="math-block">
+          $3^2 + 4^2 = 5^2$<br>
+          $9 + 16 = 25$
+        </div>
+
+        <p>—the length $b$ of line segment $AC$ is $4$.</p>
+
+        <div class="math-center">$\text{BC} : \text{AC} : \text{AB} = a : b : c = 3 : 4 : 5$</div>
+
+        <p>Now, the etymology of “Diameter” is said to derive from the Greek <em>dia</em> (“through”) and <em>metros</em> (“measure”). Although in Euclidean geometry a diameter is defined as “a straight line passing through the center of a circle and bisecting it,” let us consider a diameter here as “a straight line passing through the center of a circle and connecting two points on its circumference, taken as unit measure $1$.” Taking the diameter as unit measure $1$ for the two strings and examining the ratios already derived in greater detail, the numbers</p>
+
+        <div class="math-block">
+          $a : b : c = 3 : 4 : 5$<br>
+          $c : a = 1 : 3/5$<br>
+          $c : b = 1 : 4/5$<br>
+          $a : b = 1 : 4/3$
+        </div>
+
+        <p>emerge. Interpreting these numbers as the length ratios of strings $a$ and $b$ relative to string $c$ stretched across the circumference when $c$ has length $1$, we discover the following relationships:</p>
+
+        <div class="math-block">
+          $c = 1$ &nbsp;&nbsp;&nbsp;&nbsp; Unison (1st) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1/1$<br>
+          $c : b$ &nbsp;&nbsp;&nbsp;&nbsp; Just Major 3rd &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$4/5$<br>
+          $b : a$ &nbsp;&nbsp;&nbsp;&nbsp; Perfect 4th &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$3/4$<br>
+          $c : a$ &nbsp;&nbsp;&nbsp;&nbsp; Just Major 6th &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$3/5$
+        </div>
+
+        <p>Furthermore, because the Just Major 6th stands in an exact “Perfect 4th” relation to the Just Major 3rd, we have</p>
+
+        <div class="math-center">$\frac{4}{5} \times \frac{3}{4} = \frac{3}{5}$</div>
+
+        <p>meaning that string $b$ stands in a consonant relation of a Perfect 4th to string $a$. That is, within the ratio $3:4:5$, if string $a$ is called the “sine,” then string $b$ may be called the “consonant sine” (<em>cosine</em>). Is this discovered relationship merely a coincidence?</p>
+        <p>Triples of natural numbers (positive integers) $(a,b,c)$ that satisfy the Pythagorean theorem $a^2+b^2=c^2$ are called “Pythagorean triples.” Conceptually, infinitely many such triples exist, and those whose three numbers have a greatest common divisor of $1$ (are coprime) are called “primitive Pythagorean triples.” The “Greatest common divisor” is obtained by prime-factorizing each number and multiplying together the shared prime factors raised to their lowest exponents; when no prime factors are shared, the greatest common divisor is $1$, a state termed “coprime.” Representative Pythagorean triples include:</p>
+
+        <div class="math-block">
+          $(3,4,5) \quad 3^2+4^2 = 9+16 = 25 = 5^2$<br>
+          $(5,12,13) \quad 5^2+12^2 = 25+144 = 169 = 13^2$<br>
+          $(8,15,17) \quad 8^2+15^2 = 64+225 = 289 = 17^2$<br>
+          $(7,24,25) \quad 7^2+24^2 = 49+576 = 625 = 25^2$<br>
+          $(20,21,29) \quad 20^2+21^2 = 400+441 = 841 = 29^2$
+        </div>
+
+        <p>The Pythagorean triple $5,12,13$ appearing here represents the relation between “tonic and Just Minor 3rd + Octave” ($2\times 6:5$) and its inversion ($5:3\times 2^2$, Just Major 6th). Similarly, $8,15,17$ represents “tonic and Just Major 7th” ($15:8$) and its inversion ($(16/2):15$, Just Minor 2nd one octave lower); $7,24,25$ represents “tonic and 7th-harmonic Major 6th + Octave” ($2\times 12:7$) and its inversion ($7:3\times 2^2$, Septimal Minor 3rd); and in $20,21,29$ we can find “tonic and 7th-harmonic semitone” ($20:21$) and its inversion ($40:21$, Septimal Major 7th).</p>
+        <p>Consequently, sides $a$ and $b$ of a right triangle in the ratio $5,12,13$ are “consonant” within the category of Classical Harmonic Proportions, while $8,15,17$ and $7,24,25$ may likewise be regarded as belonging to a category of “further extended harmony.”</p>
+        <p>As for ratios other than these, since consonant or harmonic relations cannot necessarily be found in every case, string $b$ in such instances should be viewed as the “co-existing string” (<em>co-sine</em>). In general, <em>cosine</em> derives from the Latin <em>sinus complementi</em>—that is, “complementary sine”—which in Japanese is translated as <em>yogen</em> (余弦). Here, the character 余 (<em>yo</em>) is distinct from 餘 (<em>yo</em>, “surplus” or “remainder”); 余 does not mean “leftover.”</p>
+        <p>According to <em>Kanji Hyakuwa</em> (<em>One Hundred Stories of Chinese Characters</em>) by Dr. Shizuka Shirakawa, renowned for his studies of Chinese script, the original meaning of 余 is “a long needle possessing the function of ritual purification (<em>futsujo</em>),” used as a ritual implement “by driving the needle-shaped instrument 余 into the earth to exorcise chthonic spirits lurking underground” (ibid., p. 61). Grounded in this insight, the <em>cosine</em> and <em>complementary angle</em> in trigonometry are not computational remainders, but rather “the will to bring forth the Idea residing in the ideal space of the right triangle into geometric space in its pure form.”</p>
+        <p>The essence of the word <em>complementary</em>, appearing as the etymological root of cosine, lies in “Complementarity”—the mutual completion of a relation. In a given right triangle, when a single string $a$ rises up as the <em>sine</em>, the system cannot close on its own. Only when the other string $b$, as the “complementary sine,” actively exerts its will and sounds its melody—forming a Pythagorean–Philolaic harmony with string $c$, the unit measure $1$ piercing the circle—does the system finally become an ideal right triangle.</p>
+      </section>
+      <section id="sec4">
+        <h2>§4 The Second Pythagorean Number Space</h2>
+        <p>Let us consider a right triangle with hypotenuse $c = 3$ and opposite side $a = 2$. Applying the Pythagorean theorem $a^2+b^2=c^2$, we get:</p>
+
+        <div class="math-block">
+          $2^2+b^2=3^2$<br>
+          $4+b^2=9$<br>
+          $b=\sqrt{5}$
+        </div>
+
+        <p>and thus an “irrational number” $\sqrt{5}$ appears in the adjacent side $b$.</p>
+        <p>This “Irrational number” is a real number that cannot be expressed as a fraction using integers, whereas a real number that can be expressed as a fraction using integers—such as $c/a$ ($a,c$ are integers, $a\neq 0$, for example $3/2$)—is called a “Rational number.” A “Real number” is any continuous number existing along the number line.</p>
+        <p>In Japanese, the standard translations <em>murisū</em> (“unreasonable number”) and <em>yūrisū</em> (“reasonable number”) are commonly used, but because these are mistranslations that miss the mathematical essence (ratio-less vs. ratio-bearing), they are avoided here. Among Japanese mathematicians, historians of mathematics, and educators, it is frequently argued that they should be called <em>yūhisū</em> (ratio-bearing numbers) and <em>muhisū</em> (ratio-less numbers) to convey their original meaning accurately, and the term “ratio-less number” is intentionally used in academic essays and mathematical texts.</p>
+        <p>The “radical sign” ($\sqrt{}$, root) used to denote square roots originated as a modified form of the letter $r$—the initial of the Latin word <em>radix</em> (“root”)—used by the German mathematician Christoph Rudolff in his 1525 treatise <em>Coss</em>, while the modern form with a horizontal bar added above “$\sqrt{}$” is said to have been devised by René Descartes in 1637.</p>
+        <p>Before it could be notated with $\sqrt{}$, an irrational number was felt to be something lying somehow beyond reason, and that ancient perception cast its shadow over the mistranslation “unreasonable number.” Moreover, in classical Chinese writing, the word <em>muhi</em> carried the meaning “incomparable (peerless/wonderful),” which likely added a historical reason for avoiding it as a translation term. Now, let us return to our main thread.</p>
+        <p>The side lengths of the right triangle that emerged here stand in the ratio $2:\sqrt{5}:3$, signifying that behind the whole-number ratio $2:3$ representing the “Perfect 5th,” there lurks the irrational number $\sqrt{5}$.</p>
+        <p>Let us now apply Philolaus’s “limitation” to this $\sqrt{5}$. By multiplying the entire system by $\sqrt{5}$—performing a scaling operation that expands dimensions into the squared space (the area of a square)—we obtain $\sqrt{5}\times\sqrt{5}=5$, causing the irrational number $\sqrt{5}$ to undergo a “phase transition” into the integer “$5$.”</p>
+        <p>Here, phase transition signifies a discontinuous geometric transformation in which information latent as an irrational number crystallizes into the stable structure of an integer ratio as the resolution (scaling) of the system changes.</p>
+
+        <div class="math-block">
+          $2^2 + (\sqrt{5})^2 = 3^2$<br>
+          $(2\sqrt{5})^2 + 5^2 = (3\sqrt{5})^2$<br>
+          $4\times 5 + 5^2 = 3^2\times 5$<br>
+          $20 + 5^2 = 45$<br>
+          $45 - 20 = 5^2$
+        </div>
+
+        <p>This transformation $45 - 20 = 5^2$ points to the limit state of the Pythagorean theorem $c^2-b^2=a^2$. Here, “limit” refers to the state in which the “squared space ($c^2$)” and the “linear space ($b$)” bring forth the omen of the next right triangle at the threshold (limit) of integer arithmetic. Let us rewrite $c^2-b^2=a^2$ in factored form:</p>
+
+        <div class="math-block">
+          $c^2-bc+bc-b^2=a^2$<br>
+          $(c-b)c+b(c-b)=a^2$<br>
+          $(c-b)(c+b)=a^2$
+        </div>
+
+        <p>Now let us seek the “state of minimum energy (geometric potential)” required for the “phase transition” of the system. The value $c-b$ represents the “difference” between the hypotenuse and the adjacent side; the larger this difference, the flatter the triangle becomes, heightening the tension within the system. Conversely, when this difference converges to “$1$, the minimal unit of number (or tone),” the system reaches its most stable “limit state.”</p>
+
+        <div class="math-center">$(c-b)=1$</div>
+
+        <p>Substituting this condition into $(c-b)(c+b)=a^2$ gives:</p>
+
+        <div class="math-block">
+          $1\times(c+b)=a^2$<br>
+          $c+b=a^2$
+        </div>
+
+        <p>Since $c=b+1$ in this case, we obtain:</p>
+
+        <div class="math-block">
+          $(b+1)+b=a^2$<br>
+          $2b+1=a^2$
+        </div>
+
+        <p>from which the following formulas for deriving the adjacent side $b$ and the hypotenuse $c$ follow necessarily from the Pythagorean theorem:</p>
+
+        <div class="math-block">
+          $b=\frac{a^2-1}{2}$<br>
+          $c=\frac{a^2+1}{2}$
+        </div>
+
+        <p>Let us provisionally call this the “Energy Minimization Formula for Odd Systems.” For this formula to yield integer solutions, it is necessary that “$a$ be an odd integer greater than or equal to $3$.” Now, since the Pythagorean theorem is originally $c^2-b^2=a^2$, the part corresponding to $a^2$ becomes a “square number.” That is:</p>
+
+        <div class="math-center">$(\sqrt{45})^2-(\sqrt{20})^2 = 5^2$</div>
+
+        <p>To search for a right-triangle system in which this $5$ becomes the new “hypotenuse” and the old system’s hypotenuse $3$ becomes a new “side (opposite side),” let us hold the hypotenuse $c=5$ fixed and derive the “Second Pythagorean Number Space” that reconstructs the opposite side $a$ and adjacent side $b$. Normally, a Pythagorean triple $(a,b,c)$ is generated using positive integers $m,n \ (m>n)$ as follows:</p>
+
+        <div class="math-block">
+          $a=m^2-n^2$<br>
+          $b=2mn$<br>
+          $c=m^2+n^2$
+        </div>
+
+        <p>Substituting the integer $c=5$ here gives:</p>
+
+        <div class="math-center">$5=m^2+n^2$</div>
+
+        <p>Among the pairs $(m,n)$ satisfying $m^2+n^2=5$, the combination that has the highest resolution (scale) and preserves the “shadow” of the initial state $c=3$ is $(2,1)$.</p>
+
+        <div class="math-block">
+          $a=2^2-1^2=4-1=3$<br>
+          $b=2(2)(1)=4$<br>
+          $c=2^2+1^2=4+1=5$
+        </div>
+
+        <p>Applying this to the “Energy Minimization Formula” derived earlier gives:</p>
+
+        <div class="math-block">
+          $b=\frac{a^2-1}{2} \quad \Rightarrow \quad 4=\frac{3^2-1}{2}=\frac{8}{2}$<br>
+          $c=\frac{a^2+1}{2} \quad \Rightarrow \quad 5=\frac{3^2+1}{2}=\frac{10}{2}$
+        </div>
+
+        <p>confirming that the phase transition to $(a,b,c)=(3,4,5)$ is the path of minimal energy—an inevitable and natural transformation. Through this process, the initial hypotenuse $3$ undergoes a “Role Permutation” into the opposite side $3$ of the new system, and the entire system leaps to a new scale with $5$ as its hypotenuse $c$.</p>
+
+        <div class="math-center">$3^2 + 4^2 = 5^2$</div>
+
+        <p>At this instant, the right triangle breaks free from the system harboring the “uncertain approximation” of $\sqrt{5}$ and accomplishes a “Quantum Leap”—while maintaining logical duration—into the system $3:4:5$, the closest whole-number harmony. This is a projection of right triangles grounded in Desargues’s theorem.</p>
+
+        <div class="math-center">$2:\sqrt{5}:3 \ \rightarrow \ 3:4:5$</div>
+
+        <p>This proves that the tuning system limited to the prime $3$ defined by Pythagoras (3-limit Just Intonation) is actively reconstructed, through a quantum or structural leap, into the higher-order tuning system limited to the prime $5$ (5-limit Just Intonation). Such a “phase transition” is not the result of chance or arbitrariness; it can be defined in modern algebraic geometry (or projective geometry) as a projection onto rational points and as an energy-minimizing action of the system.</p>
+        <p>The leap from a system containing irrational numbers such as $\sqrt{5}$ or $\sqrt{2}$ to an integer ratio such as $3:4:5$ is defined as an “orthogonal projection onto a high-resolution lattice.” It is a process of converging the “dispersed energy state” of an irrational number onto the nearest integer-ratio lattice (Pythagorean triple) with minimal error—none other than a geometric expression of Quantization in information theory. At this moment, the informational consistency of the entire system is guaranteed by the constraint of the Pythagorean theorem, $a^2+b^2=c^2$.</p>
+      </section>
+      <section id="sec5">
+        <h2>§5 The Diagonal of a Square</h2>
+        <p>Within the musical tonic $1/1$, there lurks the shadow of $\sqrt{2}$, the most fundamental of irrational numbers, appearing as the diagonal of a square—that is, the hypotenuse of an isosceles right triangle. Let us decipher this irrational number, said to have shattered the Pythagorean <em>koinōnos</em> (κοινωνός: the political and communal fellowship of “those who share in common”) sustained by the doctrine that all things are number, using “phase transition through squaring” and “role permutation.”</p>
+
+        <div class="math-block">
+          $1^2+1^2=(\sqrt{2})^2$<br>
+          Ratio: $1:1:\sqrt{2}$
+        </div>
+
+        <p>Let us induce a phase transition of this $\sqrt{2}$ ($1.4142\dots$) into an integer using the scaling into squared space described earlier. We multiply the entire system $(a,b,c)$ by $\sqrt{2}$, raising its dimension by one order.</p>
+
+        <div class="math-block">
+          $1^2+1^2=(\sqrt{2})^2$<br>
+          $a^2+b^2=c^2$
+        </div>
+
+        <p>Here, setting $a=1\times\sqrt{2}$, $b=1\times\sqrt{2}$, and $c=\sqrt{2}\times\sqrt{2}$, we obtain:</p>
+
+        <div class="math-block">
+          $(1\times\sqrt{2})^2+(1\times\sqrt{2})^2=(\sqrt{2}\times\sqrt{2})^2$<br>
+          $(\sqrt{2})^2+(\sqrt{2})^2=2^2$<br>
+          $2+2=4$
+        </div>
+
+        <p>Although this equation $2+2=4$ appears at first glance to be simple addition, it points to the “limit state of the Pythagorean theorem $c^2-b^2=a^2$.”</p>
+
+        <div class="math-center">$2^2-\sqrt{2}^2=\sqrt{2}^2$</div>
+
+        <p>Multiplying this equation once more by $\sqrt{2}$ to perform scaling into squared space yields:</p>
+
+        <div class="math-center">$(2\sqrt{2})^2-2^2=2^2$</div>
+
+        <p>Now, holding $b=2$ (the adjacent side) fixed, let us derive the “Second Pythagorean Number Space” that reconstructs the opposite side $a$ and hypotenuse $c$. In the generating formula $(m,n)$ for Pythagorean triples, seeking the smallest integer pair yielding $b=2mn=2$ gives:</p>
+
+        <div class="math-center">$mn=1 \Longrightarrow m=1,n=1$ (which is a collapsed triangle)</div>
+
+        <p>However, the algorithm of Universal Harmonic Proportions chooses “an increase in resolution” at this point. Rather than accepting a collapsed state (a loss of dimension), let us temporarily suspend the constraints of ordinary integer arithmetic and expand our cognition into the domain of real numbers, raising cognitive resolution by one order to reach the as-yet-unseen minimal combination required for the system to subsist. The generating formula $(m,n)$ for Pythagorean triples is:</p>
+
+        <div class="math-block">
+          $a=m^2-n^2$<br>
+          $b=2mn$<br>
+          $c=m^2+n^2$
+        </div>
+
+        <p>Substituting the integer $b=2$ here gives:</p>
+
+        <div class="math-block">
+          $2mn=2$<br>
+          $mn=1$
+        </div>
+
+        <p>Among the pairs $(m,n)$ satisfying $mn=1$, the combination with the highest resolution (scale) is $(\sqrt{2},1/\sqrt{2})$.</p>
+
+        <div class="math-block">
+          $a=m^2-n^2=(\sqrt{2})^2-(1/\sqrt{2})^2=(4/2)-(1/2)=3/2$<br>
+          $b=2mn=2(\sqrt{2})(1/\sqrt{2})=2$<br>
+          $c=m^2+n^2=(\sqrt{2})^2+(1/\sqrt{2})^2=(4/2)+(1/2)=5/2$<br>
+          $(3/2)^2+2^2=(5/2)^2$<br>
+          $3^2+4^2=5^2$<br>
+          $(9+16=25)$
+        </div>
+
+        <p>Thus, while maintaining $b=2$, the system undergoes a phase transition into the ratio $3:4:5$. The unstable shadow of $\sqrt{2}$ lurking within the tonic $1/1$ transforms its role—through an elevation of cognitive resolution—and lands upon the rational-number harmony of “$4/3$ (Perfect 4th)” within the $3:4:5$ system.</p>
+
+        <div class="math-center">$1^2+1^2=(\sqrt{2})^2 \rightarrow \text{Quantum Leap} \rightarrow 3^2+4^2=5^2$</div>
+
+        <p>This “phase transition” signifies that even the tonic $1/1$—the most stable of numerical ratios—harbors a “fluctuation” and carries within itself the active will to organize harmonic relationships with tones such as the Perfect 5th, Perfect 4th, Just 3rd, and Just 6th.</p>
+      </section>
+      <section id="sec6">
+        <h2>§6 Universal Harmonic Proportions</h2>
+        <p>The ancient Greek philosopher Archytas (Ἀρχύτας, 428–347? BCE), a disciple of Philolaus, proved that between the ratio “$n:n+1$” there exists a “discontinuity” that can never be divided evenly within the dimension of integers ``. This is called an epimoric ratio ``. The Greek word <em>epimorios</em> (ἐπίμοριος) means “having one part added above.” ``</p>
+        <p>In “Universal Harmonic Proportions,” which extends the aforementioned “Classical Harmonic Proportions” (up to the prime $5$) into harmonies of the prime $7$ and beyond, this “discontinuity” is raised up as the “altitude” of a right triangle, forming $(n,\sqrt{2n+1},n+1)$ ``.</p>
+        <p>The irrational number $\sqrt{2n+1}$ rising between the ratio $n:n+1$ is simultaneously a geometric “altitude” and an “informational fluctuation” that arises when a discrete integer system (digital) attempts to describe a continuous real-number space (analog) ``. Such irrational numbers function as latent indeterminacies that enable the system to transition into higher-dimensional integer ratios rather than remaining confined to a single dimension ``. By the Pythagorean theorem, ``</p>
+
+        <div class="math-center">$n^2+(\sqrt{2n+1})^2=(n+1)^2$</div>
+
+        <p>This signifies a state in which the irrational number $\sqrt{2n+1}$ is folded inside the ratio formed by the integers $n$ and $n+1$ ``. In Universal Harmonic Proportions, an irrational number is recognized as “a transitional vector through which a number that was once $(2n+1)$ passes through the folded state of $\sqrt{2n+1}$ in order to undergo a phase transition into a $(2n+1)$ possessing an even deeper timbre.” ``</p>
+        <p>By elevating cognitive resolution and multiplying the entire system by $\sqrt{2n+1}$, the irrational number undergoes a phase transition into an integer ``. At this moment, the former “hypotenuse” transforms into the “limit state” that summons forth the next system ``.</p>
+
+        <div class="math-block">
+          Operation: Square $\sqrt{2n+1}$ to obtain the real number $2n+1$ ``.<br>
+          $(n\times\sqrt{2n+1})^2+(2n+1)^2=((n+1)\times\sqrt{2n+1})^2$<br>
+          $n^2(2n+1)+(2n+1)^2=(n+1)^2(2n+1)$<br>
+          $n^2+(2n+1)=(n+1)^2$<br>
+          $(n+1)^2-(2n+1)=n^2$<br><br>
+          Critical Point: $(n+1)^2-(2n+1)=n^2$. This equation demonstrates that the “foundation $n$” of the old system is preserved as the “seed” of the next system ``.
+        </div>
+
+        <p>Taking $2n+1$, which has undergone a phase transition from an irrational to a rational number, as an element of the new system, we use the Pythagorean triple generating formula $(m,n)$ to land upon the “next integer ratio with elevated resolution.” `` Here, what was formerly the “opposite side” or “hypotenuse” permutes its role into “another side” of the new triangle ``.</p>
+        <p>This is not an arbitrary choice, but a mathematical optimization that uses the Pythagorean triple generating formula to derive “the smallest integer solution that inherits the information of the old system with the highest fidelity.” `` As already stated, the “Energy Minimization Formula for Odd Systems” in Universal Harmonic Proportions is: ``</p>
+
+        <div class="math-block">
+          $b=\frac{a^2-1}{2}$<br>
+          $c=\frac{a^2+1}{2}$
+        </div>
+
+        <p>However, in the factorization $(c-b)(c+b)=a^2$ of $c^2-b^2=a^2$ mentioned earlier, when $a$ is an even number, the right-hand side $a^2$ is always a multiple of $4$ ``. In this case, the necessary minimal path (state of minimum energy) to obtain integer solutions $b,c$ shifts from the difference $(c-b)=1$ to the difference $(c-b)=2$ ``. This is because when the difference is $1$, $(c+b)$ becomes odd, making it impossible for their product to be a multiple of $4$ (even) ``.</p>
+
+        <div class="math-block">
+          $(c-b)=2$<br>
+          $2(c+b)=a^2$<br>
+          $c+b=\frac{a^2}{2}$
+        </div>
+
+        <p>Substituting $c=b+2$ here yields the “Energy Minimization Formula for Even Systems” in Universal Harmonic Proportions ``. This is the Pythagorean triple generating formula attributed to Plato ``.</p>
+
+        <div class="math-block">
+          $b=\frac{a^2}{4}-1$<br>
+          $c=\frac{a^2}{4}+1$
+        </div>
+
+        <p>In the “phase transition” of the system described above, the phenomenon in which the foundation $n$ of the old system is preserved as $(n+1)^2-(2n+1) = n^2$ coincides with “fractal self-similarity” and “recursive structure,” unfolding into higher orders while preserving past foundations ``.</p>
+        <p>Universal Harmonic Proportions is the generalization of the process by which Just Intonation, composed of simple integer ratios, tunes itself while incorporating higher-order primes; it is a self-generating algorithm that transforms the irrational numbers (discontinuities) latent within lower-order integer ratios into new integer units through dimensional expansion, autonomously continuing to evolve toward higher-order, more complex harmonies (Pythagorean triples) ``.</p>
+      </section>
+      <section id="sec7">
+        <h2>§7 Mathematical Verification of the Minimal Path</h2>
+        <p>① Right triangle $\sqrt{7}:3:4$ signifies that behind the “Perfect 4th” $3:4$, there lurks the irrational number $\sqrt{7}$ ``.</p>
+
+        <div class="math-block">
+          Phase Transition: Square $\sqrt{7}$ to obtain the integer $7$ ``.<br>
+          Permutation: Permute the role of the crystallized $7$ into a new “side (opposite side)” and fix the adjacent side at $24$ ``.<br>
+          $7^2 + 24^2 = 25^2$<br>
+          Result: Lands upon $7:24:25$ ``.
+        </div>
+
+        <p>Deepening: $\sqrt{7}$, which resided in the shadow of the Perfect 4th ($3:4$), transforms its role and settles as the “starting point ($7$)” of the higher-resolution system $7:24:25$ incorporating the 7th harmonic ``. $7:24$ represents the “7th-harmonic Major 6th + Octave” ($2\times 12:7$) and its inversion ($7:3\times 2^2$, Septimal Minor 3rd) ``.</p>
+        <p>② Right triangle $\sqrt{11}:5:6$ signifies that behind the “Just Major 6th” $5:6$, there lurks the irrational number $\sqrt{11}$ ``.</p>
+
+        <div class="math-block">
+          Phase Transition: Square $\sqrt{11}$ to obtain the integer $11$ ``.<br>
+          Limit: $6^2 - 11 = 25 \ (5^2)$. The squared space and the linear space touch at the critical point ``.<br>
+          $11^2 + 60^2 = 61^2$<br>
+          Result: Lands upon $11:60:61$ ``.
+        </div>
+
+        <p>Deepening: $6$ becomes $60$, and $60 = 2\times 3\times 5\times 2$, meaning that $2:3, 3:4, 5:6$ are encompassed within it ``. Side permutation occurs, extending harmonic proportion to the prime $11$ and further reaching its tendrils toward $61$, the 18th prime number ``.</p>
+        <p>Furthermore, the differences $60-11=49=7^2$ and $61-11=50=25\times 2$ also suggest a harmonic return toward the harmonic proportions of the primes $7$ and $5$ ``.</p>
+        <p>③ Right triangle $\sqrt{13}:6:7$ signifies that behind the “Septimal Minor 3rd” $6:7$, there lurks the irrational number $\sqrt{13}$ ``.</p>
+
+        <div class="math-block">
+          Phase Transition: Square $\sqrt{13}$ to obtain the integer $13$ ``.<br>
+          Limit: $7^2 - 13 = 6^2$. The squared space and the linear space touch at the critical point ``.<br>
+          $5^2 + 12^2 = 13^2$<br>
+          Result: Lands upon $5:12:13$ ``.
+        </div>
+
+        <p>Deepening: $\sqrt{13}$, which resided in the shadow of the “Septimal Minor 3rd” $6:7$, brings forth a new system $5:12:13$ that contains the prime $13$ with higher resolution while simultaneously returning deeply to the primes $2,3,5$ ``. $5:12$ represents the “Just Minor 3rd + Octave” ($2\times 6:5$) and its inversion ($5:3\times 2^2$, Just Major 6th) ``.</p>
+        <p>Here, let us consider why $7$ and $11$ became new opposite sides while $13$ permuted its role into the hypotenuse ``. This is because, as Fermat’s theorem on sums of two squares demonstrates, there is a number-theoretic constraint requiring a prime number to take the form “$4k+1$” in order to become the hypotenuse $c$ of a right triangle ``.</p>
+        <p>Fermat’s theorem on sums of two squares states that “a prime number $p$ that leaves a remainder of $1$ when divided by $4$ can be expressed as the sum of two squares $p=x^2+y^2$ (where $x,y$ are both integers).” Applying the Pythagorean theorem here gives: ``</p>
+
+        <div class="math-block">
+          $a^2 + b^2 = (\sqrt{p})^2$<br>
+          $c = \sqrt{p}$
+        </div>
+
+        <p>This means that for the hypotenuse $c$ of a right triangle to be a prime number, the condition “$4k+1$” (leaving a remainder of $1$ when divided by $4$) is required ``. The property of Fermat’s theorem on sums of two squares does not apply to primes of the form $4k+3$ ($3,7,11,\dots$), whereas ``</p>
+
+        <div class="math-center">$4\times 3 + 1 = 13$</div>
+
+        <p>shows that $13$, belonging to the primes of the form $4k+1$ ($5,13,17,\dots$), satisfies this condition ``. Because primes leaving a remainder of $3$ when divided by $4$ ($3,7,11$) cannot become the hypotenuse $c$, they inevitably permute their role into the opposite side $a$ adjacent to the right angle, while primes leaving a remainder of $1$ when divided by $4$ ($13$) accomplish a quantum leap into the “measure” itself—the hypotenuse ``.</p>
+        <p>Incidentally, the ratios of the minor triad containing the “Septimal Minor 3rd” $7/6$, “Septimal Minor 6th” $14/9$, and “Septimal Harmonic 7th” $7/4$ are as follows: ``</p>
+
+        <div class="math-block">
+          1st : Septimal Minor 3rd : Perfect 5th<br>
+          $= 1 : (7/6) : (3/2) = 6 : 7 : 9$<br>
+          Perfect 4th : Septimal Minor 6th : Perfect 8th<br>
+          $= (4/3) : (14/9) : 2 = 6 : 7 : 9$<br>
+          Perfect 5th : Harmonic 7th : Just Major 2nd $\times 2$<br>
+          $= (3/2) : (7/4) : (2\times 9/8) = 6 : 7 : 9$
+        </div>
+
+        <p>Applying these ratios to the formula for “Classical Harmonic Proportions” yields: ``</p>
+
+        <div class="math-center">$(7 - 6) : (9 - 7) = 1 : 2 \neq 2 : 3$</div>
+
+        <p>which does not hold, and thus does not fall under Classical Harmonic Proportions ``. However, it is evident that the natural minor triad $6:7:9$ in 7-limit Just Intonation is composed of smaller integer values than the minor triad $10:12:15$ in 5-limit Just Intonation, forming an extraordinarily consonant relationship ``. This enables us to interpret the algorithm of Universal Harmonic Proportions not merely as “evolution = complexification,” but as a superposition of bidirectional movements incorporating “deepening = return toward deeper harmony.” ``</p>
+        <p>As seen above, a more dynamic form of harmony—one that cannot be contained within the existing frameworks of the Pythagorean worldview up to prime $3$ or Just Intonation up to prime $5$—was already latent within the foundational consonant relation of the “Perfect 4th.” ``</p>
+      </section>
+      <section id="sec8">
+        <h2>§8 Doubling the Cube</h2>
+        <p>Archytas, who discovered harmony in the epimoric ratio $n:n+1$, was also the first person recorded in surviving literature to incorporate not only the prime $5$, but also the prime $7$ into musical scales. He devised the following three tetrachords used for tuning the ancient four-stringed lyre. Expressed in terms of frequency ratios, their intervals are:</p>
+
+        <div class="math-block">
+          Enharmonion: $1/1, \ 28/27, \ 16/15, \ 4/3$<br>
+          Diatonikon: $1/1, \ 28/27, \ 32/27, \ 4/3$<br>
+          Chromatikon: $1/1, \ 28/27, \ 9/8, \ 4/3$
+        </div>
+
+        <p>$28/27$ equals $7\times 2^2/3^3$, and can be unraveled as a 5th relation with intervals containing the prime $7$, such as $14/9\times 2/3$ or $7/6\times 2(2/3)^2$. Let us integrate the intervals derived from these three tetrachords and their reciprocals within a single octave.</p>
+
+        <div class="math-block">
+          $1/1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Fundamental Tone<br>
+          $28/27$ &nbsp;&nbsp;&nbsp;&nbsp; Septimal Semitone<br>
+          $16/15$ &nbsp;&nbsp;&nbsp;&nbsp; Just Semitone<br>
+          $9/8$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Whole Tone<br>
+          $7/6$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Minor 3rd<br>
+          $32/27$ &nbsp;&nbsp;&nbsp;&nbsp; Pythagorean Minor 3rd<br>
+          $4/3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Perfect 4th<br>
+          $3/2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Perfect 5th<br>
+          $14/9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Minor 6th<br>
+          $8/5$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Just Minor 6th<br>
+          $27/16$ &nbsp;&nbsp;&nbsp;&nbsp; Pythagorean Major 6th<br>
+          $12/7$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Major 6th<br>
+          $16/9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pythagorean Minor 7th
+        </div>
+
+        <p>Introducing the string-to-string ratios $36:35, \ 8:7, \ 5:4$ into this framework yields the following tuning system:</p>
+        <p>“Tuning System Derived from Archytas’s Three Tetrachords”</p>
+
+        <div class="math-block">
+          $1/1$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Unison<br>
+          $36/35$ &nbsp;&nbsp;&nbsp;&nbsp; Archytas’s Enharmonic Diesis<br>
+          $28/27$ &nbsp;&nbsp;&nbsp;&nbsp; Septimal Miniscule 2nd<br>
+          $16/15$ &nbsp;&nbsp;&nbsp;&nbsp; Minor Diatonic Semitone<br>
+          $9/8$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Major Whole Tone<br>
+          $8/7$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Whole Tone<br>
+          $7/6$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Minor 3rd<br>
+          $32/27$ &nbsp;&nbsp;&nbsp;&nbsp; Pythagorean Minor 3rd<br>
+          $5/4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Just Major 3rd<br>
+          $9/7$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Major 3rd<br>
+          $4/3$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Perfect 4th<br>
+          $7/5$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Tritone<br>
+          $10/7$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Tritone<br>
+          $3/2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Perfect 5th<br>
+          $14/9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Minor 6th<br>
+          $8/5$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Just Minor 6th<br>
+          $27/16$ &nbsp;&nbsp;&nbsp;&nbsp; Pythagorean Major 6th<br>
+          $12/7$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Major 6th<br>
+          $7/4$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Septimal Harmonic 7th<br>
+          $16/9$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Pythagorean Minor 7th<br>
+          $15/8$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Classic Major 7th<br>
+          $27/14$ &nbsp;&nbsp;&nbsp;&nbsp; Septimal Semitone<br>
+          $35/18$ &nbsp;&nbsp;&nbsp;&nbsp; Septimal Neutral 7th
+        </div>
+
+        <p>Although this tuning system composed of $23$ intervals was not invented by Archytas himself, its ratios are necessarily derived from his mathematics, already adopting modern microtonal intervals involving the prime $7$ in ancient Greece roughly $2500$ years ago.</p>
+        <p>As stated earlier, Archytas declared that “the epimoric ratio $n:n+1$ cannot be divided evenly”. That holds true under the limiting condition “within the same dimension (a plane)”. Universal Harmonic Proportions answers this by stating: “If it cannot be divided, one need only ascend a dimension and encompass it”. This proves that uncertain irrational numbers were in fact a “vertical pressure” driving the system upward toward higher-order integer ratios ($3:4:5$ or $7:24:25$).</p>
+        <p>Archytas is also famous for solving the “problem of doubling the cube” through geometric “motion”. The solution he devised is regarded as one of the most beautiful and astonishing in the history of mathematics.</p>
+        <p>Doubling the cube is the problem of “finding the edge length of a cube having twice the volume of a given cube”; in an era dominated by plane geometry, Archytas solved it using the intersection of three three-dimensional curved surfaces (a cylinder, a cone, and a torus). The task he undertook in this problem was “establishing two mean proportionals ($x,y$) between $1$ and $2$”.</p>
+
+        <div class="math-center">$1:x=x:y=y:2$</div>
+
+        <p>By leaping beyond the constraints of straightedge and compass (the two-dimensional plane) into three-dimensional curved surfaces—a cylinder, a cone, and a torus—Archytas raised the irrational number $\sqrt[3]{2}$ into space as “the point of intersection of three surfaces,” fixing it within a continuous proportion (harmony).</p>
+        <p>First, let the intersection point inside the three-dimensional Cartesian coordinate system $XYZ$ centered at the origin $O$ be $P(x,y,z)$. Let the point obtained by projecting this point $P$ perpendicularly onto the two-dimensional $XY$-plane (the plane $z=0$) be $P'(x,y,0)$.</p>
+        <p>Here, relative to the origin $O(0,0,0)$, if we let the length of line segment $OP$ connecting origin $O$ and point $P$ be $\rho$ (rho), and the length of line segment $OP'$ connecting origin $O$ and the projected point $P'$ be $r$, then by the Pythagorean theorem,</p>
+
+        <div class="math-center">$\rho^2 = r^2 + z^2$</div>
+
+        <p>Because the length $r$ of line segment $OP'$ corresponds to $P'(x,y,0)$, by the Pythagorean theorem,</p>
+
+        <div class="math-block">
+          $r^2 = x^2 + y^2$<br>
+          $r = \sqrt{x^2 + y^2}$
+        </div>
+
+        <p>Similarly, because the length $\rho$ of line segment $OP$ corresponds to $P(x,y,z)$,</p>
+
+        <div class="math-block">
+          $\rho^2 = (\sqrt{x^2 + y^2})^2 + z^2$<br>
+          $\rho^2 = x^2 + y^2 + z^2$<br>
+          $\rho = \sqrt{x^2 + y^2 + z^2}$
+        </div>
+
+        <p>Using this relation, the Pythagorean theorem establishes $\rho^2 = r^2 + z^2$ between the three-dimensional spatial distance $\rho$ and the two-dimensional planar distance $r$.</p>
+        <p>Archytas defined the following three curved surfaces in the $XYZ$ coordinate space and demonstrated that their point of intersection $P$ satisfies this proportion.</p>
+
+        <div class="math-block">Cylinder: $x^2 + y^2 = 2x$</div>
+
+        <p>A cylinder of radius $1$ passing through the origin $O$ and centered on the line parallel to the $Z$-axis through the point $(1,0,0)$ on the $X$-axis.</p>
+
+        <div class="math-block">Cone: $x^2 + y^2 + z^2 = 4x^2$</div>
+
+        <p>This equation represents a cone formed by rotating a $1:\sqrt{3}:2$ right triangle—whose three vertices are the origin $O$, the point $(1,0,0)$ on the $X$-axis, and the point $(1,\sqrt{3},0)$—around the $X$-axis.</p>
+
+        <div class="math-block">Torus: $x^2 + y^2 + z^2 = 2\sqrt{x^2 + y^2}$</div>
+
+        <p>The torus of this equation is a doughnut-shaped figure obtained by rotating a circle of radius $1$ centered at $(1,0,0)$ and passing through the origin $O$ and $(1,0,1)$ around the $Z$-axis through the origin $O$.</p>
+        <p>Closed at the origin so that its central hole shrinks to an infinitesimal point, this “horn torus” represents the limit state in which the “inner circle radius” of an ordinary torus becomes equal to the “outer tube radius,” possessing a structure whose surface touches itself at a single central point.</p>
+        <p>As already noted, the distance in three-dimensional space is $\rho = \sqrt{x^2 + y^2 + z^2}$ and the distance on the two-dimensional plane obtained by projection is $r = \sqrt{x^2 + y^2}$; substituting these values transforms the equations of the three surfaces as follows:</p>
+
+        <div class="math-block">
+          Equation of the Cylinder: $(\sqrt{x^2 + y^2})^2 = 2x$<br>
+          $r^2 = 2x$<br><br>
+          Equation of the Cone: $(\sqrt{x^2 + y^2 + z^2})^2 = 4x^2$<br>
+          $\rho^2 = (2x)^2$<br>
+          $\rho = 2x$<br>
+          $x = \frac{\rho}{2}$<br><br>
+          Equation of the Torus: $(\sqrt{x^2 + y^2 + z^2})^2 = 2\sqrt{x^2 + y^2}$<br>
+          $\rho^2 = 2r$<br>
+          $\frac{\rho}{2} = \frac{r}{\rho}$
+        </div>
+        <p>Here, substitute $x = \frac{\rho}{2}$ obtained from the cone into the cylinder equation $r^2 = 2x$.</p>
+
+        <div class="math-block">
+          $r^2 = 2\left(\frac{\rho}{2}\right)$<br>
+          $r^2 = \rho$<br>
+          $\frac{r}{\rho} = \frac{1}{r}$
+        </div>
+
+        <p>Connecting this with the equation $\frac{\rho}{2} = \frac{r}{\rho}$ obtained from the torus yields the following continuous proportion:</p>
+
+        <div class="math-center">$\frac{\rho}{2} = \frac{r}{\rho} = \frac{1}{r}$</div>
+
+        <p>Since $\frac{\rho}{r} = r$ from this equation, we have $\rho = r^2$, and substituting this further into $\frac{\rho}{2} = \frac{r}{\rho}$ yields:</p>
+
+        <div class="math-block">
+          $\frac{r^2}{2} = \frac{1}{r}$<br>
+          $r^3 = 2$<br>
+          $r = \sqrt[3]{2}$
+        </div>
+
+        <p>Consequently, the distance $r = \sqrt[3]{2}$ obtained by projecting the intersection point $P$ of these three surfaces onto the $XY$-plane becomes the edge length of a cube with twice the volume. Thus, relative to a cube of edge length $1$ and volume $1$, a similar figure with twice the volume is proven to be a cube of edge length $r = \sqrt[3]{2}$.</p>
+
+        <div class="math-block">
+          $1 : \sqrt[3]{2} = \sqrt[3]{2} : (\sqrt[3]{2})^2 = (\sqrt[3]{2})^2 : 2$<br>
+          $\frac{1}{\sqrt[3]{2}} = \frac{\sqrt[3]{2}}{(\sqrt[3]{2})^2} = \frac{(\sqrt[3]{2})^2}{2}$<br>
+          $1 : \sqrt[3]{2} : \sqrt[3]{4} : 2$<br><br>
+          Ratio of cube edges: $1 : \sqrt[3]{2} : 2$<br>
+          Ratio of cube volumes: $1 : 2 : 8$
+        </div>
+
+        <p>What makes Archytas’s solution so remarkable is that rather than attempting to construct the complex three-dimensional intersection point $P$ directly with straightedge and compass, he presented it as the distance $r$ from the origin $O$ to the point $P'$ projected perpendicularly onto the two-dimensional $XY$-plane.</p>
+        <p>In Universal Harmonic Proportions as well, the “dimensional leap” is not a literary metaphor, but a dynamic process of “ascending one dimension in cognition so as to bring forth an unseen order of integers.” While affirming the mathematics handed down from Pythagoras to Archytas, this algorithm evolves it from a “theory of static ratios” into a “theory of dynamic phase transitions.”</p>
+        <p>Furthermore, the continuous proportion $1:\sqrt[3]{2}:\sqrt[3]{4}:2$ discovered by Archytas is not merely a geometric solution for doubling the volume of a cube. This geometric progression is also a higher-dimensional blueprint showing what wondrous structures lie hidden within the space spanning from the tonic ($1/1$) to the octave ($2/1$).</p>
+      </section>
+      <section id="sec9">
+        <h2>§9 The Savage Mind</h2>
+        <p>The “canonical formula for myth transformation” proposed by the cultural anthropologist Claude Lévi-Strauss in works such as <em>Structural Anthropology</em>, <em>Mythologiques</em>, and <em>The Jealous Potter</em> describes the mathematics of “Role Permutation” and “phase transition” presented here on the horizon of cultural anthropology and structuralism ``. The formula employs the following function: ``</p>
+
+        <div class="math-center">$F_x(a) : F_y(b) \simeq F_x(b) : F_{a^{-1}}(y)$</div>
+
+        <p>In this formula, the exchange of “terms $a,b$” and “functions $x,y$,” together with the “inverted term $a^{-1}$” appearing at the end, shares the exact same structure as the phase transition process of right triangles ``.</p>
+        <p>This formula describes the process by which an “indeterminacy” arising within a system transitions into a new stable structure by undergoing role permutation and dimensional inversion (a double twist) ``. Let us compare this with the “phase transition from $2:\sqrt{5}:3$ to $3:4:5$” already discussed ``.</p>
+        <p>First, let us define the “numbers” in a right triangle as “terms $a,b$” and their “roles” as “function $F$.” ``</p>
+
+        <div class="math-block">
+          [Terms] $a=\sqrt{5}$ (irrational number), $b=3$ (integer) ``<br>
+          [Functions] $x=$ Side (opposite/adjacent side), $y=$ Measure ``
+        </div>
+
+        <p>Here, the function “Side” signifies the “opposite or adjacent side of a right triangle,” while the function “Measure” signifies the “hypotenuse serving as the standard for the entire system.” `` Thus, the left-hand side $F_x(a):F_y(b)$ of the formula becomes: ``</p>
+
+        <div class="math-center">$F_{\text{Side}}(\sqrt{5}) : F_{\text{Measure}}(3)$</div>
+
+        <p>This represents the limit state “$2^2+(\sqrt{5})^2=3^2$” within the $2:\sqrt{5}:3$ system ``. Here, the stable integer ($3$) and the uncertain irrational number ($\sqrt{5}$) coexist in a state of tension within the same system ``. In mythology, this is understood as the emergence of a “contradiction to be resolved.” ``</p>
+        <p>The symbol “$\simeq$” used by Lévi-Strauss in his formula does not mean equality, but signifies a “quantum leap” or a “topological transformation of structure.” `` In Universal Harmonic Proportions, the active operation (scaling) of “multiplying the entire system by $\sqrt{5}$ to elevate resolution” corresponds to this symbol ``.</p>
+        <p>Let us next examine the “role permutation” and “double twist” on the right-hand side, $F_x(b):F_{a^{-1}}(y)$ ``.</p>
+
+        <div class="math-center">$F_{\text{Side}}(3) : F_{(\sqrt{5})^2}(\text{Measure})$</div>
+
+        <p>Term $b$ ($3$), which carried the measure (function $y$) of “hypotenuse” in the old system, is permuted in the new system into the partial function (function $x$) of “side.” `` That is, it coincides with the state in which “the initial hypotenuse $3$ undergoes a ‘Role Permutation’ into the opposite side $3$ of the new system.” ``</p>
+        <p>The term “$F_{a^{-1}}(y)$,” widely regarded as the most enigmatic part of Lévi-Strauss’s formula, signifies the extreme inversion in which “a term becomes a function, and a function becomes a term.” `` In Universal Harmonic Proportions, term $a$ ($\sqrt{5}$), which was a liminal irrational number, undergoes a “phase transition” into the stable integer $5$ through the decision of squaring ``. This $(\sqrt{5})^2$ may be understood as corresponding to $a^{-1}$ ``.</p>
+        <p>In the old system, term $a$ ($\sqrt{5}$) bore the qualities of “irrationality, fluctuation, and dissonance.” `` Through the decision of squaring, it undergoes a phase transition into $5$, which possesses the diametrically opposite qualities of “integer, stability, and consonance.” `` Whereas in mathematics ``</p>
+
+        <div class="math-center">$a^{-1} = 1/a \quad (a\neq 0)$</div>
+
+        <p>so that when $a=\sqrt{5}$, $a^{-1}$ is $1/\sqrt{5}$, in structuralism $a^{-1}$ (the inversion of a term) denotes not the mathematical reciprocal ($1/a, a\neq 0$), but this “topological reversal of qualities from an irrational number ($a$) to an integer ($a^{-1}$).” `` If we tentatively rewrite the formula in a form optimized for Universal Harmonic Proportions, we get: ``</p>
+
+        <div class="math-center">$F_x(a) : F_y(b) \simeq F_x(b) : F_{a^2}(y)$</div>
+
+        <p>That is, the rational number $(\sqrt{5})^2=5$—the “topological reversal of qualities” of the irrational number $\sqrt{5}$—comes through the inversion wherein “a term becomes a function, and a function becomes a term” to treat the pre-existing concept of “Measure” as a “term for constructing a deeper logic.” `` This makes possible a quantum leap in “depth of mathematical consistency.” `` Thus: ``</p>
+
+        <div class="math-block">
+          $F_x(a) : F_y(b) \simeq F_x(b) : F_{a^2}(y)$<br>
+          $F_{\text{Side}}(\sqrt{5}) : F_{\text{Measure}}(3) \simeq F_{\text{Side}}(3) : F_{(\sqrt{5})^2}(\text{Measure})$<br>
+          $2^2+(\sqrt{5})^2=3^2 \simeq 3^2+4^2=5^2$<br>
+          $2:\sqrt{5}:3 \simeq 3:4:5$
+        </div>
+        <p>To deepen this logic further, let us also verify the phase transitions in other right triangles ``. Term $b$, which carried the “Measure” (function $y$) in the old system, is either “permuted into a partial role” as a “side” in the new system, or “subsumed as an element” within the structure of the next system ``. This may be regarded as the structural meaning of $F_x(b)$ ``.</p>
+
+        <div class="math-block">
+          Old System: $\sqrt{7}:3:4$ ($a=\sqrt{7}, b=4$) ``<br>
+          New System: $7:24:25$ ``
+        </div>
+
+        <p>Here, if $7$, which is $a^{-1}$, were to appear on the right-hand side as function $F_{a^{-1}}(y)$ (Measure = Hypotenuse), Lévi-Strauss’s formula would maintain complete symmetry ``.</p>
+
+        <div class="math-center">$F_{\text{Side}}(\sqrt{7}) : F_{\text{Measure}}(4) \simeq F_{\text{Side}}(4\times 6) : F_{(\sqrt{7})^2}(\text{Measure})$</div>
+
+        <p>However, as seen in §7, because $7$ is a prime of the form “$4k+3$,” Fermat’s theorem on sums of two squares forbids it, by the laws of space, from becoming the hypotenuse (Measure) ``. Therefore, the equation above does not hold ``.</p>
+        <p>Consequently, the mythic structure undergoes a further “twist” here and reconfigures the right-hand side of the formula ``. Because $7$ cannot become the Measure, it lands regressively upon function $x$ (Side) ($F_7(\text{Side})$), the former Measure $4$ is subsumed into $24=4\times 6$, and a new Measure $25$ is summoned to close the system ``.</p>
+
+        <div class="math-center">$F_{\text{Side}}(\sqrt{7}) : F_{\text{Measure}}(4) \simeq F_{\text{Side}}(4\times 6) : F_{(\sqrt{7})^2}(\text{New Measure } 25)$</div>
+
+        <p>$F_x(b)$ signifies not a mere preservation of numerical value, but the incorporation of the old system’s logic (multiplicity of $4$) as the foundation of the new system’s structure ($24$) ``. The irrational number $\sqrt{7}$ is squared and retreats into $7$ ($a^{-1}$) as “the function of the new system ($F_{a^{-1}}$),” namely “side $a$” ``.</p>
+
+        <div class="math-block">
+          Old System: $\sqrt{11}:5:6$ ($a=\sqrt{11}, b=6$) ``<br>
+          New System: $11:60:61$ ``<br>
+          $F_{\text{Side}}(\sqrt{11}) : F_{\text{Measure}}(6) \simeq F_{\text{Side}}(6\times 2\times 5) : F_{(\sqrt{11})^2}(\text{Measure})$
+        </div>
+
+        <p>Here, the old system’s Measure $b=6$ is “subsumed” into the new system’s side ($60$) as $60=6\times 2\times 5$ ``. The Measure $6$ is expanded to tenfold resolution ($60$), and with the addition of the crystallized $11$, the system undergoes a phase transition into the domain of the prime $11$ ``.</p>
+
+        <div class="math-block">
+          Old System: $\sqrt{13}:6:7$ ($a=\sqrt{13}, b=7$) ``<br>
+          New System: $5:12:13$ ``<br>
+          $F_{\text{Side}}(\sqrt{13}) : F_{\text{Measure}}(7) \simeq F_{\text{Side}}(4\times 3) : F_{(\sqrt{13})^2}(\text{Measure})$
+        </div>
+
+        <p>Here, $13$, which is $a^{-1}$, appears on the right-hand side as function $F_{a^{-1}}$ (Measure = Hypotenuse) ``. Just as in the example of $3:4:5$, “the rational number ($13$) crystallized from the former irrational number” stands here as the “new Measure (Hypotenuse)” itself ``. The old system’s Measure $7$ is decomposed into $4$ and $3$ and “subsumed” within $12$ ``.</p>
+        <p>This confirms that the “discontinuity of epimoric ratios” pointed out by Archytas is not a mere replacement of numbers, but a process of “ascending in dimension so as to expand while folding the old logic inward” ``.</p>
+        <p>Claude Lévi-Strauss described the process by which the myths of archaic societies (the savage mind) resolve oppositions, contradictions, or phenomena perceived as such by exchanging roles and inverting dimensions to generate new myths ``. Myth—that is, “the savage mind”—is an operation that projects phenomena perceived as contradictory in one dimension onto a two-dimensional squared space (Pythagorean harmony), thereby fixing an unsolvable problem as “structure” ``.</p>
+        <p>Universal Harmonic Proportions proves that this very same logical circuit operates within the Physika of Numbers as Tones as an autonomous algorithm sublimating “irrational numbers (dissonance / fluctuation)” into “optimal integer ratios (new consonances)” ``. Thus, “Role Permutation” in Universal Harmonic Proportions may be said to constitute a mathematical proof of “the savage mind” as the “grid of meaning transformation” discovered by Lévi-Strauss ``.</p>
+        <p>Having analyzed myth structurally using the methods of structural linguistics, Lévi-Strauss declared within his magnum opus <em>Mythologiques</em> what that work itself is: ``</p>
+
+        <div class="quote-block">
+          <p>“I therefore claim to show, not how men think in myths, but how myths operate in men’s minds without their being aware of the fact.” (Claude Lévi-Strauss, <em>Mythologiques I: The Raw and the Cooked</em>, trans. John and Doreen Weightman; cf. Japanese ed. trans. Yōtarō Hayamizu, Misuzu Shobō, 2006, p. 20.) ``</p>
+        </div>
+
+        <p>If the structure of myth is something that “operates/thinks itself,” it is no longer a mere structure, but “life” endowed with function and autonomy ``. In other words, the Physika of Numbers as Tones—which actively generates itself through the savage mind—is also proof that Just Intonation based on natural ratios is alive ``.</p>
+      </section>
+    </article>
+
+    <nav class="nav-bottom">
+      <a href="./">← Physika Index</a>
+      <a href="./chapter2.html">Chapter 2: The Reality of the Sine Wave →</a>
+    </nav>
+    <footer>
+      <p class="author-label">Author:</p>
+      <p class="author-name">Kousuke NEZU / 根津耕昌</p>
+      <p class="author-bio">A Japanese Naturalist. Also known as the director of a small-scale publishing named "Aratama Nougeisha". My nature is Nature.</p>
+      <p class="copyright">&copy; 2026 Kousuke NEZU. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+
+    function updateButton(isDark) {
+      toggleBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
+    }
+
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+      updateButton(savedTheme === 'dark');
+    } else {
+      updateButton(window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const currentDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const nextTheme = currentDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('theme', nextTheme);
+      updateButton(nextTheme === 'dark');
+    });
+  </script>
+</body>
+</html>
