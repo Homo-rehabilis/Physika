@@ -22,7 +22,7 @@ A Japanese Naturalist. Director of the small-scale publishing house *"Aratama No
 
 ### 目次
 * **第１章：** 普遍的調和比例の定義 | DOI: [10.5281/zenodo.25791652]
-* * **第２章：** 正弦波の実在
+* **第２章：** 正弦波の実在
 * **第３章：** 純正符号変調の数理的定義 *（準備中）*
 
 ### 著者
