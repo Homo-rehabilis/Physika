@@ -8,36 +8,26 @@
 ---
 **Physika of Numbers as Tones** is an interdisciplinary inquiry into the mathematical, physical, and philosophical foundations of Just Intonation, harmonic proportions, and musical cosmology. Bridging ancient Greek harmonic theory (Pythagoras, Philolaus, Archytas), projective geometry, and structural anthropology (Claude Lévi-Strauss), this work formulates **Universal Harmonic Proportions**—an autonomous algorithm through which irrational discontinuities undergo dimensional phase transitions into higher-order natural ratios.
 
-### Web Publication
-* **English Index:** [https://github.io](https://github.io)
-* **Japanese Index:** [https://github.io](https://github.io)
-
 ### Contents
-* **Chapter 1:** Definition of Universal Harmonic Proportions — [Read Online](https://github.io) | DOI: [10.5281/zenodo.25791652](https://doi.org)
-* **Chapter 2:** Reality of the Sine Wave — [Read Online](https://github.io)
+* **Chapter 1:** Definition of Universal Harmonic Proportions | DOI:[10.5281/zenodo.25791652]
+* **Chapter 2:** Reality of the Sine Wave
 * **Chapter 3:** Mathematical Definition of Just Code Modulation *(Forthcoming)*
 
 ### Author
 **Kousuke NEZU / 根津耕昌**  
-A Japanese Naturalist. Director of the small-scale publishing house *"Aratama Nougeisha"* (あらたま◎農藝舎).  
-Portal: [https://github.io](https://github.io)
+A Japanese Naturalist. Director of the small-scale publishing house *"Aratama Nougeisha"*.  
 
 ---
 『**数と音の自然学**』（*Physika of Numbers as Tones*）は、純正律・調和比例・音楽宇宙論の数理的・物理学的・哲学的基盤を探求する論考です。ピュタゴラス、フィロラオス、アルキタスら古代ギリシアの調和理論から、射影幾何学、クロード・レヴィ＝ストロースの構造人類学までを架橋し、低次の整数比に潜む無比数（断絶）が次元の跳躍と役割の置換を経て高次の自然な整数比へと相転移する自己生成的アルゴリズム「**普遍的調和比例**」を定式化します。
 
-### 公開ページ
-* **日本語版 目次:** [https://github.io](https://github.io)
-* **英語版 目次:** [https://github.io](https://github.io)
-
 ### 目次
-* **第１章：** 普遍的調和比例の定義 — [Webで読む](https://github.io) | DOI: [10.5281/zenodo.25791652](https://doi.org)
-* **第２章：** 正弦波の実在 — [Webで読む](https://github.io)
+* **第１章：** 普遍的調和比例の定義 | DOI: [10.5281/zenodo.25791652]
+* * **第２章：** 正弦波の実在
 * **第３章：** 純正符号変調の数理的定義 *（準備中）*
 
 ### 著者
 **根津耕昌 / Kousuke NEZU**  
 ナチュラリスト。農から未来を見つめなおすリトルプレス『農藝ハンドブック』等を刊行中のあらたま◎農藝舎主人。  
-ポータルサイト: [https://github.io](https://github.io)
 
 ---
 
