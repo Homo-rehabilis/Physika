@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'physika-ver.1.0.0'; // サイトを更新したら 'physika-ver.1.0.1' のように変更してください
+﻿const CACHE_NAME = 'physika-ver.1.0.1'; // サイトを更新したら 'physika-ver.1.0.1' のように変更してください
 
 const urlsToCache = [
   './',
