@@ -11,7 +11,7 @@
 ### Contents
 * **Chapter 1:** Definition of Universal Harmonic Proportions | DOI:[10.5281/zenodo.25791652]
 * **Chapter 2:** Reality of the Sine Wave
-* **Chapter 3:** Mathematical Definition of Just Code Modulation *(Forthcoming)*
+* **Chapter 3:** Mathematical Definition of Just Pulse Code Modulation *(Forthcoming)*
 
 ### Author
 **Kousuke NEZU / 根津耕昌**  
