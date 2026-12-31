@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 以下の4行を追加 -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+
   <title>Physika of Numbers as Tones — 数と音の自然学</title>
   <script>
     (function() {
@@ -320,5 +326,50 @@
       updateButton(nextTheme === 'dark');
     });
   </script>
+
+  <!-- 更新通知バナー -->
+  <div id="updateNotification" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#181b26;border:1px solid #3b82f6;color:#fff;padding:12px 20px;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.8);z-index:10000;align-items:center;gap:14px;font-size:.8rem;font-weight:600;">
+    <span>✨ New Version</span>
+    <button id="btnUpdateReload" style="background:#2563eb;color:#fff;border:none;padding:6px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Update</button>
+  </div>
+
+  <!-- Service Worker 登録処理 -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((registration) => {
+          function trackInstalling(worker) {
+            worker.addEventListener('statechange', () => {
+              if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateNotification(registration);
+              }
+            });
+          }
+          if (registration.waiting) showUpdateNotification(registration);
+          if (registration.installing) trackInstalling(registration.installing);
+          registration.addEventListener('updatefound', () => trackInstalling(registration.installing));
+        }).catch((err) => console.log('Service Worker registration failed:', err));
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
+      });
+    }
+
+    function showUpdateNotification(registration) {
+      const notification = document.getElementById('updateNotification');
+      if (notification) {
+        notification.style.display = 'flex';
+        document.getElementById('btnUpdateReload').onclick = () => {
+          if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+        };
+      }
+    }
+  </script>
+
 </body>
 </html>
