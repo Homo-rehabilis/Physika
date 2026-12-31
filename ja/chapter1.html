@@ -670,6 +670,469 @@
       </section>
       <section id="sec3">
         <h2>§３　共にある弦</h2>
+
+<style>
+  .hf-box {
+    margin: 1.8rem 0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #111827;
+    color: #e2e8f0;
+    padding: 12px 14px;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+ 
+  .hf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0px;
+    margin-bottom: 0px;
+    font-size: 0.85rem;
+  }
+  .hf-title {
+    font-weight: 700;
+    color: #f59e0b;
+  }
+  .hf-pin {
+    background: #1e293b;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .hf-pin:hover {
+    background: #0284c7;
+    color: #fff;
+  }
+  .hf-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .hf-canvas-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111827;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .hf-box.is-pinned {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    z-index: 9999;
+    border-color: #38bdf8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  .hf-box.is-pinned .hf-body {
+    display: none;
+  }
+  .hf-box.is-pinned .hf-head {
+    gap: 8px;
+  }
+  .hf-box.is-pinned .hf-pin {
+    white-space: nowrap;
+  }
+
+  .hf-box.is-float-open {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    z-index: 9999;
+    border-color: #38bdf8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  }
+  .hf-box.is-float-open .hf-btns {
+    max-height: 80px;
+    overflow-y: auto;
+  }
+
+  .hf-canvas-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+  }
+  .hf-controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hf-status {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+  .hf-status strong {
+    color: #38bdf8;
+  }
+  .hf-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .hf-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 5px;
+    padding: 5px 3px;
+    font-size: 0.61rem;
+    font-family: ui-monospace, Menlo, monospace;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .hf-btn:hover {
+    background: #334155;
+  }
+  .hf-btn.active {
+    background: #065f46;
+    border-color: #10b981;
+    color: #ecfdf5;
+    font-weight: 700;
+  }
+</style>
+
+<figure class="hf-box" id="hfBox">
+  <div class="hf-head">
+    <span class="hf-title">Musical Right-angled Triangles:</span>
+    <button type="button" class="hf-pin" id="hfPin">📌 Pin to bottom</button>
+  </div>
+  <div class="hf-body">
+    <div class="hf-canvas-wrap">
+      <canvas id="hfCanvas"></canvas>
+    </div>
+    <div class="hf-controls">
+      <div class="hf-status" id="hfStatus">Pitch: <strong>1/1</strong> (417.60 Hz) | Triangle: Tonic (1:1:√2)
+      </div>
+      <div class="hf-btns" id="hfBtns"></div>
+    </div>
+  </div>
+</figure>
+
+<script>
+(() => {
+  const BASE_FREQ = 417.6;
+    const RATIOS = [
+    "1/1", "2/1", "3/2", "5/4", "5/3","4/3", "7/4", "33/32", "9/8", "17/8", "15/8", "16/15", "10/9", "19/9", "16/9", "6/5", "11/10", "21/20", "29/20", "7/6", "25/24", "7/5", "12/5", "13/12", "13/5", "8/5","9/5"  ];
+
+  function hasPrime(rStr, p) {
+    const [n, d] = rStr.split("/").map(Number);
+    return (n % p === 0) || (d % p === 0);
+  }
+
+  function getPrimeLimit(n, d) {
+    let v = n * d;
+    if (v <= 1) return 1;
+    let maxP = 2, f = 2;
+    while (f * f <= v) {
+      while (v % f === 0) { maxP = f; v = Math.floor(v / f); }
+      f++;
+    }
+    return v > 1 ? v : maxP;
+  }
+
+  function getTriangle(num, den, contextRatio = "1/1") {
+    const rStr = `${num}/${den}`;
+        if (rStr === "4/3") {
+      return {
+        ratio: "4/3", la: "√7", lb: "3", lc: "4",
+        irrA: true, irrB: false, irrC: false, isPyth: false,
+        sinT: Math.sqrt(7) / 4, name: "7-Limit (√7:3:4)"
+      };
+    }
+    if (rStr === "3/2") {
+      if (hasPrime(contextRatio, 13)) {
+        return {
+          ratio: "3/2", la: "3", lb: "2", lc: "√13",
+          irrA: false, irrB: false, irrC: true, isPyth: false,
+          sinT: 3 / Math.sqrt(13), name: "Hub to 13 (2:3:√13)"
+        };
+      }
+      return {
+        ratio: "3/2", la: "√5", lb: "2", lc: "3",
+        irrA: true, irrB: false, irrC: false, isPyth: false,
+        sinT: Math.sqrt(5) / 3, name: "Hub to 5 (2:√5:3)"
+      };
+    }
+    if (rStr === "1/1") {
+      return {
+        ratio: "1/1", la: "1", lb: "1", lc: "√2",
+        irrA: false, irrB: false, irrC: true, isPyth: false,
+        sinT: 1 / Math.sqrt(2), name: "Tonic (1:1:√2)"
+      };
+    }
+    const cVal = Math.max(num, den);
+    const bVal = Math.min(num, den);
+    const diffSq = Math.round(cVal * cVal - bVal * bVal);
+    const aVal = Math.sqrt(diffSq);
+    const isIntA = Math.abs(aVal - Math.round(aVal)) < 1e-5;
+    const laStr = isIntA ? String(Math.round(aVal)) : `√${diffSq}`;
+    const limit = getPrimeLimit(num, den);
+    return {
+      ratio: rStr, la: laStr, lb: String(bVal), lc: String(cVal),
+      irrA: !isIntA, irrB: false, irrC: false, isPyth: isIntA,
+      sinT: aVal / cVal,
+      name: `${limit}-Limit (${laStr}:${bVal}:${cVal})`
+    };
+  }
+
+  let audioCtx = null;
+  function playKalimba(num, den) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const freq = BASE_FREQ * (num / den);
+
+    const osc1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(freq * 1.015, now);
+    osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.01);
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(0.05, now + 0.004);
+    g1.gain.exponentialRampToValueAtTime(0.0005, now + 2.2);
+
+    const osc2 = audioCtx.createOscillator();
+    const g2 = audioCtx.createGain();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(freq * 2.756, now);
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(0.015, now + 0.003);
+    g2.gain.exponentialRampToValueAtTime(0.0005, now + 0.28);
+
+    osc1.connect(g1).connect(audioCtx.destination);
+    osc2.connect(g2).connect(audioCtx.destination);
+    osc1.start(now); osc2.start(now);
+    osc1.stop(now + 2.2); osc2.stop(now + 0.3);
+  }
+
+  let currRatio = "1/1";
+  let currTri = getTriangle(1, 1, "1/1");
+  let prevTri = getTriangle(5, 4, "1/1");
+  let animTheta = Math.asin(currTri.sinT);
+
+  const box = document.getElementById("hfBox");
+  const pinBtn = document.getElementById("hfPin");
+  const canvas = document.getElementById("hfCanvas");
+  const ctx = canvas.getContext("2d");
+  const statusEl = document.getElementById("hfStatus");
+  const btnsEl = document.getElementById("hfBtns");
+
+
+  pinBtn.addEventListener("click", () => {
+    if (box.classList.contains("is-pinned")) {
+      box.classList.remove("is-pinned");
+      box.classList.add("is-float-open");
+      pinBtn.textContent = "Minimize";
+    } else {
+      box.classList.remove("is-float-open");
+      box.classList.add("is-pinned");
+      pinBtn.textContent = "Open";
+    }
+  });
+
+  function selectRatio(rStr) {
+    const [num, den] = rStr.split("/").map(Number);
+    prevTri = currTri;
+    currTri = getTriangle(num, den, currRatio);
+    currRatio = rStr;
+
+    playKalimba(num, den);
+
+    document.querySelectorAll(".hf-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.r === rStr);
+    });
+    const hz = (BASE_FREQ * (num / den)).toFixed(2);
+    const color = currTri.isPyth ? "#10b981" : "#94a3b8";
+    statusEl.innerHTML =
+      `Pitch: <strong>${rStr}</strong> (${hz} Hz) | ` +
+      `Triangle: <span style="color:${color};font-weight:700">${currTri.name}</span>`;
+  }
+
+  RATIOS.forEach(r => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hf-btn" + (r === "1/1" ? " active" : "");
+    b.dataset.r = r;
+    b.textContent = r;
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      selectRatio(r);
+    });
+    btnsEl.appendChild(b);
+  });
+
+
+  canvas.addEventListener("click", () => {
+    const [n, d] = currRatio.split("/").map(Number);
+    playKalimba(n, d);
+  });
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      requestAnimationFrame(draw);
+      return;
+    }
+    if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+    }
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const W = rect.width;
+    const H = rect.height;
+
+    const targetTheta = Math.asin(Math.min(1, Math.max(0, currTri.sinT)));
+    animTheta += (targetTheta - animTheta) * 0.16;
+
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = W * 0.36;
+    const cy = H * 0.54;
+    const R = H * 0.32;
+    const P = (x, y) => [cx + x * R * 2, cy - y * R * 2];
+    const compact = W < 360;
+
+    ctx.strokeStyle = "#4b5563";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(...P(-0.75, 0)); ctx.lineTo(...P(1.65, 0));
+    ctx.moveTo(...P(0, -0.65)); ctx.lineTo(...P(0, 0.65));
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.55)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(...P(0, -0.62)); ctx.lineTo(...P(0, 0.62));
+    ctx.stroke();
+
+    ctx.font = "11px sans-serif";
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("X", Math.min(W - 14, P(1.65, 0)[0] + 2), P(1.65, 0)[1] + 4);
+    ctx.fillText("Y", P(0, 0.65)[0] - 11, P(0, 0.65)[1] + 8);
+
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const sinT = Math.sin(animTheta);
+    const cosT = Math.cos(animTheta);
+    const ax = 0.5 * cosT, ay = 0.5 * sinT;
+    const bx = -ax, by = -ay;
+
+    const pA = P(ax, ay);
+    const pB = P(bx, by);
+    const pC = P(ax, -ay);
+    const pO = P(0, 0);
+    const pP = P(0.5, 0);
+    const pQ = P(ax, 0);
+
+    ctx.fillStyle = currTri.isPyth ? "rgba(16, 185, 129, 0.32)" : "rgba(56, 189, 248, 0.12)";
+    ctx.beginPath();
+    ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.lineTo(...pC); ctx.closePath();
+    ctx.fill();
+
+    const colA = currTri.irrA ? "#f43f5e" : "#10b981";
+    const colB = currTri.irrB ? "#f43f5e" : "#10b981";
+    const colC = currTri.irrC ? "#f43f5e" : "#10b981";
+
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = colA; ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pC); ctx.stroke();
+    ctx.strokeStyle = colB; ctx.beginPath(); ctx.moveTo(...pB); ctx.lineTo(...pC); ctx.stroke();
+    ctx.strokeStyle = colC; ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.stroke();
+
+    const rawDx = cosT > 0.08 ? (0.5 + 0.5 * sinT * sinT) / cosT : 1.45;
+    const clampedDx = Math.min(rawDx, 1.45);
+    const pD = P(clampedDx, -0.5 * sinT);
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pD); ctx.stroke();
+
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(...pC); ctx.lineTo(...pD); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const prevTh = Math.asin(Math.min(1, Math.max(0, prevTri.sinT)));
+    const pCos = Math.cos(prevTh), pSin = Math.sin(prevTh);
+    const AxP = bx + pCos, AyP = by + pSin;
+    const pAp = P(AxP, AyP);
+    const pCp = P(bx + pCos, by);
+
+    ctx.strokeStyle = "#facc15";
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(...pB); ctx.lineTo(...pAp); ctx.lineTo(...pCp); ctx.closePath();
+    ctx.stroke();
+
+    const dyA = AyP - ay;
+    if (Math.abs(dyA) > 1e-4) {
+      const tS = (-2 * ay) / dyA;
+      const Sx = ax + tS * (AxP - ax);
+      if (Sx > -0.7 && Sx < 1.8) {
+        const pS = P(Sx, -ay);
+        ctx.strokeStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.moveTo(...pA); ctx.lineTo(...pAp); ctx.lineTo(...pS);
+        ctx.moveTo(...pC); ctx.lineTo(...pCp); ctx.lineTo(...pS);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath(); ctx.arc(...pS, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.setLineDash([]);
+
+    const dots = [
+      [pO, "O", "#f59e0b", -12, 12],
+      [pP, "P", "#94a3b8", 5, 10],
+      [pQ, "Q", "#94a3b8", -12, 12],
+      [pA, "A", "#e2e8f0", 5, -6],
+      [pB, "B", "#e2e8f0", -14, 10],
+      [pC, "C", "#e2e8f0", 5, 10],
+      [pD, "D", "#a855f7", 5, -4]
+    ];
+    ctx.font = "bold 11px sans-serif";
+    dots.forEach(([pt, lbl, col, ox, oy]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(pt[0], pt[1], 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(lbl, pt[0] + ox, pt[1] + oy);
+    });
+
+    ctx.restore();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+
+
         <p>いま、原点Ｏで直交したＸＹ平面座標において、Ｏを中心とする「直径１（半径 $1/2$）」の円があるとし、$x = 1/2$ となる、Ｘ軸と円の交点をＰ $(1/2, 0)$ とする。この点Ｐから、直径１の円周上を反時計回りに移動する点Ａが、$\theta$（シータ）という距離だけ移動したとする。ここで、</p>
 
         <div class="math-center">$\text{円周} = 2\pi \times \text{半径}$</div>
