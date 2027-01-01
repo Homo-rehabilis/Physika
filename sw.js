@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'physika-';
-const CACHE_NAME = 'physika-ver.1.0.1.2'; // 更新したら番号を変更
+const CACHE_NAME = 'physika-ver.1.0.1.1'; // 更新したら番号を変更
 const EXTERNAL_CACHE = 'physika-ext-v1';
 
 const EXTERNAL_HOSTS = [
