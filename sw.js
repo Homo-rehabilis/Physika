@@ -1,5 +1,12 @@
 const CACHE_PREFIX = 'physika-';
-const CACHE_NAME = 'physika-ver.1.0.2'; // 更新したら必ず番号を変更
+const CACHE_NAME = 'physika-ver.1.0.3'; // 更新したら番号を変更
+const EXTERNAL_CACHE = 'physika-ext-v1';
+
+const EXTERNAL_HOSTS = [
+  'cdn.jsdelivr.net',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+];
 
 const urlsToCache = [
   './',
@@ -12,7 +19,6 @@ const urlsToCache = [
   './icon-512.png'
 ];
 
-// インストール時にファイルをキャッシュ（HTTPキャッシュをバイパスして最新を取得）
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
@@ -21,21 +27,41 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// 自分の接頭辞を持つ古いキャッシュのみ削除（他リポジトリのキャッシュは消さない）
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) =>
       Promise.all(
         cacheNames
-          .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+          .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== EXTERNAL_CACHE)
           .map((name) => caches.delete(name))
       )
     )
   );
 });
 
-// 自分のキャッシュだけを参照し、なければネットワークから取得
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+
+  // KaTeX / Google Fonts を一度取得したらキャッシュして再利用
+  if (EXTERNAL_HOSTS.includes(url.hostname)) {
+    event.respondWith(
+      caches.open(EXTERNAL_CACHE).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) return cached;
+          return fetch(event.request).then((response) => {
+            if (response.ok || response.type === 'opaque') {
+              cache.put(event.request, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
+
+  // 自サイト内ファイルは従来通り CACHE_NAME を参照
   event.respondWith(
     caches.open(CACHE_NAME)
       .then((cache) => cache.match(event.request))
@@ -43,7 +69,6 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// 画面側の更新ボタンが押された時に即時適用
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
