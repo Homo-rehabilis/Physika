@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="../manifest.json">
 
   <title>第１章：普遍的調和比例の定義 — 数と音の自然学</title>
   <script>
@@ -1796,7 +1796,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((registration) => {
+        navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then((registration) => {
           function trackInstalling(worker) {
             worker.addEventListener('statechange', () => {
               if (worker.state === 'installed' && navigator.serviceWorker.controller) {
