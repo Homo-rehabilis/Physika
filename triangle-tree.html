@@ -1176,12 +1176,12 @@
 
     <nav class="crumb-bar" id="crumbBar" aria-label="Derivation path"></nav>
 
-    <!-- Fixed Score Playback Panel (independent of R1–R3 rule generation) -->
+    <!-- Fixed Score Playback Panel (independent of P·S·O rule generation) -->
     <div class="score-panel" id="scorePlayPanel" role="region" aria-label="Score playback controls">
       <div class="score-head">
         <div class="score-title-wrap">
           <strong>🎼 Right-angled Triangles as Fellows in A (24 bars)</strong>
-          <span class="score-sub-note">* Fixed score (separate from R1–R3)</span>
+          <span class="score-sub-note">* Fixed score (separate from P·S·O)</span>
           <span id="scoreStatusTag" class="hf-mode-tag pyth">Ready</span>
         </div>
         <div class="score-actions">
@@ -1257,11 +1257,11 @@
       <div class="branch-meta">
         <div class="meta-controls">
           <select id="selSort" class="meta-select" aria-label="Sort candidates">
-            <option value="rule">Sort: Rule (R1→R3)</option>
+            <option value="rule">Sort: 1oct first (Barlow)</option>
             <option value="tenney">Sort: Tenney (p·q)</option>
             <option value="max">Sort: Max (p)</option>
           </select>
-          <button type="button" class="ctrl-btn active" id="btnTreeMode" title="Toggle between Sub-first (3 Rules) and full Dual (Sub + Add) pairs">Sub-first (3 Rules)</button>
+          <button type="button" class="ctrl-btn active" id="btnTreeMode" title="Toggle between Sub-first (P·S·O) and full Dual (Sub + Add) pairs">Sub-first (P·S·O)</button>
           <span style="opacity:0.65;">← scroll →</span>
         </div>
       </div>
@@ -1311,18 +1311,18 @@
           </p>
         </div>
         <div>
-          <h4>3. Causal 3 Rules (R1–R3 · BigInt Infinite Engine)</h4>
+          <h4>3. Causal $P \cup P^2$ + Octave Reduction (P·S·O · BigInt Engine)</h4>
           <p>
-            · Every candidate ratio strictly includes the newly projected $X$ (or $\mathrm{odd}(X)$), preventing warps to unseen primes.<br>
-            · <code>R1 Octave Red.</code>: $\mathrm{odd}(X)/2^n$, $2^n/X$, and parent ratio denominator doubling.<br>
-            · <code>R2 Side Link</code>: Parent integer side $s$ yielding $X/s$ and $\mathrm{odd}(s)\cdot 2^n$.<br>
-            · <code>R3 Neighbor</code>: $X/(X-1)$ and $(X+1)/X$ for $X &gt; 2$ (sorted within each tier by Tenney height $T = \log_2(p \cdot q)$).
+            · From the parent triangle's integer sides and newly projected $X$, form $P = \{\text{intSides}, X\}$ and $P^2 = \{v^2 \mid v \in P\}$. Every ratio strictly includes $X$ or $X^2$ so prior ratios never endlessly loop.<br>
+            · <code>P Proj</code>: $X$ against integer side $s$ ($X/s$).<br>
+            · <code>O Oct.</code>: $\times 2^n$ reduction into $[1,2)$ and octave complement $2^n q/p$ (including direct reduction of $X$).<br>
+            · <code>S Sq</code>: $X/s^2$, $X^2/s$, and $X^2/s^2$ (default: octave band $\lfloor\log_2(p/q)\rfloor$ ascending → Barlow indigestibility $\xi(p)+\xi(q)$ ascending, placing core ratios like <code>3/2</code>, <code>5/4</code>, <code>5/3</code>, <code>4/3</code>, <code>7/4</code>, and <code>33/32</code> first and higher octaves later).
           </p>
         </div>
         <div>
           <h4>4. Convergence Routes, 1/1 Return &amp; 🎵 Score</h4>
           <p>
-            · Instead of jumping directly to a Pythagorean triple, Fermat decompositions ($X=m^2+n^2$), edge landings ($c-b=1$), and shortest primitive paths are guided step-by-step via lightweight R1–R3 search (up to 3 steps). When $T \ge 8$ or $\Delta 1/1 \le 60\text{¢}$, <code>↺ Return to 1/1</code> is offered.<br>
+            · Instead of jumping directly to a Pythagorean triple, Fermat decompositions ($X=m^2+n^2$), edge landings ($c-b=1$), and shortest primitive paths are guided step-by-step via lightweight P·S·O search (up to 3 steps). When $T \ge 8$ or $\Delta 1/1 \le 60\text{¢}$, <code>↺ Return to 1/1</code> is offered.<br>
             · <strong>🎵</strong> plays the composer's fixed 24-bar piece <em>Right-angled Triangles as Fellows in A</em> (1810 units/bar), while keeping branch exploration live and interactive.
           </p>
         </div>
@@ -1659,11 +1659,55 @@
       : makeTriangle(p2, q2, p2 + q2, P, Q, "add", note || "");
   }
 
-  // ==================== Pure Zero-Hardcode Causal 3-Rule BigInt Generator ====================
-  // Strictly causal: EVERY generated ratio (p, q) MUST contain the newly projected integer X (or odd(X)).
-  //   R1: Octave reduction of X (odd(X)/2^n, 2^n/X) & out-of-octave descent of parent ratio when hi === X
-  //   R2: Direct parent integer side coupling (X/s) & nearest-octave odd-core (odd(s)·2^n)
-  //   R3: Neighbor / superparticular steps minimizing |p − q| = 1: X/(X−1), (X+1)/X
+  // ==================== Pure Zero-Hardcode Causal P∪P² + Octave Reduction Engine ====================
+  // Strictly causal: EVERY generated ratio (a, b) MUST contain the newly projected X or X².
+  //   P (tier 1): Base projection X vs integer side s
+  //   O (tier 2): Octave reduction (×2^n into [1, 2) and octave complement 2^n·q/p, plus direct X/2^n)
+  //   S (tier 3): Squared projection (X vs s², X² vs s, X² vs s²)
+  function octReduceBig(a, b) {
+    if (a <= 0n || b <= 0n) return [1n, 1n];
+    let p = a, q = b;
+    while (p >= (q << 1n)) q <<= 1n;
+    while (p < q) p <<= 1n;
+    return reduceBig(p, q);
+  }
+
+  function invOctReduceBig(a, b) {
+    const [p, q] = octReduceBig(a, b);
+    if (p === q) return [1n, 1n];
+    return reduceBig(q << 1n, p);
+  }
+
+  function octBandBig(p, q) {
+    let k = 0, d = q;
+    while ((d << 1n) <= p) { d <<= 1n; k++; }
+    return k;
+  }
+
+  function barlowIndBig(n) {
+    if (n <= 1n) return 0;
+    let x = n, s = 0, e2 = 0;
+    while ((x & 1n) === 0n) { x >>= 1n; e2++; }
+    if (e2 > 0) s += e2; // ξ(2) = 2*(2-1)^2/2 = 1
+    const limit = x <= 1000000000000n ? Math.floor(Math.sqrt(Number(x))) : 10000;
+    for (let d = 3; d <= limit && x > 1n; d += 2) {
+      const bd = BigInt(d);
+      if (bd * bd > x) break;
+      let e = 0;
+      while (x % bd === 0n) { x /= bd; e++; }
+      if (e > 0) s += e * 2 * (d - 1) * (d - 1) / d;
+    }
+    if (x > 1n) {
+      if (x <= 1000000000000n) {
+        const d = Number(x);
+        s += 2 * (d - 1) * (d - 1) / d;
+      } else {
+        s += 2e12;
+      }
+    }
+    return s;
+  }
+
   function generatePairsForNode(tri, sortKey = "rule") {
     const pairs = [];
     const seen = new Set();
@@ -1676,12 +1720,15 @@
       seen.add(k);
       const pairObj = pairToTwoTriangles(p, q);
       const tenney = log2Big(p) + log2Big(q);
+      const barlow = barlowIndBig(p) + barlowIndBig(q);
       pairs.push({
         ...pairObj,
         key: k,
         ruleCode,
         tag: ruleLabel,
         tier,
+        octBand: octBandBig(p, q),
+        barlow,
         tenney,
         maxP: p
       });
@@ -1700,51 +1747,53 @@
       candidates.forEach(item => pushPair(item.p, item.q, "P", item.side, 0));
     } else if (tri.irrSq !== null) {
       const X = tri.irrSq;
-      const oddX = oddPartBig(X);
-      const isPurePow2 = oddX === 1n;
-      const coreX = isPurePow2 ? X : oddX;
-
-      // R1: Octave reduction X / 2^n & 2^n / X
-      if (isPurePow2) {
-        pushPair(X, 1n, "R1", "Octave red. 2^k/1", 1);
-      } else {
-        let pLow = 1n;
-        while ((pLow << 1n) <= coreX) pLow <<= 1n;
-        pushPair(coreX, pLow, "R1", "Octave red. X/2^n", 1);
-        pushPair(pLow << 1n, coreX, "R1", "Comp. oct. 2^n/X", 1);
+      const X2 = X * X;
+      const partnerMap = new Map();
+      for (const s of tri.intSides) {
+        if (s > 0n && s !== X && s !== X2) {
+          const sk = s.toString();
+          if (!partnerMap.has(sk)) partnerMap.set(sk, { v: s, isSq: false });
+          const s2 = s * s;
+          if (s2 !== s && s2 !== X && s2 !== X2) {
+            const s2k = s2.toString();
+            if (!partnerMap.has(s2k)) partnerMap.set(s2k, { v: s2, isSq: true });
+          }
+        }
       }
+      const partners = Array.from(partnerMap.values());
+      const basePairs = [];
 
-      // R1b: Out-of-octave descent on parent's own ratio when it carries X
-      const hi0 = tri.ratioNum >= tri.ratioDen ? tri.ratioNum : tri.ratioDen;
-      const lo0 = tri.ratioNum >= tri.ratioDen ? tri.ratioDen : tri.ratioNum;
-      if (hi0 > (lo0 << 1n) && (hi0 === X || oddPartBig(hi0) === oddX)) {
-        let d = lo0;
-        while ((d << 1n) <= hi0) {
-          d <<= 1n;
-          pushPair(hi0, d, "R1", "Parent red. p/(2^n·q)", 1);
+      // P: Base projection X vs s (tier 1)
+      for (const { v, isSq } of partners) {
+        if (!isSq) {
+          pushPair(X, v, "P", `Proj X/${fmtBigShort(v)}`, 1);
+          basePairs.push([X, v]);
         }
       }
 
-      // R2: Direct parent integer side coupling X/s & nearest-octave odd(s)·2^n
-      const oddCores = new Set();
-      for (const s of tri.intSides) {
-        if (s > 1n && s !== X) pushPair(X, s, "R2", `Side link X/${fmtBigShort(s)}`, 2);
-        if (s > 1n && coreX !== X && s !== coreX) pushPair(coreX, s, "R2", `Side link ${fmtBigShort(coreX)}/${fmtBigShort(s)}`, 2);
-        const os = oddPartBig(s);
-        if (os > 1n) oddCores.add(os);
-      }
-      for (const os of oddCores) {
-        if (os === coreX) continue;
-        let v = os;
-        while (v < coreX) v <<= 1n;
-        pushPair(v, coreX, "R2", `Odd core ${fmtBigShort(os)}·2^n`, 2);
-        if ((v >> 1n) >= 1n) pushPair(coreX, v >> 1n, "R2", `Odd core ${fmtBigShort(os)}·2^n`, 2);
+      // S: Squared projection X vs s², X² vs s, X² vs s² (tier 3)
+      for (const { v, isSq } of partners) {
+        if (isSq) {
+          pushPair(X, v, "S", `Sq X/${fmtBigShort(v)}`, 3);
+          basePairs.push([X, v]);
+        }
+        pushPair(X2, v, "S", `Sq X²/${fmtBigShort(v)}`, 3);
+        basePairs.push([X2, v]);
       }
 
-      // R3: Neighbor / superparticular steps (|p − q| = 1) for X > 2 so 1:1:√2 derives strictly 2/1 (1:√3:2, 1:2:√5)
-      if (X > 2n) {
-        pushPair(X, X - 1n, "R3", "Neighbor X/(X−1)", 3);
-        pushPair(X + 1n, X, "R3", "Neighbor (X+1)/X", 3);
+      // O: Octave reduction (×2^n into [1, 2) and octave complement) (tier 2)
+      const oddX = oddPartBig(X);
+      if (oddX > 1n) {
+        const [op, oq] = octReduceBig(X, 1n);
+        pushPair(op, oq, "O", "Oct. ×2^n", 2);
+        const [cp, cq] = invOctReduceBig(X, 1n);
+        pushPair(cp, cq, "O", "Comp. oct. 2^n", 2);
+      }
+      for (const [ba, bb] of basePairs) {
+        const [op, oq] = octReduceBig(ba, bb);
+        pushPair(op, oq, "O", "Oct. ×2^n", 2);
+        const [cp, cq] = invOctReduceBig(ba, bb);
+        pushPair(cp, cq, "O", "Comp. oct. 2^n", 2);
       }
 
       if (sortKey === "tenney") {
@@ -1752,7 +1801,7 @@
       } else if (sortKey === "max") {
         pairs.sort((x, y) => (x.maxP < y.maxP ? -1 : x.maxP > y.maxP ? 1 : 0) || (x.tenney - y.tenney));
       } else {
-        pairs.sort((x, y) => (x.tier - y.tier) || (x.tenney - y.tenney));
+        pairs.sort((x, y) => (x.octBand - y.octBand) || (x.barlow - y.barlow) || (x.tenney - y.tenney) || (x.tier - y.tier));
       }
     }
 
@@ -1829,7 +1878,7 @@
     return best;
   }
 
-  // Lightweight causal BFS route finder following ONLY R1–R3 (bounded for snappy UI & playback stability)
+  // Lightweight causal BFS route finder following ONLY P·S·O (bounded for snappy UI & playback stability)
   const routeCache = new Map();
   const ROUTE_CACHE_LIMIT = 180;
 
@@ -1839,7 +1888,7 @@
   }
 
   function searchRulePythRoute(startTri, targetDisp, opts = {}) {
-    const { maxDepth = 3, maxVisited = 120, subOnly = true, maxC = null } = opts;
+    const { maxDepth = 3, maxVisited = 80, subOnly = true, maxC = null } = opts;
     if (startTri.irrSq !== null && startTri.irrSq > 10000n) return null;
     const cKey = `${startTri.gKey}|${targetDisp || "*"}|${subOnly ? "s" : "a"}|${maxDepth}|${maxC === null ? "*" : maxC.toString()}`;
     if (routeCache.has(cKey)) return routeCache.get(cKey);
@@ -1854,6 +1903,7 @@
       if (tri.irrSq !== null && tri.irrSq > 20000n) continue;
       const pairs = generatePairsForNode(tri, "rule");
       for (const pr of pairs) {
+        if (maxC !== null && pr.maxP > maxC) continue;
         const nexts = [];
         if (pr.subTri) nexts.push({ t: pr.subTri, op: "sub" });
         if (!subOnly && pr.addTri) nexts.push({ t: pr.addTri, op: "add" });
@@ -1888,13 +1938,13 @@
   }
 
   function findBestRouteToTarget(startTri, targetDisp) {
-    return searchRulePythRoute(startTri, targetDisp, { maxDepth: 3, maxVisited: 120, subOnly: true })
-      || searchRulePythRoute(startTri, targetDisp, { maxDepth: 2, maxVisited: 80, subOnly: false });
+    return searchRulePythRoute(startTri, targetDisp, { maxDepth: 3, maxVisited: 80, subOnly: true })
+      || searchRulePythRoute(startTri, targetDisp, { maxDepth: 2, maxVisited: 60, subOnly: false });
   }
 
   function findShortestStableRoute(startTri) {
-    return searchRulePythRoute(startTri, null, { maxDepth: 3, maxVisited: 120, subOnly: true, maxC: 65n })
-      || searchRulePythRoute(startTri, null, { maxDepth: 2, maxVisited: 80, subOnly: false, maxC: 65n });
+    return searchRulePythRoute(startTri, null, { maxDepth: 3, maxVisited: 80, subOnly: true, maxC: 65n })
+      || searchRulePythRoute(startTri, null, { maxDepth: 2, maxVisited: 60, subOnly: false, maxC: 65n });
   }
 
   function computeAttractors(tri) {
@@ -1961,8 +2011,8 @@
       const alreadyHasTarget = routes.some(r => r.target === shortest.target);
       if (!alreadyHasTarget || routes.length === 0) {
         const lbl = shortest.c <= 65n
-          ? (shortest.subOnly ? `Shortest R1–R3` : `Shortest R1–R3·incl. Add`)
-          : (shortest.subOnly ? `Reach R1–R3` : `Reach R1–R3·incl. Add`);
+          ? (shortest.subOnly ? `Shortest P·S·O` : `Shortest P·S·O·incl. Add`)
+          : (shortest.subOnly ? `Reach P·S·O` : `Reach P·S·O·incl. Add`);
         pushRoute(lbl, shortest);
       }
     }
@@ -2657,7 +2707,7 @@
         const refTag = att.d1 <= 23.46 ? " &lt; Pyth. Comma" : (att.d1 <= 50 ? " &lt; Quarter tone" : "");
         headParts.push(`<span class="att-label">Convergence (T=${att.tenney.toFixed(1)} · Δ1/1=${att.d1.toFixed(1)}¢${refTag})</span>`);
       } else if (att.routes.length) {
-        headParts.push(`<span class="att-label">Pythagorean route (step-by-step R1–R3)</span>`);
+        headParts.push(`<span class="att-label">Pythagorean route (step-by-step P·S·O)</span>`);
       } else {
         headParts.push(`<span class="att-label">Landing notes (§4·§7)</span>`);
       }
@@ -2710,7 +2760,7 @@
         }
       }
       if (!att.routes.length && !att.unreachedNotes.length && att.isCollapsing) {
-        noteParts.push(`No short R1–R3 path (try Dual mode)`);
+        noteParts.push(`No short P·S·O path (try Dual mode)`);
       }
 
       attBar.className = `attractor-bar show${att.isCollapsing ? ' converge' : ''}`;
@@ -2755,8 +2805,8 @@
         : `${tri.display} → ${pairs.map(pr => `${fmtBigShort(pr.p)}/${fmtBigShort(pr.q)}`).slice(0, 3).join(' · ')}`;
       trunk.className = "trunk-badge pyth";
     } else if (useSingleSubView) {
-      const sortLbl = sortMode === "tenney" ? "Tenney" : sortMode === "max" ? "Max int" : "R1→R3";
-      trunk.textContent = `[ ${tri.irrText} → ${fmtBigShort(tri.irrSq)} ]  3 Rules · ${pairs.length} cands (${sortLbl})`;
+      const sortLbl = sortMode === "tenney" ? "Tenney" : sortMode === "max" ? "Max int" : "1oct·Barlow";
+      trunk.textContent = `[ ${tri.irrText} → ${fmtBigShort(tri.irrSq)} ]  P·S·O · ${pairs.length} cands (${sortLbl})`;
       trunk.className = "trunk-badge";
     } else {
       trunk.textContent = subAsStringLength
@@ -3228,7 +3278,7 @@
   };
   document.getElementById("btnTreeMode").onclick = (e) => {
     showDualMode = !showDualMode;
-    e.currentTarget.textContent = showDualMode ? "Dual (Sub + Add)" : "Sub-first (3 Rules)";
+    e.currentTarget.textContent = showDualMode ? "Dual (Sub + Add)" : "Sub-first (P·S·O)";
     e.currentTarget.classList.toggle("active", !showDualMode);
     updateUI();
   };
