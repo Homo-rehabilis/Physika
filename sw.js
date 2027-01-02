@@ -1,12 +1,4 @@
-const CACHE_PREFIX = 'physika-';
-const CACHE_NAME = 'physika-ver.1.0.1.1'; // 更新したら番号を変更
-const EXTERNAL_CACHE = 'physika-ext-v1';
-
-const EXTERNAL_HOSTS = [
-  'cdn.jsdelivr.net',
-  'fonts.googleapis.com',
-  'fonts.gstatic.com'
-];
+const CACHE_NAME = 'physika-ver.1.0.2'; // サイトを更新したら 'physika-ver.1.0.1' のように変更してください
 
 const urlsToCache = [
   './',
@@ -14,61 +6,63 @@ const urlsToCache = [
   './ja/index.html',
   './chapter1.html',
   './ja/chapter1.html',
+  './triangle-tree.html',
+  './ja/triangle-tree.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
+  // ※ CSSファイルや画像、他のchapterファイルがあればここに追加してください
 ];
 
+// インストール時にファイルをキャッシュ
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(urlsToCache.map((url) => new Request(url, { cache: 'reload' })))
-    )
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(urlsToCache))
+      .then(() => self.skipWaiting())
   );
 });
 
+// 古いキャッシュの自動削除
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== EXTERNAL_CACHE)
-          .map((name) => caches.delete(name))
-      )
-    )
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cacheName) => {
+          if (cacheName !== CACHE_NAME) {
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    }).then(() => self.clients.claim())
   );
 });
 
+// HTMLはネットワーク優先（古いキャッシュによる英語版誤表示を防止）、その他はキャッシュ優先
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-
-  // KaTeX / Google Fonts を一度取得したらキャッシュして再利用
-  if (EXTERNAL_HOSTS.includes(url.hostname)) {
+  const req = event.request;
+  const isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  if (isHtml && req.method === 'GET') {
     event.respondWith(
-      caches.open(EXTERNAL_CACHE).then((cache) =>
-        cache.match(event.request).then((cached) => {
-          if (cached) return cached;
-          return fetch(event.request).then((response) => {
-            if (response.ok || response.type === 'opaque') {
-              cache.put(event.request, response.clone());
-            }
-            return response;
-          });
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
         })
-      )
+        .catch(() => caches.match(req))
     );
     return;
   }
-
-  // 自サイト内ファイルは従来通り CACHE_NAME を参照
   event.respondWith(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.match(event.request))
-      .then((response) => response || fetch(event.request))
+    caches.match(req)
+      .then((response) => response || fetch(req))
   );
 });
 
+// 画面側の「Now Update」ボタンが押された時に即時適用
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
