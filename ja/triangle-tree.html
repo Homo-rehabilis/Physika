@@ -1,0 +1,3326 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自然倍音列をつらぬく直角三角形の射影による相転移 — 数と音の自然学</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Zen+Kaku+Gothic+Antique:wght@400;500&family=Zen+Old+Mincho:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-main: #000000;
+      --text-sub: rgba(0, 0, 0, 0.65);
+      --accent-color: #bf8b38;
+      --accent-soft: rgba(191, 139, 56, 0.12);
+      --border-color: rgba(0, 0, 0, 0.16);
+      --hover-bg: rgba(191, 139, 56, 0.06);
+      --box-bg: rgba(0, 0, 0, 0.03);
+      --panel-bg: rgba(0, 0, 0, 0.025);
+      --pyth-accent: #0f766e;
+      --pyth-soft: rgba(15, 118, 110, 0.10);
+      --pyth-border: rgba(15,３118, 110, 0.42);
+      --sub-accent: #0369a1;
+      --sqrt-accent: #be12３3c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-color: #211e19;
+        --text-main: #f2efe9;
+        --text-sub: rgba(242, 239, 233, 0.68);
+        --accent-color: #d4a04b;
+        --accent-soft: rgba(212, 160, 75, 0.14);
+        --border-color: rgba(242, 239, 233, 0.18);
+        --hover-bg: rgba(212, 160, 75, 0.08);
+        --box-bg: rgba(255, 255, 255, 0.04);
+        --panel-bg: rgba(255, 255, 255, 0.03);
+        --pyth-accent: #6ee7b7;
+        --pyth-soft: rgba(16, 185, 129, 0.15);
+        --pyth-border: rgba(16, 185, 129, 0.45);
+        --sub-accent: #7dd3fc;
+        --sqrt-accent: #fda4af;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-color: #211e19;
+      --text-main: #f2efe9;
+      --text-sub: rgba(242, 239, 233, 0.68);
+      --accent-color: #d4a04b;
+      --accent-soft: rgba(212, 160, 75, 0.14);
+      --border-color: rgba(242, 239, 233, 0.18);
+      --hover-bg: rgba(212, 160, 75, 0.08);
+      --box-bg: rgba(255, 255, 255, 0.04);
+      --panel-bg: rgba(255, 255, 255, 0.03);
+      --pyth-accent: #6ee7b7;
+      --pyth-soft: rgba(16, 185, 129, 0.15);
+      --pyth-border: rgba(16, 185, 129, 0.45);
+      --sub-accent: #7dd3fc;
+      --sqrt-accent: #fda4af;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: "Zen Old Mincho", "EB Garamond", serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-family: "Montserrat", "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.78rem;
+    }
+    .back-link, .lang-link {
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover, .lang-link:hover { color: var(--accent-color); }
+    .top-right-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-switch {
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+    .lang-current {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 3px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.74rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .theme-toggle:hover {
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    .doc-header {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .app-title {
+      font-family: "Zen Old Mincho", "EB Garamond", serif;
+      font-size: clamp(1.12rem, 2.3vw, 1.48rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.48;
+      color: var(--text-main);
+      margin: 0 0 12px 0;
+    }
+    .app-title-en {
+      display: block;
+      font-family: "EB Garamond", serif;
+      font-size: clamp(0.95rem, 1.9vw, 1.24rem);
+      line-height: 1.4;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+    .title-legend {
+      border-left: 2px solid var(--accent-color);
+      background-color: var(--hover-bg);
+      padding: 7px 14px;
+      font-family: "EB Garamond", "Zen Old Mincho", serif;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-sub);
+    }
+    .title-legend code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-controls::-webkit-scrollbar { display: none; }
+    .top-controls .ctrl-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+    @media (max-width: 480px) {
+      .top-controls { gap: 4px; }
+      .top-controls .ctrl-btn { padding: 4px 6px; font-size: 0.67rem; }
+    }
+
+    .ctrl-btn {
+      background: var(--box-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      min-height: 29px;
+      touch-action: manipulation;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .ctrl-btn:hover {
+      background: var(--hover-bg);
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+    .ctrl-btn.accent {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+    .ctrl-btn.pyth-btn {
+      border-color: var(--pyth-border);
+      color: var(--pyth-accent);
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.67rem;
+      padding: 4px 8px;
+    }
+    .ctrl-btn.pyth-btn:hover,
+    .ctrl-btn.pyth-btn.active {
+      background: var(--pyth-soft);
+      border-color: var(--pyth-accent);
+    }
+
+    .crumb-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+    .crumb {
+      background: var(--box-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      border-radius: 2px;
+      padding: 2px 9px;
+      font-size: 0.67rem;
+      font-family: ui-monospace, Menlo, monospace;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .crumb:hover { border-color: var(--accent-color); color: var(--text-main); }
+    .crumb.current {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+    .crumb-arrow { color: var(--text-sub); font-size: 0.68rem; flex-shrink: 0; opacity: 0.6; }
+
+    /* Score Playback Panel */
+    .score-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-color);
+      border-radius: 3px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      font-family: "Zen Kaku Gothic Antique", "Montserrat", sans-serif;
+    }
+    .score-panel.show { display: flex; }
+    .score-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .score-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .score-title-wrap strong {
+      color: var(--accent-color);
+      font-size: 0.84rem;
+    }
+    .score-sub-note {
+      font-size: 0.66rem;
+      color: var(--text-sub);
+    }
+    .score-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .score-ticker {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      background: var(--bg-color);
+      padding: 8px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
+    }
+    .score-ticker.show { display: flex; }
+    .tk-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 4px 12px;
+      align-items: center;
+    }
+    .tk-cell {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Stage 1: Parent (Chapter 1 .hf-box plate) */
+    .hf-box {
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      background: var(--box-bg);
+      padding: 12px 14px 14px;
+    }
+    .hf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .hf-head-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      width: 100%;
+      min-width: 0;
+    }
+    .hf-head-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 24px;
+    }
+    .hf-title {
+      font-family: "EB Garamond", "Zen Old Mincho", serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .hf-mode-tag {
+      font-size: 0.66rem;
+      font-family: ui-monospace, Menlo, monospace;
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      background: var(--panel-bg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hf-mode-tag.pyth {
+      background: var(--pyth-soft);
+      border-color: var(--pyth-border);
+      color: var(--pyth-accent);
+    }
+    .hf-interval {
+      display: block;
+      width: 100%;
+      min-height: 20px;
+      font-family: "EB Garamond", "Zen Old Mincho", serif;
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hf-interval strong {
+      color: var(--text-main);
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Triangle plate kept strictly faithful to Chapter 1 */
+    .hf-canvas-wrap {
+      width: 100%;
+      max-width: 720px;
+      height: 295px;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+    @media (max-width: 600px) { .hf-canvas-wrap { height: 220px; } }
+
+    .hf-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .hf-legend {
+      position: absolute;
+      right: 8px;
+      top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-family: "Montserrat", "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.6rem;
+      color: #cbd5e1;
+      background: rgba(17, 24, 39, 0.82);
+      padding: 2px 7px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .lg-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
+
+    .hf-status {
+      margin-top: 10px;
+      min-height: 24px;
+      font-size: 0.78rem;
+      font-family: "Zen Kaku Gothic Antique", "Montserrat", sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-sub);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hf-status strong { color: var(--accent-color); font-family: ui-monospace, Menlo, monospace; }
+    .status-note { color: var(--sub-accent); }
+    .status-tri-pyth { color: var(--pyth-accent); font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+    .status-tri { color: var(--text-main); font-weight: 600; font-family: ui-monospace, Menlo, monospace; }
+    .status-eq { color: var(--text-sub); opacity: 0.75; }
+
+    .ratio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .ratio-pills:empty { display: none; }
+
+    .hf-btn {
+      background: var(--panel-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-family: ui-monospace, Menlo, monospace;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .hf-btn:hover { background: var(--hover-bg); border-color: var(--accent-color); }
+    .hf-btn.active {
+      background: var(--pyth-soft);
+      border-color: var(--pyth-accent);
+      color: var(--pyth-accent);
+      font-weight: 600;
+    }
+
+    /* Center Tree Stem */
+    .tree-trunk {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 44px;
+    }
+    .tree-trunk::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: var(--border-color);
+      transform: translateX(-50%);
+    }
+    .trunk-badge {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-color);
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      border-radius: 2px;
+      padding: 3px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: ui-monospace, Menlo, monospace;
+      max-width: 96%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trunk-badge.pyth { border-color: var(--pyth-accent); color: var(--pyth-accent); }
+
+    /* Stage 2: Paired Branch Row */
+    .branch-section {
+      position: relative;
+      padding-top: 16px;
+    }
+    .branch-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 3%; right: 3%;
+      height: 1px;
+      background: var(--border-color);
+    }
+    .branch-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-family: "Zen Kaku Gothic Antique", "Montserrat", sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+    .meta-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .meta-select {
+      background: var(--bg-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      padding: 4px 7px;
+      font-size: 0.70rem;
+      font-family: "Zen Kaku Gothic Antique", "Montserrat", sans-serif;
+      cursor: pointer;
+    }
+    .meta-select:hover, .meta-select:focus { border-color: var(--accent-color); outline: none; }
+    .meta-select.pyth-select {
+      border-color: var(--pyth-border);
+      color: var(--pyth-accent);
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.72rem;
+    }
+
+    .pair-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: safe center;
+      align-items: stretch;
+      gap: 12px;
+      min-height: 164px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+    .pair-row::-webkit-scrollbar { height: 6px; }
+    .pair-row::-webkit-scrollbar-track { background: transparent; }
+    .pair-row::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 99px; }
+
+    .pair-group {
+      position: relative;
+      flex: 0 0 auto;
+      background: var(--box-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s;
+    }
+    .pair-group::before {
+      content: "";
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      width: 1px;
+      height: 17px;
+      background: var(--border-color);
+      transform: translateX(-50%);
+    }
+    .pair-group.highlighted {
+      border-color: var(--pyth-accent);
+      box-shadow: 0 0 0 1px var(--pyth-border);
+    }
+
+    .pair-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      font-family: ui-monospace, Menlo, monospace;
+      color: var(--text-sub);
+      padding: 0 2px;
+    }
+    .pair-label strong { color: var(--accent-color); }
+
+    .pair-cards {
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+    }
+
+    .branch-node {
+      width: 150px;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.14s, transform 0.14s;
+      user-select: none;
+    }
+    .branch-node:hover {
+      border-color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+    .branch-node.is-pyth { border-color: var(--pyth-border); }
+    .branch-node.is-loop { border-style: dashed; border-color: var(--pyth-accent); }
+    .branch-node.is-guided {
+      border-color: var(--pyth-accent);
+      box-shadow: 0 0 0 1px var(--pyth-accent);
+    }
+    .bn-route-badge {
+      font-size: 0.56rem;
+      font-family: ui-monospace, Menlo, monospace;
+      color: var(--pyth-accent);
+      background: var(--pyth-soft);
+      border: 1px solid var(--pyth-border);
+      border-radius: 2px;
+      padding: 1px 5px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bn-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 0.65rem;
+      font-family: ui-monospace, Menlo, monospace;
+      gap: 4px;
+    }
+    .bn-ratio { color: var(--accent-color); font-weight: 700; min-width: 0; line-height: 1.2; }
+    .bn-ratio.long { font-size: 0.56rem; line-height: 1.22; }
+    .bn-tag {
+      font-size: 0.55rem;
+      padding: 1px 4px;
+      border-radius: 2px;
+      background: var(--box-bg);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .bn-tag.add { color: var(--accent-color); border-color: var(--accent-color); background: var(--accent-soft); }
+    .bn-tag.sub { color: var(--sub-accent); border-color: var(--sub-accent); background: transparent; }
+    .bn-tag.pyth { color: var(--pyth-accent); border-color: var(--pyth-border); background: var(--pyth-soft); }
+
+    /* Mini triangle canvas kept strictly faithful to Chapter 1 */
+    .bn-canvas-wrap {
+      width: 100%;
+      height: 78px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .bn-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+
+    .bn-sides {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.63rem;
+      color: var(--text-main);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bn-next {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.58rem;
+      color: var(--text-sub);
+      text-align: center;
+    }
+    .bn-next.sqrt { color: var(--sqrt-accent); }
+    .bn-next.pyth { color: var(--pyth-accent); }
+
+    .bn-choices {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+    .bn-choice-btn {
+      background: var(--panel-bg);
+      color: var(--pyth-accent);
+      border: 1px solid var(--pyth-border);
+      border-radius: 2px;
+      padding: 2px 5px;
+      font-size: 0.58rem;
+      font-family: ui-monospace, Menlo, monospace;
+      cursor: pointer;
+      line-height: 1.25;
+      touch-action: manipulation;
+    }
+    .bn-choice-btn:hover {
+      background: var(--pyth-soft);
+      border-color: var(--pyth-accent);
+    }
+
+    .branch-choice-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      background: var(--pyth-soft);
+      border: 1px solid var(--pyth-border);
+      border-radius: 3px;
+    }
+    .branch-choice-bar.show { display: flex; }
+    .bc-label {
+      font-family: "Zen Kaku Gothic Antique", "Montserrat", sans-serif;
+      font-size: 0.72rem;
+      color: var(--pyth-accent);
+      font-weight: 500;
+      margin-right: 2px;
+    }
+    .bc-btn {
+      background: var(--bg-color);
+      color: var(--text-main);
+      border: 1px solid var(--pyth-border);
+      border-radius: 2px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-family: ui-monospace, Menlo, monospace;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      touch-action: manipulation;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .bc-btn:hover { background: var(--hover-bg); border-color: var(--pyth-accent); }
+    .bc-btn.active {
+      background: var(--pyth-soft);
+      border-color: var(--pyth-accent);
+      color: var(--pyth-accent);
+      font-weight: 600;
+    }
+    .bc-btn small {
+      font-size: 0.62rem;
+      color: var(--text-sub);
+      font-family: "Zen Kaku Gothic Antique", sans-serif;
+      font-weight: 400;
+    }
+    .bc-btn.active small { color: var(--pyth-accent); }
+
+    /* Non-arbitrary Attractor & Rule-Route Bar */
+    .attractor-bar {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      background: var(--box-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 3px;
+      font-family: "Zen Kaku Gothic Antique", "Montserrat", sans-serif;
+    }
+    .attractor-bar.show { display: flex; }
+    .attractor-bar.converge {
+      background: var(--accent-soft);
+      border-style: solid;
+      border-color: var(--accent-color);
+    }
+    .att-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .att-label {
+      font-size: 0.70rem;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .attractor-bar.converge .att-label { color: var(--accent-color); font-weight: 500; }
+    .att-routes {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+    }
+    .att-route {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 5px;
+      font-size: 0.68rem;
+      font-family: ui-monospace, Menlo, monospace;
+      color: var(--text-main);
+    }
+    .att-route-kind {
+      font-size: 0.60rem;
+      font-family: "Zen Kaku Gothic Antique", sans-serif;
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      border-radius: 2px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+    .att-step-btn {
+      background: var(--pyth-soft);
+      color: var(--pyth-accent);
+      border: 1px solid var(--pyth-accent);
+      border-radius: 2px;
+      padding: 2px 8px;
+      font-size: 0.70rem;
+      font-family: ui-monospace, Menlo, monospace;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      touch-action: manipulation;
+      transition: background 0.12s, transform 0.1s;
+    }
+    .att-step-btn:hover { background: var(--hover-bg); transform: translateY(-1px); }
+    .att-step-btn small {
+      font-size: 0.56rem;
+      font-weight: 400;
+      color: var(--text-sub);
+      font-family: "Zen Kaku Gothic Antique", sans-serif;
+    }
+    .att-step-mid {
+      color: var(--text-sub);
+      font-size: 0.66rem;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+    .att-step-tri {
+      color: var(--text-sub);
+      font-size: 0.66rem;
+      white-space: nowrap;
+    }
+    .att-sep {
+      color: var(--text-sub);
+      opacity: 0.65;
+      font-size: 0.68rem;
+    }
+    .att-target {
+      color: var(--pyth-accent);
+      border: 1px solid var(--pyth-border);
+      background: var(--pyth-soft);
+      border-radius: 2px;
+      padding: 1px 6px;
+      font-weight: 600;
+      font-size: 0.70rem;
+      white-space: nowrap;
+    }
+    .att-btn {
+      background: var(--bg-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, Menlo, monospace;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      touch-action: manipulation;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .att-btn:hover { background: var(--hover-bg); border-color: var(--accent-color); }
+    .att-btn.home { border-color: var(--accent-color); color: var(--accent-color); font-weight: 600; }
+    .att-btn.home:hover { background: var(--accent-soft); }
+    .att-btn small {
+      font-size: 0.60rem;
+      color: var(--text-sub);
+      font-family: "Zen Kaku Gothic Antique", sans-serif;
+      font-weight: 400;
+    }
+    .att-notes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .att-note {
+      font-size: 0.64rem;
+      font-family: ui-monospace, Menlo, monospace;
+      color: var(--text-sub);
+    }
+
+    .bottom-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .guide-section {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+    .guide-section h3 {
+      margin: 0 0 12px 0;
+      color: var(--accent-color);
+      font-size: 0.96rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px 18px;
+    }
+    .guide-grid h4 {
+      margin: 0 0 4px 0;
+      color: var(--pyth-accent);
+      font-size: 0.85rem;
+    }
+    .guide-grid p {
+      margin: 0;
+      color: var(--text-sub);
+    }
+    .guide-grid code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--text-main);
+    }
+
+    /* Collapsible Addendum Proof */
+    .addendum-details {
+      margin-top: 20px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .addendum-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent-color);
+      font-family: "Zen Old Mincho", "EB Garamond", serif;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: background 0.15s ease;
+    }
+    .addendum-summary::-webkit-details-marker { display: none; }
+    .addendum-summary:hover { background: var(--hover-bg); }
+    .addendum-summary-en {
+      display: block;
+      font-family: "EB Garamond", serif;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .addendum-chevron {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .addendum-details[open] .addendum-summary {
+      border-bottom: 1px solid var(--border-color);
+      background: var(--hover-bg);
+    }
+    .addendum-body {
+      padding: 18px 22px 24px;
+      font-family: "Zen Old Mincho", "EB Garamond", serif;
+      font-size: 0.86rem;
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+    .addendum-body h4 {
+      margin: 22px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border-color);
+      color: var(--pyth-accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .addendum-body h4:first-child { margin-top: 0; }
+    .addendum-body h5 {
+      margin: 14px 0 6px;
+      color: var(--accent-color);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .addendum-body p {
+      margin: 0 0 10px;
+      color: var(--text-main);
+    }
+    .addendum-body ul {
+      margin: 6px 0 12px 1.2em;
+      padding: 0;
+    }
+    .addendum-body li {
+      margin-bottom: 6px;
+      color: var(--text-sub);
+    }
+    .addendum-body li strong { color: var(--text-main); }
+    .addendum-math {
+      margin: 10px 0 14px;
+      padding: 10px 14px;
+      background: var(--box-bg);
+      border-left: 2px solid var(--accent-color);
+      border-radius: 2px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .addendum-branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .addendum-branch-card {
+      background: var(--box-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    .addendum-branch-card strong {
+      display: block;
+      color: var(--accent-color);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+    }
+    .katex { font-size: 1.02em; }
+    .katex-display {
+      margin: 0.45em 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      max-width: 720px; width: 100%; max-height: 82vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "EB Garamond", "Zen Old Mincho", serif;
+      font-size: 0.96rem;
+      color: var(--accent-color);
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+    }
+    .p-btn {
+      background: var(--box-bg); border: 1px solid var(--border-color);
+      border-radius: 2px; padding: 6px 9px;
+      text-align: left; color: var(--text-main);
+      font-size: 0.68rem; font-family: ui-monospace, Menlo, monospace;
+      cursor: pointer;
+    }
+    .p-btn:hover { border-color: var(--accent-color); background: var(--hover-bg); }
+    .p-btn .r { color: var(--accent-color); font-weight: 600; }
+    .p-btn .s { color: var(--text-sub); font-size: 0.61rem; margin-top: 2px; }
+    .custom-jump {
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: "Zen Kaku Gothic Antique", sans-serif;
+      font-size: 0.74rem;
+    }
+    .custom-jump input {
+      background: var(--box-bg); color: var(--text-main);
+      border: 1px solid var(--border-color); border-radius: 2px;
+      padding: 5px 8px; width: 84px;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav" aria-label="サイトナビゲーション">
+      <a href="./index.html" class="back-link">← 数と音の自然学</a>
+      <div class="top-right-nav">
+        <span class="lang-switch"><a href="../triangle-tree.html" class="lang-link">English</a> / <span class="lang-current">日本語</span></span>
+        <button type="button" class="theme-toggle" id="btnTheme">Light</button>
+      </div>
+    </nav>
+
+    <header class="doc-header">
+      <h1 class="app-title">自然倍音列をつらぬく<br>直角三角形の射影による相転移：<span class="app-title-en">Phase Transitions Due to Projection between Musical Right-angled Triangles Through the Natural Harmonic Series:</span></h1>
+      <div class="title-legend">
+        <div>$(A:B:C)$ : Right-angled Triangle $A^2 + B^2 = C^2$</div>
+        <div>$[\sqrt{X} \to X]$ : Projection by Desargues' theorem</div>
+      </div>
+    </header>
+
+    <div class="top-controls">
+      <button type="button" class="ctrl-btn accent" id="btnFreq" title="基準周波数 (基音 1/1) を変更">417.6 Hz</button>
+      <button type="button" class="ctrl-btn accent" id="btnIndex" title="開始比率の選択">開始比率</button>
+      <button type="button" class="ctrl-btn" id="btnOctMode" title="オクターブ折り返し切替">実音</button>
+      <button type="button" class="ctrl-btn active" id="btnSubMode" title="減算型(Leg–Hyp)を倍音列 p/q（弦長 q/p）で表示・発音するか、実比 q/p で鳴らすかを切替">音程: 倍音列</button>
+      <button type="button" class="ctrl-btn accent" id="btnScorePlay" title="作品実演（固定スコア再生）" aria-label="作品実演（固定スコア再生）">🎵</button>
+      <button type="button" class="ctrl-btn accent" id="btnGuide" title="機能ガイドへ移動" aria-label="機能ガイドへ移動">💡</button>
+    </div>
+
+    <nav class="crumb-bar" id="crumbBar" aria-label="生成経路"></nav>
+
+    <!-- 楽曲実演コントロールパネル（R1〜R3自動生成とは別の固定スコア再生） -->
+    <div class="score-panel" id="scorePlayPanel" role="region" aria-label="楽曲実演コントロール">
+      <div class="score-head">
+        <div class="score-title-wrap">
+          <strong>🎼 作品実演『Right-angled Triangles as Fellows in A』(全24小節)</strong>
+          <span class="score-sub-note">※ R1〜R3 自動生成とは別の固定スコア再生</span>
+          <span id="scoreStatusTag" class="hf-mode-tag pyth">待機中</span>
+        </div>
+        <div class="score-actions">
+          <button type="button" class="ctrl-btn accent" id="btnScoreStart">▶ 開始</button>
+          <button type="button" class="ctrl-btn" id="btnScoreStop" style="border-color:var(--sqrt-accent); color:var(--sqrt-accent);" title="演奏を停止し、通常モードへ復帰">⏹ 停止</button>
+          <label style="font-size:0.72rem; color:var(--text-sub);">速度:
+            <select id="selScoreSpeed" class="meta-select" style="padding:2px 6px;">
+              <option value="0.25">0.25x (超低速)</option>
+              <option value="0.5">0.5x (半速)</option>
+              <option value="0.8">0.8x (ゆったり)</option>
+              <option value="1.0" selected>1.0x (原曲)</option>
+              <option value="1.2">1.2x (速め)</option>
+              <option value="1.5">1.5x (高速)</option>
+            </select>
+          </label>
+          <button type="button" class="ctrl-btn" id="btnScoreDrone" title="1/1 の基音ドローンを連続発音">1/1 ドローン: OFF</button>
+        </div>
+      </div>
+      <div class="score-ticker" id="scoreTicker">
+        <div class="tk-row">
+          <span class="tk-cell">小節: <strong id="tkBarNum" style="color:var(--accent-color);">-- / 24</strong></span>
+          <span class="tk-cell">拍: <strong id="tkNoteNum">-- / 8</strong></span>
+        </div>
+        <div class="tk-row">
+          <span class="tk-cell">音名 (比率): <strong id="tkNoteName">--</strong></span>
+          <span class="tk-cell">実音: <strong id="tkHz">-- Hz</strong></span>
+        </div>
+        <div class="tk-row">
+          <span class="tk-cell">音長: <strong id="tkDur">-- units</strong></span>
+          <span class="tk-cell">実効テンポ: <strong id="tkBpm" style="color:var(--pyth-accent);">-- BPM</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 上段：親となる三角形 (Chapter 1 hfCanvas 準拠) -->
+    <figure class="hf-box" style="margin:0;">
+      <div class="hf-head">
+        <div class="hf-head-left">
+          <div class="hf-head-top">
+            <span class="hf-title" id="parentTitle">1/1</span>
+            <span class="hf-mode-tag" id="parentModeTag">加算型</span>
+          </div>
+          <span class="hf-interval" id="parentInterval"><strong>A</strong> · Tonic / Unison</span>
+        </div>
+      </div>
+
+      <div class="hf-canvas-wrap">
+        <canvas id="hfCanvas"></canvas>
+        <div class="hf-legend">
+          <span><i class="lg-dot" style="background:#10b981;"></i>有比辺</span>
+          <span><i class="lg-dot" style="background:#f43f5e;"></i>無比辺 √</span>
+          <span><i class="lg-dot" style="background:#a855f7;"></i>接線 AD</span>
+          <span><i class="lg-dot" style="background:#facc15;"></i>直前 Δ</span>
+          <span><i class="lg-dot" style="background:#f59e0b;"></i>射影 S</span>
+        </div>
+      </div>
+
+      <div class="hf-status">
+        <div id="hfStatus">Pitch: <strong>1/1</strong> (417.60 Hz / 0.00¢) | Triangle: <span class="status-tri">(1:1:√2)</span></div>
+        <div class="ratio-pills" id="ratioPills"></div>
+      </div>
+    </figure>
+
+    <!-- 中央：相転移／分岐ブリッジ -->
+    <div class="tree-trunk">
+      <div class="trunk-badge" id="trunkBadge">[ √2 → 2 ]</div>
+    </div>
+
+    <!-- 下段：分岐の三角形を横並べ -->
+    <section class="branch-section" aria-label="分岐の三角形">
+      <div class="branch-choice-bar" id="branchChoiceBar" role="group" aria-label="分岐する比率を選択"></div>
+      <div class="attractor-bar" id="attractorBar" role="region" aria-label="安定ピタゴラス数への到達ルート・1/1帰還"></div>
+      <div class="branch-meta">
+        <div class="meta-controls">
+          <select id="selSort" class="meta-select" aria-label="候補の整列基準">
+            <option value="rule">整列: 規則順 (R1→R3)</option>
+            <option value="tenney">整列: 最小比 (Tenney p·q)</option>
+            <option value="max">整列: 最大整数 (p)</option>
+          </select>
+          <button type="button" class="ctrl-btn active" id="btnTreeMode" title="減算優先（単一表示）と減算＋加算の全双対ペア表示を切替">減算優先（3規則）</button>
+          <span style="opacity:0.65;">← 横スクロール →</span>
+        </div>
+      </div>
+      <div class="pair-row" id="pairRow"></div>
+
+      <!-- 分岐三角形表示の下の操作ナビゲーション -->
+      <div class="bottom-nav-controls">
+        <button type="button" class="ctrl-btn" id="btnBack">← 親へ</button>
+        <button type="button" class="ctrl-btn" id="btnHome">1/1</button>
+        <select id="selPythQuick" class="meta-select pyth-select" aria-label="原始ピタゴラス数を直接選択">
+          <option value="">ピタゴラス数 ▾</option>
+          <option value="3:4:5">3:4:5</option>
+          <option value="5:12:13">5:12:13</option>
+          <option value="8:15:17">8:15:17</option>
+          <option value="7:24:25">7:24:25</option>
+          <option value="20:21:29">20:21:29</option>
+          <option value="12:35:37">12:35:37</option>
+          <option value="9:40:41">9:40:41</option>
+          <option value="28:45:53">28:45:53</option>
+          <option value="11:60:61">11:60:61</option>
+          <option value="16:63:65">16:63:65</option>
+          <option value="33:56:65">33:56:65</option>
+          <option value="48:55:73">48:55:73</option>
+          <option value="36:77:85">36:77:85</option>
+          <option value="13:84:85">13:84:85</option>
+          <option value="39:80:89">39:80:89</option>
+          <option value="65:72:97">65:72:97</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="guideSection" class="guide-section">
+      <h3>💡 自然倍音列による直角三角形の射影相転移 — 機能ガイド &amp; 理論構造</h3>
+      <div class="guide-grid">
+        <div>
+          <h4>1. 音程表示切替（倍音列 $p/q \Leftrightarrow$ 実比 $q/p$）</h4>
+          <p>
+            ・<strong>倍音列 $p/q$（既定）</strong>：減算型 $\sqrt{p^2-q^2}:q:p$ を弦長比 $q/p$ ＝周波数倍率 $p/q$（上向き）として表示・発音します。<br>
+            ・<strong>実比 $q/p$</strong>：辺比そのままの周波数比 $q/p$（下向き）で鳴らします。加算型は常に $p/q$ です。
+          </p>
+        </div>
+        <div>
+          <h4>2. 分岐ペア（減算型 $\Leftrightarrow$ 加算型）の幾何学構造</h4>
+          <p>
+            ・<strong>減算型（Leg–Hyp）</strong>：斜辺 $p$ と直角辺 $q$ から無比辺 $\sqrt{p^2-q^2}$ を形成します。<br>
+            ・<strong>加算型（Leg–Leg）</strong>：2直角辺 $q, p$ から無比斜辺 $\sqrt{p^2+q^2}$ を形成します。
+          </p>
+        </div>
+        <div>
+          <h4>3. 因果律3規則（R1〜R3・BigInt 無限生成）</h4>
+          <p>
+            ・すべての候補比は必ず新しく射影された $X$（または $\mathrm{odd}(X)$）を含み、未出現素数へのワープは行いません。<br>
+            ・<code>R1 倍音還元</code>：$\mathrm{odd}(X)/2^n$・$2^n/X$、および親比の分母倍化還元。<br>
+            ・<code>R2 辺継承</code>：親整数辺 $s$ による $X/s$・$\mathrm{odd}(s)\cdot 2^n$。<br>
+            ・<code>R3 隣接比</code>：$X/(X-1)$・$(X+1)/X$（各規則内は Tenney高さ $T = \log_2(p \cdot q)$ 昇順）。
+          </p>
+        </div>
+        <div>
+          <h4>4. 収束ルート案内・1/1 帰還・🎵 作品実演</h4>
+          <p>
+            ・ピタゴラス数へワープせず、フェルマー二平方和（$X=m^2+n^2$）・辺着地（$c-b=1$）・最短の原始ピタゴラス到達路を R1〜R3 の1手ずつ軽量探索（最大3手）で案内します（$T \ge 8$ または $\Delta 1/1 \le 60\text{¢}$ では <code>↺ 1/1 へ帰還</code> を提示）。<br>
+            ・<strong>🎵</strong> は R1〜R3 自動生成とは別の、作者による固定スコア作品実演 <em>Right-angled Triangles as Fellows in A</em>（全24小節・各1810 units）です。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <details class="addendum-details" id="addendumSection">
+      <summary class="addendum-summary">
+        <span>
+          『数と音の自然学』補遺：デザルグの定理による音程相転移の射影幾何学的証明
+          <span class="addendum-summary-en">Addendum to "Physika of Numbers as Tones": Projective Geometric Proof of Interval Phase Transitions via Desargues' Theorem</span>
+        </span>
+        <span class="addendum-chevron">開く / 閉じる ▾</span>
+      </summary>
+      <div class="addendum-body">
+        <h4>1. 音程相転移におけるデザルグの配置（公理的基準）</h4>
+        <p>すべての音程は、直交する2つの尺度（倍音）と斜辺からなる直角三角形 $\triangle ABC$ として射影平面 $\mathbb{P}^2(\mathbb{R})$ 上に配置される。無比数 $\sqrt{X}$ を含む三角形から、それが整数 $X$ へと結晶化する相転移 $[\sqrt{X} \to X]$ を経て新たな三角形 $\triangle A'B'C'$ へと移行するプロセスは、デザルグの定理（点配景と線配景の同値性）によって厳密に基準づけられる。</p>
+        <ul>
+          <li><strong>配景の中心 $O$（聴取の視点）</strong>：基準軸（基音軸 $y = 0$）上を移動する観測の原点。</li>
+          <li><strong>配景の軸 $L$（結晶化の境界線）</strong>：2つの三角形の対応する辺の交点 $P, Q, R$ が共線となる不変の直線。</li>
+          <li><strong>相転移の法則</strong>：結晶化した尺度 $X$ を共有するすべての派生三角形（エネルギー最小化の基底状態および全倍音派生群）は、同一の配景軸 $L$ を保ったまま配景の中心 $O$ をスライドさせる射影変換群（デザルグのファミリー）として一斉に生成される。</li>
+        </ul>
+
+        <h4>2. 具体的な数値計算と証明：$(2 : \sqrt{5} : 3) \to (3 : 4 : 5)$</h4>
+        <p>直交座標 $(x, y)$（射影座標 $[X : Y : Z]$）において、底辺を基音軸（$y = 0$）、高さを倍音直交軸に平行として2つの三角形を配置する。</p>
+
+        <h5>[1] 2つの三角形の座標設定</h5>
+        <ul>
+          <li><strong>相転移前の三角形 $\triangle ABC\;(2 : \sqrt{5} : 3)$</strong>：頂点 $A=(1,0),\; B=(3,0),\; C=(3,\sqrt{5})$。辺長 $AB=2,\; BC=\sqrt{5}$（無比数）、斜辺 $AC=\sqrt{2^2+(\sqrt{5})^2}=3$。</li>
+          <li><strong>相転移後の三角形 $\triangle A'B'C'\;(3 : 4 : 5)$</strong>：頂点 $A'=(2,0),\; B'=(5,0),\; C'=(5,4)$。辺長 $A'B'=3$（保存された尺度）、$B'C'=4$（新たな整数倍音）、斜辺 $A'C'=5$（$\sqrt{5} \to 5$ へ結晶化）。</li>
+        </ul>
+
+        <h5>[2] 配景の中心 $O$ の算出（点配景の証明）</h5>
+        <p>対応する3組の頂点を結ぶ直線 $AA', BB', CC'$ が1点 $O$ で交わることを示す。直線 $AA'$ と $BB'$ はともに基音軸（$y = 0$）上にあるため、交点 $O$ は $(x_0, 0)$ とおける。$O(x_0, 0),\, C(3, \sqrt{5}),\, C'(5, 4)$ が同一直線上にある条件（傾きの一致）より：</p>
+        <div class="addendum-math">
+          $$\frac{4 - \sqrt{5}}{5 - 3} = \frac{0 - \sqrt{5}}{x_0 - 3} \iff x_0 = 3 - \frac{2\sqrt{5}}{4 - \sqrt{5}} = \frac{23 - 8\sqrt{5}}{11}$$
+          $$O = \left(\frac{23 - 8\sqrt{5}}{11},\; 0\right) \approx (0.4647,\; 0)$$
+        </div>
+
+        <h5>[3] 配景の軸 $L$ の導出（線配景の証明）</h5>
+        <p><strong>(a) 斜辺同士の交点 $Q = AC \cap A'C'$</strong>：直線 $AC:\; y = \dfrac{\sqrt{5}}{2}(x - 1)$ と直線 $A'C':\; y = \dfrac{4}{3}(x - 2)$ を連立して解くと：</p>
+        <div class="addendum-math">
+          $$Q = \left(\frac{83 + 24\sqrt{5}}{19},\; \frac{60 + 32\sqrt{5}}{19}\right) \approx (7.193,\; 6.924)$$
+        </div>
+        <p><strong>(b) 対辺（高さ）同士の交点 $R = BC \cap B'C'$</strong>：直線 $BC$（$x = 3$）と直線 $B'C'$（$x = 5$）は平行な垂線であるため、射影平面 $\mathbb{P}^2(\mathbb{R})$ 上の垂直方向の無限遠点 $R_\infty = [0 : 1 : 0]$ で交わる。</p>
+        <p><strong>(c) 底辺同士の交点 $P = AB \cap A'B'$ と配景の軸 $L$</strong>：有限点 $Q$ と垂直無限遠点 $R_\infty = [0 : 1 : 0]$ を結ぶ直線は、点 $Q$ を通る垂線となる。したがって配景の軸 $L$ の方程式は次式で厳密に与えられる。</p>
+        <div class="addendum-math">
+          $$L:\; x = \frac{83 + 24\sqrt{5}}{19}$$
+        </div>
+        <p>底辺の基音軸 $y = 0$ と直線 $L$ の交点 $P = \left(\dfrac{83 + 24\sqrt{5}}{19},\; 0\right)$ を含め、$P, Q, R_\infty$ の3点はすべて直線 $L$ 上に共線となる。（証明終）</p>
+
+        <h4>3. 普遍化証明：$(\sqrt{7} : 3 : 4)$ から全派生群への連続射影</h4>
+        <p>親となる三角形 $\triangle ABC\;(\sqrt{7} : 3 : 4)$ の基音頂点を原点 $A=(0,0)$ に固定し、底辺 $B=(3,0)$、頂点 $C=(3,\sqrt{7})$ と配置する。ここから相転移 $[\sqrt{7} \to 7]$ を経て生まれる任意の派生三角形 $\triangle A'B'C'\;(b' : h' : c')$ を、同じ基音 $A'=(0,0)$ と基音軸 $y=0$ 上の底辺 $B'=(b',0)$、頂点 $C'=(b',h')$ として配置する。</p>
+
+        <h5>[1] 共通の配景軸 $L$ の不変性</h5>
+        <p>基音 $A = A' = (0,0)$ を共有し、高さの辺が直交軸に平行（交点 $R_\infty = [0 : 1 : 0]$）であるため、どの派生三角形へ移行しても配景の軸は常に不変に保たれる。</p>
+        <div class="addendum-math">
+          $$L:\; x = 0 \quad \text{（基音を通る倍音直交軸）}$$
+        </div>
+
+        <h5>[2] 配景の中心 $O$ の普遍式と分岐一覧</h5>
+        <p>頂点 $C(3, \sqrt{7})$ と $C'(b', h')$ を結ぶ直線が基音軸（$y = 0$）と交わる点、すなわち配景の中心 $O = (x_0, 0)$ は以下の普遍式で与えられる。</p>
+        <div class="addendum-math">
+          $$O = \left(\frac{3h' - b'\sqrt{7}}{h' - \sqrt{7}},\; 0\right)$$
+        </div>
+        <div class="addendum-branch-grid">
+          <div class="addendum-branch-card">
+            <strong>最小経路（第1章 §7①：7が対辺へ着地）</strong>
+            三角形 $(24 : 7 : 25)$ / 軸 $L: x = 0$<br>
+            $O = \left(-\dfrac{7\sqrt{7}+1}{2},\; 0\right) \approx (-9.760,\; 0)$
+          </div>
+          <div class="addendum-branch-card">
+            <strong>派生枝 6a（7が斜辺へ跳躍 / 7倍音）</strong>
+            三角形 $(4 : \sqrt{33} : 7)$ / 軸 $L: x = 0$<br>
+            $O = \left(\dfrac{3\sqrt{33}-4\sqrt{7}}{\sqrt{33}-\sqrt{7}},\; 0\right) \approx (2.150,\; 0)$
+          </div>
+          <div class="addendum-branch-card">
+            <strong>派生枝 6b（7が底辺へ移行 / 8/7 全音）</strong>
+            三角形 $(7 : \sqrt{15} : 8)$ / 軸 $L: x = 0$<br>
+            $O = \left(\dfrac{3\sqrt{15}-7\sqrt{7}}{\sqrt{15}-\sqrt{7}},\; 0\right) \approx (-5.612,\; 0)$
+          </div>
+          <div class="addendum-branch-card">
+            <strong>派生枝 6d（7が斜辺へ跳躍 / 7/6 短3度）</strong>
+            三角形 $(6 : \sqrt{13} : 7)$ / 軸 $L: x = 0$<br>
+            $O = \left(\dfrac{3\sqrt{13}-6\sqrt{7}}{\sqrt{13}-\sqrt{7}},\; 0\right) \approx (-5.263,\; 0)$
+          </div>
+          <div class="addendum-branch-card">
+            <strong>派生枝 6e（7が底辺へ移行 / 9/7 長3度）</strong>
+            三角形 $(7 : \sqrt{32} : 9)$ / 軸 $L: x = 0$<br>
+            $O = \left(\dfrac{3\sqrt{32}-7\sqrt{7}}{\sqrt{32}-\sqrt{7}},\; 0\right) \approx (-0.514,\; 0)$
+          </div>
+        </div>
+
+        <h5>[3] 結論</h5>
+        <p>エネルギー最小化の基底ルート $(7 : 24 : 25)$ と、ツリー上の多様な派生ルート $(4 : \sqrt{33} : 7$ 等$)$ は、別個の法則ではなく、不変の配景軸 $L : x = 0$ を共有しつつ、配景の中心 $O$（聴取の視点）を基音軸上で連続的に移動させることで生じる単一の射影変換群である。これにより、音程が固定された静的な点ではなく、常に次の三角形へと相転移し続ける動的なプロセスであることが幾何学的に証明される。</p>
+      </div>
+    </details>
+  </main>
+
+  <!-- 基準周波数設定 モーダル -->
+  <div class="modal-backdrop" id="freqModal" role="dialog" aria-modal="true" aria-label="基準周波数設定">
+    <div class="modal" style="max-width: 380px;">
+      <div class="modal-head">
+        <span>基準周波数 (基音 1/1) 設定</span>
+        <button type="button" class="ctrl-btn" id="btnCloseFreq">閉じる ×</button>
+      </div>
+      <div class="modal-body">
+        <label style="font-size:0.82rem; color:var(--text-sub); display:flex; align-items:center; gap:8px;">
+          周波数 (Hz):
+          <input type="number" id="inpBaseFreq" min="100" max="1000" step="0.1" value="417.6" style="width:100px; padding:4px 8px; background:var(--bg-color); color:var(--text-main); border:1px solid var(--border-color); border-radius:3px;">
+        </label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="ctrl-btn freq-preset-btn" data-freq="417.6">417.6 Hz</button>
+          <button type="button" class="ctrl-btn freq-preset-btn" data-freq="432.0">432 Hz</button>
+          <button type="button" class="ctrl-btn freq-preset-btn" data-freq="440.0">440 Hz</button>
+        </div>
+        <button type="button" class="ctrl-btn accent" id="btnApplyFreq">設定を適用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- プリセット / 任意ジャンプ モーダル -->
+  <div class="modal-backdrop" id="indexModal" role="dialog" aria-modal="true" aria-label="プリセットと任意ジャンプ">
+    <div class="modal">
+      <div class="modal-head">
+        <span>開始比率の選択 / 任意の比 p/q</span>
+        <button type="button" class="ctrl-btn" id="btnCloseIndex">閉じる ×</button>
+      </div>
+      <div class="modal-body">
+        <div class="preset-grid" id="presetGrid"></div>
+        <div class="custom-jump">
+          <span>任意の比 p/q：</span>
+          <input type="number" id="jumpP" min="1" value="7"> /
+          <input type="number" id="jumpQ" min="1" value="4">
+          <button type="button" class="ctrl-btn" id="btnJumpSub">q/p (減算型)</button>
+          <button type="button" class="ctrl-btn accent" id="btnJumpAdd">p/q (加算型)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==================== BigInt Exact Math ====================
+  function bigAbs(n) { return n < 0n ? -n : n; }
+  function bigGcd(a, b) {
+    a = bigAbs(a); b = bigAbs(b);
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a === 0n ? 1n : a;
+  }
+  function bigIsqrt(n) {
+    if (n < 0n) throw new Error('negative sqrt');
+    if (n < 2n) return n;
+    let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
+    while (true) {
+      const y = (x + n / x) >> 1n;
+      if (y >= x) return x;
+      x = y;
+    }
+  }
+  function isSqBig(n) {
+    if (n < 0n) return false;
+    const r = bigIsqrt(n);
+    return r * r === n;
+  }
+  function reduceBig(n, d) {
+    const g = bigGcd(n, d);
+    return [n / g, d / g];
+  }
+  function log2Big(n) {
+    if (n <= 0n) return -Infinity;
+    const bin = n.toString(2);
+    const len = bin.length;
+    if (len <= 52) return Math.log2(Number(n));
+    const top = parseInt(bin.slice(0, 52), 2);
+    return Math.log2(top) + (len - 52);
+  }
+  function ratioFloat(n, d) {
+    return Math.pow(2, log2Big(n) - log2Big(d));
+  }
+  function sqrtRatioFloat(sqNum, sqDen) {
+    return Math.pow(2, 0.5 * (log2Big(sqNum) - log2Big(sqDen)));
+  }
+  function fmtBigShort(n) {
+    const s = n.toString();
+    if (s.length <= 7) return s;
+    return `${s.slice(0, 3)}…${s.slice(-2)}(${s.length}桁)`;
+  }
+  function oddPartBig(n) {
+    let x = bigAbs(n);
+    if (x === 0n) return 0n;
+    while ((x & 1n) === 0n) x >>= 1n;
+    return x;
+  }
+  function sideSpec(sqBig) {
+    if (sqBig < 0n) sqBig = -sqBig;
+    if (isSqBig(sqBig)) {
+      const v = bigIsqrt(sqBig);
+      return { sq: sqBig, val: v, isIrr: false, text: fmtBigShort(v), full: v.toString() };
+    }
+    return { sq: sqBig, val: null, isIrr: true, text: `√${fmtBigShort(sqBig)}`, full: `√${sqBig.toString()}` };
+  }
+
+  // ==================== Exact Chapter 1 Audio Engine ====================
+  let BASE_FREQ = 417.6;
+  let audioCtx = null;
+  let foldOctave = false;
+  let scoreDroneOsc = null;
+  let scoreDroneGain = null;
+  let scoreDroneActive = false;
+
+  function setBaseFreq(val) {
+    const f = parseFloat(val);
+    if (!Number.isFinite(f) || f <= 0) return;
+    BASE_FREQ = f;
+    const btn = document.getElementById("btnFreq");
+    if (btn) btn.textContent = `${BASE_FREQ.toFixed(1)} Hz`;
+    const inp = document.getElementById("inpBaseFreq");
+    if (inp) inp.value = BASE_FREQ.toString();
+    if (scoreDroneOsc && audioCtx) {
+      try { scoreDroneOsc.frequency.setValueAtTime(BASE_FREQ, audioCtx.currentTime); } catch (e) {}
+    }
+    updateUI();
+  }
+
+  function effFreqFromRatio(numBig, denBig) {
+    let r = ratioFloat(numBig, denBig);
+    if (!Number.isFinite(r) || r <= 0) r = 1;
+    if (foldOctave) {
+      while (r >= 2) r /= 2;
+      while (r < 1) r *= 2;
+    } else {
+      while (BASE_FREQ * r > 2600) r /= 2;
+      while (BASE_FREQ * r < 110) r *= 2;
+    }
+    return BASE_FREQ * r;
+  }
+
+  function playKalimba(numBig, denBig, gainScale = 1.0) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+    const freq = effFreqFromRatio(numBig, denBig);
+
+    const osc1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(freq * 1.015, now);
+    osc1.frequency.exponentialRampToValueAtTime(freq, now + 0.01);
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(0.05 * gainScale, now + 0.004);
+    g1.gain.exponentialRampToValueAtTime(0.0005, now + 2.2);
+
+    const osc2 = audioCtx.createOscillator();
+    const g2 = audioCtx.createGain();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(freq * 2.756, now);
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(0.015 * gainScale, now + 0.003);
+    g2.gain.exponentialRampToValueAtTime(0.0005, now + 0.28);
+
+    osc1.connect(g1).connect(audioCtx.destination);
+    osc2.connect(g2).connect(audioCtx.destination);
+    osc1.start(now); osc2.start(now);
+    osc1.stop(now + 2.2); osc2.stop(now + 0.3);
+  }
+
+  // ==================== Triangle Construction Operators ====================
+  function makeTriangle(sq0, sq1, sqC, ratioNum, ratioDen, mode, label = "") {
+    const s0 = sideSpec(sq0);
+    const s1 = sideSpec(sq1);
+    const sc = sideSpec(sqC);
+
+    let la, lb;
+    const lc = sc;
+    if (s0.isIrr && !s1.isIrr) { la = s0; lb = s1; }
+    else if (s1.isIrr && !s0.isIrr) { la = s1; lb = s0; }
+    else if (sc.isIrr) {
+      if (s0.sq >= s1.sq) { la = s0; lb = s1; }
+      else { la = s1; lb = s0; }
+    } else {
+      if (s0.sq <= s1.sq) { la = s0; lb = s1; }
+      else { la = s1; lb = s0; }
+    }
+
+    const isPyth = !la.isIrr && !lb.isIrr && !lc.isIrr;
+    const sinT = Math.min(0.9995, Math.max(0.0005, sqrtRatioFloat(la.sq, lc.sq)));
+
+    const minLeg = la.sq <= lb.sq ? la.sq : lb.sq;
+    const maxLeg = la.sq <= lb.sq ? lb.sq : la.sq;
+    const gKey = `${minLeg.toString()}:${maxLeg.toString()}:${lc.sq.toString()}`;
+
+    const lAdisp = la.sq <= lb.sq ? la.text : lb.text;
+    const lBdisp = la.sq <= lb.sq ? lb.text : la.text;
+    const irrSide = lc.isIrr ? lc : (la.isIrr ? la : (lb.isIrr ? lb : null));
+
+    return {
+      la, lb, lc,
+      isPyth,
+      sinT,
+      gKey,
+      display: `${lAdisp}:${lBdisp}:${lc.text}`,
+      irrSq: irrSide ? irrSide.sq : null,
+      irrText: irrSide ? irrSide.text : null,
+      intSides: [la, lb, lc].filter(s => !s.isIrr).map(s => s.val),
+      ratioNum,
+      ratioDen,
+      mode, // "add" (Leg-Leg, p/q >= 1) | "sub" (Leg-Hyp, q/p < 1)
+      label
+    };
+  }
+
+  function pairToTwoTriangles(aRaw, bRaw) {
+    const [p, q] = reduceBig(aRaw >= bRaw ? aRaw : bRaw, aRaw >= bRaw ? bRaw : aRaw);
+    const p2 = p * p, q2 = q * q;
+    const addTri = makeTriangle(p2, q2, p2 + q2, p, q, "add");
+    const subTri = p > q ? makeTriangle(p2 - q2, q2, p2, q, p, "sub") : null;
+    return { p, q, addTri, subTri };
+  }
+
+  // ==================== Preset Helper ====================
+  function makeCuratedTri(p, q, op, note) {
+    let P = BigInt(p), Q = BigInt(q);
+    if (op === "sub" && P < Q) {
+      const tmp = P; P = Q; Q = tmp;
+    }
+    const p2 = P * P, q2 = Q * Q;
+    return op === "sub"
+      ? makeTriangle(p2 - q2, q2, p2, Q, P, "sub", note || "")
+      : makeTriangle(p2, q2, p2 + q2, P, Q, "add", note || "");
+  }
+
+  // ==================== Pure Zero-Hardcode Causal 3-Rule BigInt Generator ====================
+  // Strictly causal: EVERY generated ratio (p, q) MUST contain the newly projected integer X (or odd(X)).
+  //   R1: Octave reduction of X (odd(X)/2^n, 2^n/X) & out-of-octave descent of parent ratio when hi === X
+  //   R2: Direct parent integer side coupling (X/s) & nearest-octave odd-core (odd(s)·2^n)
+  //   R3: Neighbor / superparticular steps minimizing |p − q| = 1: X/(X−1), (X+1)/X
+  function generatePairsForNode(tri, sortKey = "rule") {
+    const pairs = [];
+    const seen = new Set();
+
+    function pushPair(a, b, ruleCode, ruleLabel, tier) {
+      if (a <= 0n || b <= 0n || a === b) return;
+      const [p, q] = reduceBig(a >= b ? a : b, a >= b ? b : a);
+      const k = `${p.toString()}/${q.toString()}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      const pairObj = pairToTwoTriangles(p, q);
+      const tenney = log2Big(p) + log2Big(q);
+      pairs.push({
+        ...pairObj,
+        key: k,
+        ruleCode,
+        tag: ruleLabel,
+        tier,
+        tenney,
+        maxP: p
+      });
+    }
+
+    if (tri.isPyth) {
+      const [A, B, C] = [tri.la.val, tri.lb.val, tri.lc.val].sort((x, y) => x < y ? -1 : x > y ? 1 : 0);
+      const candidates = [
+        { a: B, b: A, side: "B/A" },
+        { a: C, b: B, side: "C/B" },
+        { a: C, b: A, side: "C/A" }
+      ].map(item => {
+        const [p, q] = reduceBig(item.a >= item.b ? item.a : item.b, item.a >= item.b ? item.b : item.a);
+        return { ...item, p, q, val: ratioFloat(p, q) };
+      }).sort((x, y) => x.val - y.val);
+      candidates.forEach(item => pushPair(item.p, item.q, "P", item.side, 0));
+    } else if (tri.irrSq !== null) {
+      const X = tri.irrSq;
+      const oddX = oddPartBig(X);
+      const isPurePow2 = oddX === 1n;
+      const coreX = isPurePow2 ? X : oddX;
+
+      // R1: Octave reduction X / 2^n & 2^n / X
+      if (isPurePow2) {
+        pushPair(X, 1n, "R1", "倍音還元 2^k/1", 1);
+      } else {
+        let pLow = 1n;
+        while ((pLow << 1n) <= coreX) pLow <<= 1n;
+        pushPair(coreX, pLow, "R1", "倍音還元 X/2^n", 1);
+        pushPair(pLow << 1n, coreX, "R1", "補オクターブ 2^n/X", 1);
+      }
+
+      // R1b: Out-of-octave descent on parent's own ratio when it carries X
+      const hi0 = tri.ratioNum >= tri.ratioDen ? tri.ratioNum : tri.ratioDen;
+      const lo0 = tri.ratioNum >= tri.ratioDen ? tri.ratioDen : tri.ratioNum;
+      if (hi0 > (lo0 << 1n) && (hi0 === X || oddPartBig(hi0) === oddX)) {
+        let d = lo0;
+        while ((d << 1n) <= hi0) {
+          d <<= 1n;
+          pushPair(hi0, d, "R1", "親比還元 p/(2^n·q)", 1);
+        }
+      }
+
+      // R2: Direct parent integer side coupling X/s & nearest-octave odd(s)·2^n
+      const oddCores = new Set();
+      for (const s of tri.intSides) {
+        if (s > 1n && s !== X) pushPair(X, s, "R2", `辺継承 X/${fmtBigShort(s)}`, 2);
+        if (s > 1n && coreX !== X && s !== coreX) pushPair(coreX, s, "R2", `辺継承 ${fmtBigShort(coreX)}/${fmtBigShort(s)}`, 2);
+        const os = oddPartBig(s);
+        if (os > 1n) oddCores.add(os);
+      }
+      for (const os of oddCores) {
+        if (os === coreX) continue;
+        let v = os;
+        while (v < coreX) v <<= 1n;
+        pushPair(v, coreX, "R2", `倍音核 ${fmtBigShort(os)}·2^n`, 2);
+        if ((v >> 1n) >= 1n) pushPair(coreX, v >> 1n, "R2", `倍音核 ${fmtBigShort(os)}·2^n`, 2);
+      }
+
+      // R3: Neighbor / superparticular steps (|p − q| = 1) for X > 2 so 1:1:√2 derives strictly 2/1 (1:√3:2, 1:2:√5)
+      if (X > 2n) {
+        pushPair(X, X - 1n, "R3", "隣接 X/(X−1)", 3);
+        pushPair(X + 1n, X, "R3", "隣接 (X+1)/X", 3);
+      }
+
+      if (sortKey === "tenney") {
+        pairs.sort((x, y) => (x.tenney - y.tenney) || (x.tier - y.tier));
+      } else if (sortKey === "max") {
+        pairs.sort((x, y) => (x.maxP < y.maxP ? -1 : x.maxP > y.maxP ? 1 : 0) || (x.tenney - y.tenney));
+      } else {
+        pairs.sort((x, y) => (x.tier - y.tier) || (x.tenney - y.tenney));
+      }
+    }
+
+    return pairs;
+  }
+
+  // ==================== Chapter 1 (§4/§6/§7/§9) Attractor & Route Engine ====================
+  const STABLE_PYTH = [];
+  for (let m = 2; m * m < 65; m++) {
+    for (let n = 1; n < m; n++) {
+      if (((m - n) & 1) === 0) continue;
+      if (bigGcd(BigInt(m), BigInt(n)) !== 1n) continue;
+      const a0 = m * m - n * n, b0 = 2 * m * n, c = m * m + n * n;
+      if (c > 65) continue;
+      const a = Math.min(a0, b0), b = Math.max(a0, b0);
+      STABLE_PYTH.push({ a, b, c, thSmall: Math.asin(a / c), thLarge: Math.asin(b / c) });
+    }
+  }
+  STABLE_PYTH.sort((x, y) => x.c - y.c);
+
+  function makePythTriFromSides(a, b, c) {
+    const A = BigInt(a), B = BigInt(b), C = BigInt(c);
+    return makeTriangle(A * A, B * B, C * C, B, C, "sub", `(${a}:${b}:${c})`);
+  }
+
+  function fermatHypDecomp(X) {
+    if (X < 5n || X > 1000000n) return [];
+    const x = Number(X);
+    const out = [];
+    for (let m = 2; m * m < x; m++) {
+      const r2 = x - m * m;
+      const n = Math.floor(Math.sqrt(r2));
+      if (n >= 1 && n < m && n * n === r2 && ((m - n) & 1) === 1 && bigGcd(BigInt(m), BigInt(n)) === 1n) {
+        const a0 = m * m - n * n, b0 = 2 * m * n;
+        out.push({ a: Math.min(a0, b0), b: Math.max(a0, b0), c: x, m, n });
+      }
+    }
+    return out;
+  }
+
+  function canBeHypotenuse(X) {
+    if (X < 5n || X > 1000000n) return null;
+    let x = Number(X);
+    while (x % 2 === 0) x /= 2;
+    let has4k1 = false;
+    for (let p = 3; p * p <= x; p += 2) {
+      let e = 0;
+      while (x % p === 0) { x /= p; e++; }
+      if (e > 0) {
+        if (p % 4 === 3 && (e % 2 === 1)) return false;
+        if (p % 4 === 1) has4k1 = true;
+      }
+    }
+    if (x > 1) {
+      if (x % 4 === 3) return false;
+      if (x % 4 === 1) has4k1 = true;
+    }
+    return has4k1;
+  }
+
+  function findNearestStablePyth(sinT, maxC = 65) {
+    const th = Math.asin(Math.min(0.999999, Math.max(0.000001, sinT)));
+    let best = null, bestErr = Infinity;
+    for (const pt of STABLE_PYTH) {
+      if (pt.c > maxC) continue;
+      for (const ang of [pt.thSmall, pt.thLarge]) {
+        const err = Math.abs(th - ang);
+        if (err < bestErr) {
+          bestErr = err;
+          best = { ...pt, degErr: err * 180 / Math.PI };
+        }
+      }
+    }
+    return best;
+  }
+
+  // Lightweight causal BFS route finder following ONLY R1–R3 (bounded for snappy UI & playback stability)
+  const routeCache = new Map();
+  const ROUTE_CACHE_LIMIT = 180;
+
+  function cacheSetRoute(k, v) {
+    if (routeCache.size >= ROUTE_CACHE_LIMIT) routeCache.clear();
+    routeCache.set(k, v);
+  }
+
+  function searchRulePythRoute(startTri, targetDisp, opts = {}) {
+    const { maxDepth = 3, maxVisited = 120, subOnly = true, maxC = null } = opts;
+    if (startTri.irrSq !== null && startTri.irrSq > 10000n) return null;
+    const cKey = `${startTri.gKey}|${targetDisp || "*"}|${subOnly ? "s" : "a"}|${maxDepth}|${maxC === null ? "*" : maxC.toString()}`;
+    if (routeCache.has(cKey)) return routeCache.get(cKey);
+
+    const queue = [{ tri: startTri, path: [] }];
+    const visited = new Set([startTri.gKey]);
+    let best = null;
+
+    while (queue.length > 0 && visited.size <= maxVisited) {
+      const { tri, path } = queue.shift();
+      if (path.length >= maxDepth) continue;
+      if (tri.irrSq !== null && tri.irrSq > 20000n) continue;
+      const pairs = generatePairsForNode(tri, "rule");
+      for (const pr of pairs) {
+        const nexts = [];
+        if (pr.subTri) nexts.push({ t: pr.subTri, op: "sub" });
+        if (!subOnly && pr.addTri) nexts.push({ t: pr.addTri, op: "add" });
+        for (const { t, op } of nexts) {
+          const step = { key: pr.key, ruleCode: pr.ruleCode, op, tri: t };
+          if (t.isPyth) {
+            const matchesTarget = targetDisp ? (t.display === targetDisp) : (maxC === null || t.lc.val <= maxC);
+            if (matchesTarget) {
+              const cand = { target: t.display, c: t.lc.val, subOnly, steps: [...path, step] };
+              if (targetDisp || cand.steps.length <= 2) {
+                cacheSetRoute(cKey, cand);
+                return cand;
+              }
+              if (!best || cand.steps.length < best.steps.length ||
+                  (cand.steps.length === best.steps.length && cand.c < best.c)) {
+                best = cand;
+              }
+            }
+            continue;
+          }
+          if (path.length + 1 < maxDepth && !visited.has(t.gKey)) {
+            visited.add(t.gKey);
+            queue.push({ tri: t, path: [...path, step] });
+          }
+        }
+      }
+      if (best && path.length + 1 >= best.steps.length) break;
+    }
+
+    cacheSetRoute(cKey, best);
+    return best;
+  }
+
+  function findBestRouteToTarget(startTri, targetDisp) {
+    return searchRulePythRoute(startTri, targetDisp, { maxDepth: 3, maxVisited: 120, subOnly: true })
+      || searchRulePythRoute(startTri, targetDisp, { maxDepth: 2, maxVisited: 80, subOnly: false });
+  }
+
+  function findShortestStableRoute(startTri) {
+    return searchRulePythRoute(startTri, null, { maxDepth: 3, maxVisited: 120, subOnly: true, maxC: 65n })
+      || searchRulePythRoute(startTri, null, { maxDepth: 2, maxVisited: 80, subOnly: false, maxC: 65n });
+  }
+
+  function computeAttractors(tri) {
+    if (tri.isPyth || tri.irrSq === null) return null;
+    const X = tri.irrSq;
+    // Keep the two root nodes (1:1:√2 and 1:√3:2) uncluttered and strictly free of premature 3:4:5 hints
+    if (X < 5n) return null;
+
+    const [sn, sd] = soundRatioFor(tri);
+    const tenney = log2Big(sn) + log2Big(sd);
+    const centsRaw = 1200 * (log2Big(sn) - log2Big(sd));
+    const centsMod = ((centsRaw % 1200) + 1200) % 1200;
+    const d1 = Math.min(centsMod, 1200 - centsMod);
+
+    const fermat = fermatHypDecomp(X);
+    const hypAllowed = canBeHypotenuse(X);
+
+    let legMin = null;
+    if (hypAllowed === false && X >= 7n && (X & 1n) === 1n) {
+      const b = (X * X - 1n) >> 1n;
+      const c = (X * X + 1n) >> 1n;
+      if (c <= 65n) legMin = { a: Number(X), b: Number(b), c: Number(c) };
+    }
+
+    const isCollapsing = (tenney >= 8.0) || (tenney >= 4.0 && d1 <= 60.0);
+    const nearAny = isCollapsing ? findNearestStablePyth(tri.sinT, 65) : null;
+    const nearCore = (isCollapsing && nearAny && nearAny.c > 29) ? findNearestStablePyth(tri.sinT, 29) : null;
+    const suggestHome = isCollapsing && (d1 <= 60.0 || tenney >= 10.0);
+
+    const routes = [];
+    const seenRouteSig = new Set();
+    const unreachedNotes = [];
+
+    function pushRoute(kind, route) {
+      if (!route || !route.steps.length) return;
+      const sig = `${route.target}|${route.steps.map(s => `${s.key}:${s.op}`).join(">")}`;
+      if (seenRouteSig.has(sig)) return;
+      seenRouteSig.add(sig);
+      routes.push({ kind, ...route });
+    }
+
+    for (const f of fermat) {
+      const disp = `${f.a}:${f.b}:${f.c}`;
+      const r = findBestRouteToTarget(tri, disp);
+      if (r) {
+        pushRoute(`フェルマー c=${f.c}=${f.m}²+${f.n}²`, r);
+      } else {
+        unreachedNotes.push(`フェルマー候補 ${disp} (${f.c}=${f.m}²+${f.n}² · 3手内に直路なし)`);
+      }
+    }
+
+    if (legMin) {
+      const disp = `${legMin.a}:${legMin.b}:${legMin.c}`;
+      const r = findBestRouteToTarget(tri, disp);
+      if (r) {
+        pushRoute(`辺着地 c−b=1`, r);
+      } else {
+        unreachedNotes.push(`辺着地候補 ${disp} (c−b=1 · 3手内に直路なし)`);
+      }
+    }
+
+    const shortest = findShortestStableRoute(tri);
+    if (shortest) {
+      const alreadyHasTarget = routes.some(r => r.target === shortest.target);
+      if (!alreadyHasTarget || routes.length === 0) {
+        const lbl = shortest.c <= 65n
+          ? (shortest.subOnly ? `最短 R1–R3` : `最短 R1–R3·加算含む`)
+          : (shortest.subOnly ? `到達 R1–R3` : `到達 R1–R3·加算含む`);
+        pushRoute(lbl, shortest);
+      }
+    }
+
+    // Preserve user's actively followed multi-step route while stepping along it
+    if (activeGuidedGoal && activeGuidedGoal.remaining.length > 0 && tri.gKey === activeGuidedGoal.expectGKey) {
+      const targetDisp = activeGuidedGoal.target;
+      const sig = `${targetDisp}|${activeGuidedGoal.remaining.map(s => `${s.key}:${s.op}`).join(">")}`;
+      if (!seenRouteSig.has(sig)) {
+        seenRouteSig.add(sig);
+        routes.unshift({
+          kind: `追跡中 → ${activeGuidedGoal.kind}`,
+          target: targetDisp,
+          c: activeGuidedGoal.c,
+          subOnly: activeGuidedGoal.remaining.every(s => s.op === "sub"),
+          steps: activeGuidedGoal.remaining,
+          isTracked: true
+        });
+      }
+    }
+
+    routes.sort((a, b) =>
+      ((a.isTracked ? 0 : 1) - (b.isTracked ? 0 : 1)) ||
+      (a.steps.length - b.steps.length) ||
+      ((a.subOnly ? 0 : 1) - (b.subOnly ? 0 : 1)) ||
+      (a.c < b.c ? -1 : a.c > b.c ? 1 : 0)
+    );
+    const finalRoutes = routes.slice(0, 2);
+
+    const guidedSteps = new Map();
+    for (const r of finalRoutes) {
+      const first = r.steps[0];
+      const gk = `${first.key}:${first.op}`;
+      if (!guidedSteps.has(gk)) guidedSteps.set(gk, []);
+      const list = guidedSteps.get(gk);
+      if (!list.includes(r.target)) list.push(r.target);
+    }
+
+    if (!finalRoutes.length && !unreachedNotes.length && !isCollapsing) return null;
+    return { X, tenney, d1, fermat, hypAllowed, legMin, isCollapsing, nearAny, nearCore, suggestHome, routes: finalRoutes, unreachedNotes, guidedSteps };
+  }
+
+  // ==================== Curated Starting Presets ====================
+  const PRESETS = [
+    { label: "1/1", tri: makeCuratedTri(1, 1, "add", "1/1") },
+    { label: "2/1", tri: makeCuratedTri(2, 1, "sub", "2/1") },
+    { label: "3/2", tri: makeCuratedTri(3, 2, "sub", "3/2") },
+    { label: "5/4 (3:4:5)", tri: makeCuratedTri(5, 4, "sub", "5/4") },
+    { label: "25/24 (7:24:25)", tri: makeCuratedTri(25, 24, "sub", "25/24") },
+    { label: "13/12 (5:12:13)", tri: makeCuratedTri(13, 12, "sub", "13/12") },
+    { label: "61/60 (11:60:61)", tri: makeCuratedTri(61, 60, "sub", "61/60") },
+    { label: "17/15 (8:15:17)", tri: makeCuratedTri(17, 15, "sub", "17/15") },
+    { label: "29/21 (20:21:29)", tri: makeCuratedTri(29, 21, "sub", "29/21") },
+    { label: "41/40 (9:40:41)", tri: makeCuratedTri(41, 40, "sub", "41/40") },
+    { label: "37/35 (12:35:37)", tri: makeCuratedTri(37, 35, "sub", "37/35") },
+    { label: "53/45 (28:45:53)", tri: makeCuratedTri(53, 45, "sub", "53/45") },
+    { label: "65/56 (33:56:65)", tri: makeCuratedTri(65, 56, "sub", "65/56") },
+    { label: "16:63:65", tri: makePythTriFromSides(16, 63, 65) },
+    { label: "73/55 (48:55:73)", tri: makeCuratedTri(73, 55, "sub", "73/55") },
+    { label: "85/77 (36:77:85)", tri: makeCuratedTri(85, 77, "sub", "85/77") },
+    { label: "13:84:85", tri: makePythTriFromSides(13, 84, 85) },
+    { label: "39:80:89", tri: makePythTriFromSides(39, 80, 89) },
+    { label: "97/72 (65:72:97)", tri: makeCuratedTri(97, 72, "sub", "97/72") }
+  ];
+
+  // ==================== Exact Chapter 1 Canvas Renderer ====================
+  function drawChapter1Triangle(ctx, W, H, currTri, theta, prevTri, mini = false) {
+    ctx.fillStyle = mini ? "#0f172a" : "#111827";
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = mini ? W * 0.43 : W * 0.36;
+    const cy = mini ? H * 0.52 : H * 0.54;
+    const R = mini ? H * 0.37 : H * 0.34;
+    const P = (x, y) => [cx + x * R * 2, cy - y * R * 2];
+
+    ctx.strokeStyle = "#4b5563";
+    ctx.lineWidth = mini ? 0.8 : 1;
+    ctx.beginPath();
+    ctx.moveTo(...P(-0.75, 0)); ctx.lineTo(...P(mini ? 1.0 : 1.65, 0));
+    ctx.moveTo(...P(0, -0.62)); ctx.lineTo(...P(0, 0.62));
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.55)";
+    ctx.lineWidth = mini ? 1 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(...P(0, -0.58)); ctx.lineTo(...P(0, 0.58));
+    ctx.stroke();
+
+    if (!mini) {
+      ctx.font = "11px sans-serif";
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("X", Math.min(W - 14, P(1.65, 0)[0] + 2), P(1.65, 0)[1] + 4);
+      ctx.fillText("Y", P(0, 0.62)[0] - 11, P(0, 0.62)[1] + 8);
+    }
+
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = mini ? 1.1 : 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const sinT = Math.sin(theta);
+    const cosT = Math.cos(theta);
+    const ax = 0.5 * cosT, ay = 0.5 * sinT;
+    const bx = -ax, by = -ay;
+
+    const pA = P(ax, ay);
+    const pB = P(bx, by);
+    const pC = P(ax, -ay);
+    const pO = P(0, 0);
+    const pP = P(0.5, 0);
+    const pQ = P(ax, 0);
+
+    ctx.fillStyle = currTri.isPyth ? "rgba(16, 185, 129, 0.32)" : "rgba(56, 189, 248, 0.12)";
+    ctx.beginPath();
+    ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.lineTo(...pC); ctx.closePath();
+    ctx.fill();
+
+    if (!mini) {
+      const m = 8;
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pC[0] - m, pC[1]);
+      ctx.lineTo(pC[0] - m, pC[1] - m);
+      ctx.lineTo(pC[0], pC[1] - m);
+      ctx.stroke();
+    }
+
+    const colA = currTri.la.isIrr ? "#f43f5e" : "#10b981";
+    const colB = currTri.lb.isIrr ? "#f43f5e" : "#10b981";
+    const colC = currTri.lc.isIrr ? "#f43f5e" : "#10b981";
+
+    ctx.lineWidth = mini ? 2.0 : 2.6;
+    ctx.strokeStyle = colA; ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pC); ctx.stroke();
+    ctx.strokeStyle = colB; ctx.beginPath(); ctx.moveTo(...pB); ctx.lineTo(...pC); ctx.stroke();
+    ctx.strokeStyle = colC; ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.stroke();
+
+    const rawDx = cosT > 0.08 ? (0.5 + 0.5 * sinT * sinT) / cosT : 1.45;
+    const clampedDx = Math.min(rawDx, mini ? 0.94 : 1.45);
+    const pD = P(clampedDx, -0.5 * sinT);
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = mini ? 1.1 : 2.2;
+    ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pD); ctx.stroke();
+
+    ctx.setLineDash([mini ? 2 : 4, mini ? 2 : 4]);
+    ctx.lineWidth = mini ? 0.8 : 1.2;
+    ctx.beginPath(); ctx.moveTo(...pC); ctx.lineTo(...pD); ctx.stroke();
+    ctx.setLineDash([]);
+
+    if (!mini && prevTri) {
+      const prevTh = Math.asin(Math.min(0.9995, Math.max(0.0005, prevTri.sinT)));
+      const pCos = Math.cos(prevTh), pSin = Math.sin(prevTh);
+      const AxP = bx + pCos, AyP = by + pSin;
+      const pAp = P(AxP, AyP);
+      const pCp = P(bx + pCos, by);
+
+      ctx.strokeStyle = "#facc15";
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(...pB); ctx.lineTo(...pAp); ctx.lineTo(...pCp); ctx.closePath();
+      ctx.stroke();
+
+      const dyA = AyP - ay;
+      if (Math.abs(dyA) > 1e-4) {
+        const tS = (-2 * ay) / dyA;
+        const Sx = ax + tS * (AxP - ax);
+        if (Sx > -0.7 && Sx < 1.8) {
+          const pS = P(Sx, -ay);
+          ctx.strokeStyle = "#f59e0b";
+          ctx.beginPath();
+          ctx.moveTo(...pA); ctx.lineTo(...pAp); ctx.lineTo(...pS);
+          ctx.moveTo(...pC); ctx.lineTo(...pCp); ctx.lineTo(...pS);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath(); ctx.arc(pS[0], pS[1], 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.font = "bold 11px sans-serif";
+          ctx.fillText("S", pS[0] + 6, pS[1] - 4);
+        }
+      }
+      ctx.setLineDash([]);
+    }
+
+    if (!mini) {
+      ctx.font = "bold 12px ui-monospace, Menlo, monospace";
+      ctx.fillStyle = colA; ctx.textAlign = "left";
+      ctx.fillText(currTri.la.text, pA[0] + 7, (pA[1] + pC[1]) / 2 + 4);
+      ctx.fillStyle = colB; ctx.textAlign = "center";
+      ctx.fillText(currTri.lb.text, (pB[0] + pC[0]) / 2, pC[1] + 16);
+      ctx.fillStyle = colC; ctx.textAlign = "right";
+      ctx.fillText(currTri.lc.text, (pA[0] + pB[0]) / 2 - 8, (pA[1] + pB[1]) / 2 - 6);
+      ctx.textAlign = "left";
+
+      const dots = [
+        [pO, "O", "#f59e0b", -12, 12],
+        [pP, "P", "#94a3b8", 5, 11],
+        [pQ, "Q", "#94a3b8", -12, 12],
+        [pA, "A", "#e2e8f0", 5, -6],
+        [pB, "B", "#e2e8f0", -14, 11],
+        [pC, "C", "#e2e8f0", 5, 12],
+        [pD, "D", "#a855f7", 5, -4]
+      ];
+      ctx.font = "bold 11px sans-serif";
+      dots.forEach(([pt, lbl, col, ox, oy]) => {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(lbl, pt[0] + ox, pt[1] + oy);
+      });
+    } else {
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath(); ctx.arc(pO[0], pO[1], 1.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#a855f7";
+      ctx.beginPath(); ctx.arc(pD[0], pD[1], 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // ==================== App State & History ====================
+  const startTri = PRESETS[0].tri; // (1:1:√2)
+  let history = [startTri];
+  let prevTri = PRESETS[3].tri;    // initial ghost 3:4:5
+  let animTheta = Math.asin(startTri.sinT);
+  let selectedPairKey = null;
+  let pythOrigin = null;
+  let activeGuidedGoal = null;
+  let subAsStringLength = true;    // true (default): subTri displayed/played as upward p/q (string length q/p)
+  let showDualMode = false;        // false (default): subtraction-first; true: full dual sub+add pairs
+  let sortMode = "rule";           // "rule" | "tenney" | "max"
+  let isScorePlaying = false;
+  let isScorePaused = false;
+  let scoreTimer = null;
+  let scoreNextTime = 0;
+  let scoreBarIdx = 0;
+  let scoreNoteIdx = 0;
+
+  const mainCanvas = document.getElementById("hfCanvas");
+  const mainCtx = mainCanvas.getContext("2d");
+
+  function currTri() { return history[history.length - 1]; }
+
+  function getPythRatiosAsc(tri) {
+    const [A, B, C] = [tri.la.val, tri.lb.val, tri.lc.val].sort((x, y) => x < y ? -1 : x > y ? 1 : 0);
+    const items = [
+      { a: B, b: A, side: "B/A" },
+      { a: C, b: B, side: "C/B" },
+      { a: C, b: A, side: "C/A" }
+    ].map(it => {
+      const [p, q] = reduceBig(it.a >= it.b ? it.a : it.b, it.a >= it.b ? it.b : it.a);
+      const pk = `${p.toString()}/${q.toString()}`;
+      return { p, q, pk, side: it.side, val: ratioFloat(p, q), name: pythRatioName(pk) };
+    });
+    items.sort((x, y) => x.val - y.val);
+    const seen = new Set();
+    return items.filter(it => (seen.has(it.pk) ? false : (seen.add(it.pk), true)));
+  }
+
+  // ==================== Algorithmic Just Intonation Pitch & Interval Name Engine ====================
+  const NOTE_ORDER = ["F", "C", "G", "D", "A", "E", "B"]; // A = index 4
+  const SUB_DIGITS = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
+  const SUP_DIGITS = ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"];
+  const PRIME_PREFIX = {
+    7: "Septimal",
+    11: "Undecimal",
+    13: "Tridecimal",
+    17: "Septendecimal"
+  };
+
+  function toSub(n) { return String(n).split("").map(d => SUB_DIGITS[+d] || d).join(""); }
+  function toSup(n) { return String(n).split("").map(d => SUP_DIGITS[+d] || d).join(""); }
+  function ordinalEn(n) {
+    const num = Number(n);
+    const mod100 = num % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+    switch (num % 10) {
+      case 1: return `${num}st`;
+      case 2: return `${num}nd`;
+      case 3: return `${num}rd`;
+      default: return `${num}th`;
+    }
+  }
+
+  function factorSigned(pBig, qBig) {
+    const exps = new Map();
+    let maxOdd = 1;
+    let incomplete = false;
+    const LIMIT = 100000n;
+
+    function scan(nBig, sign) {
+      let n = bigAbs(nBig);
+      let c2 = 0;
+      while ((n & 1n) === 0n) { n >>= 1n; c2++; }
+      if (c2) exps.set(2, (exps.get(2) || 0) + sign * c2);
+      for (let d = 3n; d * d <= n && d <= LIMIT; d += 2n) {
+        if (n % d === 0n) {
+          let c = 0;
+          while (n % d === 0n) { n /= d; c++; }
+          const dn = Number(d);
+          exps.set(dn, (exps.get(dn) || 0) + sign * c);
+          if (dn > maxOdd) maxOdd = dn;
+        }
+      }
+      if (n > 1n) {
+        if (n <= LIMIT * 10n) {
+          const dn = Number(n);
+          exps.set(dn, (exps.get(dn) || 0) + sign);
+          if (dn > maxOdd) maxOdd = dn;
+        } else {
+          incomplete = true;
+        }
+      }
+    }
+    scan(pBig, 1);
+    scan(qBig, -1);
+    return { exps, maxOdd, incomplete };
+  }
+
+  function fifthsToNoteAndStep(eff5) {
+    // eff5 = 0 -> A (index 4). Each +7 adds one sharp; each -7 adds one flat.
+    const raw = eff5 + 4;
+    const letterIdx = ((raw % 7) + 7) % 7;
+    const acc = Math.floor(raw / 7);
+    const accStr = acc > 0 ? "#".repeat(Math.min(acc, 3)) : (acc < 0 ? "b".repeat(Math.min(-acc, 3)) : "");
+    return { letter: NOTE_ORDER[letterIdx], acc, note: NOTE_ORDER[letterIdx] + accStr };
+  }
+
+  function fifthsToIntervalName(eff5, is5Limit) {
+    // Diatonic interval number & quality purely from circle-of-fifths coordinate (eff5 = 0 -> Unison)
+    const stepMap = [4, 1, 5, 2, 6, 3, 7];
+    const perfSet = new Set([1, 4, 5]);
+    const raw = eff5 + 1;
+    const idx = ((raw % 7) + 7) % 7;
+    const num = stepMap[idx];
+    const acc = Math.floor(raw / 7);
+    const ord = num === 1 ? "Unison" : ordinalEn(num);
+    if (perfSet.has(num)) {
+      if (acc === 0) return `Perfect ${ord}`;
+      if (acc === 1) return `Augmented ${ord}`;
+      if (acc === -1) return `Diminished ${ord}`;
+      return acc > 1 ? `${acc}×Aug ${ord}` : `${-acc}×Dim ${ord}`;
+    } else {
+      if (acc === 0) return `${is5Limit ? "Just " : "Pyth. "}Major ${ord}`;
+      if (acc === -1) return `${is5Limit ? "Just " : "Pyth. "}Minor ${ord}`;
+      if (acc === 1) return `${is5Limit ? "Just " : "Pyth. "}Augmented ${ord}`;
+      if (acc === -2) return `${is5Limit ? "Just " : "Pyth. "}Diminished ${ord}`;
+      return `${acc > 0 ? `+${acc}` : acc} ${ord}`;
+    }
+  }
+
+  function nearestFifthForPrime(pr) {
+    const cPr = ((1200 * Math.log2(pr)) % 1200 + 1200) % 1200;
+    let bestK = 0, bestErr = Infinity;
+    for (let k = -5; k <= 6; k++) {
+      const ck = ((k * 1200 * Math.log2(3)) % 1200 + 1200) % 1200;
+      const d = Math.abs(cPr - ck);
+      const err = Math.min(d, 1200 - d);
+      if (err < bestErr) { bestErr = err; bestK = k; }
+    }
+    return bestK;
+  }
+
+  const PRIME_FIFTH_CACHE = new Map();
+  function primeToFifth(pr) {
+    if (!PRIME_FIFTH_CACHE.has(pr)) PRIME_FIFTH_CACHE.set(pr, nearestFifthForPrime(pr));
+    return PRIME_FIFTH_CACHE.get(pr);
+  }
+
+  function centsToClass(centsMod) {
+    if (centsMod < 30 || centsMod > 1170) return "Microtone";
+    if (centsMod < 145) return "Semitone";
+    if (centsMod < 265) return "Whole Tone";
+    if (centsMod < 345) return "Minor 3rd";
+    if (centsMod < 445) return "Major 3rd";
+    if (centsMod < 530) return "4th";
+    if (centsMod < 645) return centsMod < 595 ? "Aug 4th / Tritone" : "Dim 5th";
+    if (centsMod < 745) return "5th";
+    if (centsMod < 850) return "Minor 6th";
+    if (centsMod < 945) return "Major 6th";
+    if (centsMod < 1055) return "Minor 7th";
+    if (centsMod < 1145) return "Major 7th";
+    return "Leading Tone";
+  }
+
+  const describeCache = new Map();
+  function describeRatio(numBig, denBig) {
+    const [p, q] = reduceBig(numBig, denBig);
+    const key = `${p.toString()}/${q.toString()}`;
+    if (describeCache.has(key)) return describeCache.get(key);
+    if (describeCache.size > 400) describeCache.clear();
+
+    let res;
+    const oddP = oddPartBig(p);
+    const oddQ = oddPartBig(q);
+    const centsRaw = 1200 * (log2Big(p) - log2Big(q));
+    const centsMod = ((centsRaw % 1200) + 1200) % 1200;
+
+    if (p === q) {
+      res = { note: "A", interval: "Tonic / Unison", short: "Tonic" };
+    } else if (oddP === 1n && oddQ === 1n) {
+      const oct = Math.round(log2Big(p) - log2Big(q));
+      const iv = oct === 1 ? "Octave (2nd H)"
+        : oct === -1 ? "−1 Octave"
+        : oct > 1 ? `${oct} Octaves (${p}th H)`
+        : `${oct} Octaves`;
+      res = { note: "A", interval: iv, short: oct === 1 ? "Octave" : `${oct} Oct` };
+    } else {
+      const { exps, maxOdd, incomplete } = factorSigned(p, q);
+      const e3 = exps.get(3) || 0;
+      const e5 = exps.get(5) || 0;
+
+      // Exact extended note name in key of A
+      let eff5 = e3 + 4 * e5;
+      const hiTags = [];
+      for (const [pr, e] of exps.entries()) {
+        if (pr <= 5 || e === 0) continue;
+        eff5 += e * primeToFifth(pr);
+        if (pr === 7) {
+          hiTags.push(e > 0 ? "↓".repeat(Math.min(e, 2)) : "↑".repeat(Math.min(-e, 2)));
+        } else {
+          const rep = Math.abs(e) > 1 ? `${Math.abs(e)}×` : "";
+          hiTags.push(e > 0 ? `${rep}${toSub(pr)}` : `${rep}${toSup(pr)}`);
+        }
+      }
+      const { note: baseNote } = fifthsToNoteAndStep(eff5);
+      const commaStr = e5 > 0 ? "-".repeat(Math.min(e5, 3)) : (e5 < 0 ? "+".repeat(Math.min(-e5, 3)) : "");
+      const note = incomplete ? `${baseNote}~` : `${baseNote}${commaStr}${hiTags.join("")}`;
+
+      // Exact interval name
+      let interval = "";
+      if (!incomplete && maxOdd <= 3) {
+        if (p === 9n && q === 8n) interval = "Major Whole Tone";
+        else interval = fifthsToIntervalName(e3, false);
+      } else if (!incomplete && maxOdd === 5) {
+        if (p === 81n && q === 80n) interval = "Syntonic Comma";
+        else if (p === 10n && q === 9n) interval = "Minor Whole Tone";
+        else if (p === 25n && q === 24n) interval = "Chromatic Semitone";
+        else if (p === 80n && q === 81n) interval = "−Syntonic Comma";
+        else interval = fifthsToIntervalName(e3 + 4 * e5, true);
+      } else {
+        const prefix = (!incomplete && PRIME_PREFIX[maxOdd]) ? PRIME_PREFIX[maxOdd] : (!incomplete ? `${maxOdd}-limit` : "High-limit");
+        const isComma = (p > q && (p - q) === 1n && centsMod < 48) || (q > p && (q - p) === 1n && centsMod > 1152);
+        interval = isComma ? `${prefix} Comma` : `${prefix} ${centsToClass(centsMod)}`;
+      }
+
+      if (oddQ === 1n && p > 2n && p <= 99999n && centsRaw > 0) {
+        interval += ` (${ordinalEn(p)} H)`;
+      }
+      res = { note, interval, short: interval.replace(/ \([^)]+\)$/, "") };
+    }
+    describeCache.set(key, res);
+    return res;
+  }
+
+  function pythRatioName(pk) {
+    const [pStr, qStr] = pk.split('/');
+    return describeRatio(BigInt(pStr), BigInt(qStr)).short;
+  }
+
+  // Strictly fixed: ONLY invert Leg-Hyp subtraction triangles when subAsStringLength=true.
+  // Never invert Leg-Leg addition triangles (e.g. 1:2:√5 stays 2/1) or Pythagorean selected ratios (e.g. 5/4 stays 5/4).
+  function soundRatioFor(tri) {
+    if (tri.isPyth && selectedPairKey && tri === currTri()) {
+      const [pStr, qStr] = selectedPairKey.split('/');
+      const pB = BigInt(pStr), qB = BigInt(qStr);
+      return pB >= qB ? [pB, qB] : [qB, pB];
+    }
+    if (tri.mode === "sub" && subAsStringLength) {
+      return [tri.ratioDen, tri.ratioNum];
+    }
+    return [tri.ratioNum, tri.ratioDen];
+  }
+
+  function playTriangle(tri, gainScale = 1.0) {
+    const [sn, sd] = soundRatioFor(tri);
+    playKalimba(sn, sd, gainScale);
+  }
+
+  function pushTriangle(tri, playSound = true, initialPairKey = null, keepGoal = false) {
+    const cur = currTri();
+    prevTri = cur;
+    history.push(tri);
+    if (isScorePlaying && history.length > 24) {
+      history = history.slice(history.length - 24);
+    }
+    selectedPairKey = initialPairKey;
+    pythOrigin = null;
+    if (!keepGoal) {
+      if (activeGuidedGoal && activeGuidedGoal.remaining.length > 0 && tri.gKey === activeGuidedGoal.remaining[0].tri.gKey) {
+        const nextRem = activeGuidedGoal.remaining.slice(1);
+        activeGuidedGoal = (nextRem.length > 0 && !tri.isPyth)
+          ? { ...activeGuidedGoal, expectGKey: tri.gKey, remaining: nextRem }
+          : null;
+      } else {
+        activeGuidedGoal = null;
+      }
+    }
+    if (playSound) {
+      if (initialPairKey && initialPairKey.includes('/')) {
+        const [pStr, qStr] = initialPairKey.split('/');
+        playKalimba(BigInt(pStr), BigInt(qStr));
+      } else {
+        playTriangle(tri);
+      }
+    }
+    updateUI();
+  }
+
+  function selectPythRatio(pythTri, pk, ensureInHistory = false) {
+    activeGuidedGoal = null;
+    if (!pk) {
+      pythOrigin = null;
+      selectedPairKey = null;
+      if (currTri().gKey !== pythTri.gKey) {
+        prevTri = currTri();
+        const existingIdx = history.findIndex(t => t.gKey === pythTri.gKey);
+        if (existingIdx >= 0) history = history.slice(0, existingIdx + 1);
+        else history.push(pythTri);
+      }
+      playTriangle(pythTri);
+      updateUI();
+      return;
+    }
+
+    const [pStr, qStr] = pk.split('/');
+    const pB = BigInt(pStr), qB = BigInt(qStr);
+    const { subTri } = pairToTwoTriangles(pB, qB);
+
+    if (ensureInHistory && currTri().gKey !== pythTri.gKey) {
+      prevTri = currTri();
+      history.push(pythTri);
+    }
+
+    if (subAsStringLength && subTri && subTri.gKey !== pythTri.gKey) {
+      prevTri = pythTri;
+      if (history.length > 0 && history[history.length - 1].gKey !== pythTri.gKey) {
+        const pIdx = history.findIndex(t => t.gKey === pythTri.gKey);
+        if (pIdx >= 0) history = history.slice(0, pIdx + 1);
+        else history.push(pythTri);
+      }
+      history.push(subTri);
+      selectedPairKey = null;
+      pythOrigin = { tri: pythTri, pk };
+      playKalimba(pB, qB);
+      updateUI();
+      return;
+    }
+
+    pythOrigin = null;
+    if (currTri().gKey !== pythTri.gKey) {
+      prevTri = currTri();
+      const pIdx = history.findIndex(t => t.gKey === pythTri.gKey);
+      if (pIdx >= 0) history = history.slice(0, pIdx + 1);
+      else history.push(pythTri);
+    }
+    selectedPairKey = pk;
+    playKalimba(pB, qB);
+    updateUI();
+  }
+
+  function jumpToHistory(idx) {
+    if (idx < 0 || idx >= history.length) return;
+    prevTri = currTri();
+    history = history.slice(0, idx + 1);
+    selectedPairKey = null;
+    pythOrigin = null;
+    activeGuidedGoal = null;
+    playTriangle(currTri());
+    updateUI();
+  }
+
+  function startFromPreset(tri) {
+    prevTri = currTri();
+    history = [tri];
+    selectedPairKey = null;
+    pythOrigin = null;
+    activeGuidedGoal = null;
+    playTriangle(tri);
+    updateUI();
+  }
+
+  // ==================== Render UI ====================
+  function updateUI() {
+    const tri = currTri();
+    const [sNum, sDen] = soundRatioFor(tri);
+    const hz = effFreqFromRatio(sNum, sDen).toFixed(2);
+    const cents = (1200 * (log2Big(sNum) - log2Big(sDen))).toFixed(2);
+
+    // Breadcrumb
+    const cb = document.getElementById("crumbBar");
+    cb.innerHTML = history.map((t, i) => {
+      const [bn, bd] = soundRatioFor(t);
+      return `
+        ${i > 0 ? '<span class="crumb-arrow">›</span>' : ''}
+        <button type="button" class="crumb ${i === history.length - 1 ? 'current' : ''}" data-hi="${i}">
+          ${fmtBigShort(bn)}/${fmtBigShort(bd)}
+        </button>
+      `;
+    }).join('');
+    cb.querySelectorAll('.crumb').forEach(b => {
+      b.onclick = () => {
+        jumpToHistory(Number(b.dataset.hi));
+      };
+    });
+    cb.scrollLeft = cb.scrollWidth;
+
+    // Header & tag
+    const fracStr = `${fmtBigShort(sNum)}/${fmtBigShort(sDen)}`;
+    document.getElementById("parentTitle").textContent = fracStr;
+    const modeTag = document.getElementById("parentModeTag");
+    if (tri.isPyth) {
+      modeTag.textContent = "ピタゴラス数";
+      modeTag.className = "hf-mode-tag pyth";
+    } else if (tri.mode === "add") {
+      modeTag.textContent = "Leg–Leg 加算型";
+      modeTag.className = "hf-mode-tag";
+    } else {
+      modeTag.textContent = "Leg–Hyp 減算型";
+      modeTag.className = "hf-mode-tag";
+    }
+
+    // Status line — clean Pitch + Triangle: (A:B:C) without verbose chord-length/equation clutter
+    const triCls = tri.isPyth ? "status-tri-pyth" : "status-tri";
+    let activeRatioHtml = `Pitch: <strong>${fmtBigShort(sNum)}/${fmtBigShort(sDen)}</strong> (${hz} Hz / ${cents}¢)`;
+    if (tri.isPyth && selectedPairKey) {
+      const [pStr, qStr] = selectedPairKey.split('/');
+      const pB = BigInt(pStr), qB = BigInt(qStr);
+      const pHz = effFreqFromRatio(pB, qB).toFixed(2);
+      const pC = (1200 * (log2Big(pB) - log2Big(qB))).toFixed(2);
+      activeRatioHtml = `選択比: <strong>${fmtBigShort(pB)}/${fmtBigShort(qB)}</strong> (${pHz} Hz / ${pC}¢)`;
+    }
+    document.getElementById("hfStatus").innerHTML =
+      `${activeRatioHtml} | Triangle: <span class="${triCls}">(${tri.display})</span>`;
+
+    // Algorithmic pitch & interval name for currently sounding ratio
+    const [dispP, dispQ] = (tri.isPyth && selectedPairKey)
+      ? selectedPairKey.split('/').map(BigInt)
+      : [sNum, sDen];
+    const desc = describeRatio(dispP, dispQ);
+    const ivEl = document.getElementById("parentInterval");
+    if (ivEl) ivEl.innerHTML = `<strong>${desc.note}</strong> · ${desc.interval}`;
+
+    // During active Score playback, keep branch cards & mini-canvases live; skip ONLY expensive BFS!
+    const activePlayback = isScorePlaying && !isScorePaused;
+
+    // Build branch pairs via strictly causal 3-rule generator
+    const pairs = generatePairsForNode(tri, sortMode);
+
+    // Selectable ratio pills & Branching Choice Bar
+    const pillsEl = document.getElementById("ratioPills");
+    const choiceBar = document.getElementById("branchChoiceBar");
+    const choiceSourceTri = tri.isPyth ? tri : (pythOrigin ? pythOrigin.tri : null);
+    const activeChoiceKey = tri.isPyth ? selectedPairKey : (pythOrigin ? pythOrigin.pk : null);
+
+    if (choiceSourceTri) {
+      const rList = getPythRatiosAsc(choiceSourceTri);
+      pillsEl.innerHTML =
+        `<button type="button" class="hf-btn ${activeChoiceKey === null ? 'active' : ''}" data-pk="">すべて (6)</button>` +
+        rList.map(it =>
+          `<button type="button" class="hf-btn ${activeChoiceKey === it.pk ? 'active' : ''}" data-pk="${it.pk}">${fmtBigShort(it.p)}/${fmtBigShort(it.q)}</button>`
+        ).join('');
+      pillsEl.querySelectorAll('.hf-btn').forEach(btn => {
+        btn.onclick = () => selectPythRatio(choiceSourceTri, btn.dataset.pk || null, false);
+      });
+
+      const barLabel = tri.isPyth
+        ? `分岐比を選択：`
+        : `比率 ${fmtBigShort(choiceSourceTri.ratioNum)}/${fmtBigShort(choiceSourceTri.ratioDen)} の選択：`;
+      choiceBar.className = "branch-choice-bar show";
+      choiceBar.innerHTML =
+        `<span class="bc-label">${barLabel}</span>` +
+        `<button type="button" class="bc-btn ${activeChoiceKey === null ? 'active' : ''}" data-pk="">すべて<small>(6)</small></button>` +
+        rList.map(it =>
+          `<button type="button" class="bc-btn ${activeChoiceKey === it.pk ? 'active' : ''}" data-pk="${it.pk}">` +
+          `${fmtBigShort(it.p)}/${fmtBigShort(it.q)}` +
+          `${it.name ? `<small>${it.name}</small>` : `<small>${it.side}</small>`}` +
+          `</button>`
+        ).join('');
+      choiceBar.querySelectorAll('.bc-btn').forEach(btn => {
+        btn.onclick = () => selectPythRatio(choiceSourceTri, btn.dataset.pk || null, false);
+      });
+    } else {
+      pillsEl.innerHTML = "";
+      choiceBar.className = "branch-choice-bar";
+      choiceBar.innerHTML = "";
+    }
+
+    // Non-arbitrary Chapter 1 (§4/§6/§7/§9) Rule-Following Route & 1/1 Homecoming Bar
+    // Skip expensive BFS during active Score playback to keep timing rock-solid
+    const attBar = document.getElementById("attractorBar");
+    const att = (isScorePlaying && !isScorePaused) ? null : computeAttractors(tri);
+    const guidedSteps = att ? att.guidedSteps : new Map();
+    if (att) {
+      const headParts = [];
+      if (att.isCollapsing) {
+        const refTag = att.d1 <= 23.46 ? " &lt; ピタゴラスコンマ" : (att.d1 <= 50 ? " &lt; 四分音" : "");
+        headParts.push(`<span class="att-label">収束域 (T=${att.tenney.toFixed(1)} · Δ1/1=${att.d1.toFixed(1)}¢${refTag})</span>`);
+      } else if (att.routes.length) {
+        headParts.push(`<span class="att-label">ピタゴラス到達ルート（R1〜R3を1手ずつ進行）</span>`);
+      } else {
+        headParts.push(`<span class="att-label">着地参考 (§4・§7)</span>`);
+      }
+      if (att.suggestHome) {
+        headParts.push(
+          `<button type="button" class="att-btn home" data-att="HOME">` +
+          `↺ 1/1 へ帰還<small>Δ=${att.d1.toFixed(1)}¢</small></button>`
+        );
+      }
+
+      const routeStepMap = new Map();
+      const routeRows = att.routes.map((r, rIdx) => {
+        const first = r.steps[0];
+        const sKey = `r${rIdx}`;
+        routeStepMap.set(sKey, r);
+        const firstAddLbl = first.op === "add" ? "·加算" : "";
+        const segs = [
+          `<span class="att-route-kind">${r.kind} (${r.steps.length}手)</span>`,
+          `<button type="button" class="att-step-btn" data-step="${sKey}" title="次の一手のみ進める">${first.key}<small>${first.ruleCode}${firstAddLbl}</small></button>`
+        ];
+        for (let i = 1; i < r.steps.length; i++) {
+          const prevStep = r.steps[i - 1];
+          const st = r.steps[i];
+          const addLbl = st.op === "add" ? "·加算" : "";
+          segs.push(`<span class="att-sep">→</span>`);
+          segs.push(`<span class="att-step-tri">${prevStep.tri.display}</span>`);
+          segs.push(`<span class="att-sep">→</span>`);
+          segs.push(`<span class="att-step-mid">${st.key} [${st.ruleCode}${addLbl}]</span>`);
+        }
+        segs.push(`<span class="att-sep">→</span>`);
+        segs.push(`<span class="att-target">(${r.target})</span>`);
+        return `<div class="att-route">${segs.join('')}</div>`;
+      });
+
+      const noteParts = [...att.unreachedNotes];
+      if (att.hypAllowed === false && att.isCollapsing) {
+        noteParts.push(`${fmtBigShort(att.X)}: 斜辺不可(4k+3因子)`);
+      }
+      const routeTargets = new Set(att.routes.map(r => r.target));
+      if (att.nearAny) {
+        const kStr = `${att.nearAny.a}:${att.nearAny.b}:${att.nearAny.c}`;
+        if (!routeTargets.has(kStr)) {
+          noteParts.push(`最近傍格子 ${kStr} (Δθ=${att.nearAny.degErr.toFixed(2)}°)`);
+        }
+      }
+      if (att.nearCore) {
+        const kStr = `${att.nearCore.a}:${att.nearCore.b}:${att.nearCore.c}`;
+        if (!routeTargets.has(kStr)) {
+          noteParts.push(`代表5組 ${kStr} (Δθ=${att.nearCore.degErr.toFixed(2)}°)`);
+        }
+      }
+      if (!att.routes.length && !att.unreachedNotes.length && att.isCollapsing) {
+        noteParts.push(`R1〜R3の短期直路なし（全双対も可）`);
+      }
+
+      attBar.className = `attractor-bar show${att.isCollapsing ? ' converge' : ''}`;
+      attBar.innerHTML = [
+        `<div class="att-head">${headParts.join('')}</div>`,
+        routeRows.length ? `<div class="att-routes">${routeRows.join('')}</div>` : '',
+        noteParts.length ? `<div class="att-notes">${noteParts.map(n => `<span class="att-note">${n}</span>`).join('')}</div>` : ''
+      ].join('');
+
+      attBar.querySelectorAll('.att-btn[data-att="HOME"]').forEach(btn => {
+        btn.onclick = () => pushTriangle(PRESETS[0].tri, true, null);
+      });
+      attBar.querySelectorAll('.att-step-btn').forEach(btn => {
+        btn.onclick = () => {
+          const r = routeStepMap.get(btn.dataset.step);
+          if (!r || !r.steps.length) return;
+          const nextTri = r.steps[0].tri;
+          const rest = r.steps.slice(1);
+          activeGuidedGoal = (rest.length > 0 && !nextTri.isPyth)
+            ? {
+                kind: r.kind.replace(/^追跡中 → /, ''),
+                target: r.target,
+                c: r.c,
+                expectGKey: nextTri.gKey,
+                remaining: rest
+              }
+            : null;
+          pushTriangle(nextTri, true, null, true);
+        };
+      });
+    } else {
+      attBar.className = "attractor-bar";
+      attBar.innerHTML = "";
+    }
+
+    // Center trunk badge
+    const useSingleSubView = !showDualMode && subAsStringLength;
+    const trunk = document.getElementById("trunkBadge");
+    if (tri.isPyth) {
+      trunk.textContent = selectedPairKey
+        ? (subAsStringLength ? `${selectedPairKey}：減算(辺√・主幹) / 加算(斜辺√)` : `${selectedPairKey} ⇄ 逆比 (2分岐)`)
+        : `${tri.display} → ${pairs.map(pr => `${fmtBigShort(pr.p)}/${fmtBigShort(pr.q)}`).slice(0, 3).join(' · ')}`;
+      trunk.className = "trunk-badge pyth";
+    } else if (useSingleSubView) {
+      const sortLbl = sortMode === "tenney" ? "Tenney高さ順" : sortMode === "max" ? "最大整数順" : "R1→R3規則順";
+      trunk.textContent = `[ ${tri.irrText} → ${fmtBigShort(tri.irrSq)} ]  3規則・${pairs.length}候補 (${sortLbl})`;
+      trunk.className = "trunk-badge";
+    } else {
+      trunk.textContent = subAsStringLength
+        ? `[ ${tri.irrText} → ${fmtBigShort(tri.irrSq)} ]  左: 減算(主幹 p/q) · 右: 加算(斜辺√)`
+        : `[ ${tri.irrText} → ${fmtBigShort(tri.irrSq)} ]  左: 減算(実比 q/p) · 右: 加算(実比 p/q)`;
+      trunk.className = "trunk-badge";
+    }
+
+    // Branch cards (restored .bn-sides "(A:B:C)" on every card!)
+    const row = document.getElementById("pairRow");
+    const itemLookup = new Map();
+    const visiblePairs = (tri.isPyth && selectedPairKey) ? pairs.filter(pr => pr.key === selectedPairKey) : pairs;
+
+    if (useSingleSubView && !tri.isPyth) {
+      const isDualRoot = (tri.irrSq !== null && tri.irrSq <= 3n);
+      const cardsHtml = [];
+      let cardCount = 0;
+
+      visiblePairs.forEach((pr) => {
+        const targets = (isDualRoot && pr.subTri && pr.addTri)
+          ? [
+              { t: pr.subTri, tagLbl: "減算・辺√", dir: "sub" },
+              { t: pr.addTri, tagLbl: "加算・斜辺√", dir: "add" }
+            ]
+          : [
+              { t: pr.subTri || pr.addTri, tagLbl: (pr.subTri || pr.addTri).isPyth ? '整数' : '減算', dir: pr.subTri ? "sub" : "add" }
+            ];
+
+        targets.forEach(item => {
+          const t = item.t;
+          const idxKey = cardCount++;
+          itemLookup.set(`s:${idxKey}`, t);
+          const pTxt = `${fmtBigShort(pr.p)}/${fmtBigShort(pr.q)}`;
+          const isLoop = t.gKey === tri.gKey;
+          const tagCls = t.isPyth ? "pyth" : item.dir;
+          const tagTxt = isLoop ? "↺ 同型" : `${pr.ruleCode}${t.isPyth ? '·整数' : `·${item.tagLbl}`}`;
+          const nextTxt = `${pr.tag} · T=${pr.tenney.toFixed(1)}`;
+          const inlineChoices = t.isPyth
+            ? `<div class="bn-choices">${getPythRatiosAsc(t).map(it =>
+                `<button type="button" class="bn-choice-btn" data-pair="s" data-side="${idxKey}" data-pick="${it.pk}">${fmtBigShort(it.p)}/${fmtBigShort(it.q)}</button>`
+              ).join('')}</div>`
+            : '';
+          const guideTargets = guidedSteps.get(`${pr.key}:${item.dir}`);
+          const guideBadge = guideTargets
+            ? `<div class="bn-route-badge">→ ${guideTargets.join(' · ')}</div>`
+            : '';
+
+          cardsHtml.push(`
+            <div class="branch-node ${t.isPyth ? 'is-pyth' : ''} ${isLoop ? 'is-loop' : ''} ${guideTargets ? 'is-guided' : ''}"
+                 data-pair="s" data-side="${idxKey}" role="button" tabindex="0">
+              <div class="bn-head">
+                <span class="bn-ratio${pTxt.length > 9 ? ' long' : ''}">${pTxt}</span>
+                <span class="bn-tag ${tagCls}">${tagTxt}</span>
+              </div>
+              <div class="bn-canvas-wrap"><canvas data-pair="s" data-side="${idxKey}"></canvas></div>
+              <div class="bn-sides">(${t.display})</div>
+              <div class="bn-next ${t.isPyth ? 'pyth' : ''}">${nextTxt}</div>
+              ${guideBadge}
+              ${inlineChoices}
+            </div>
+          `);
+        });
+      });
+      row.innerHTML = cardsHtml.join('');
+    } else {
+      row.innerHTML = visiblePairs.map(pr => {
+        const pTxt = `${fmtBigShort(pr.p)}/${fmtBigShort(pr.q)}`;
+        const qTxt = `${fmtBigShort(pr.q)}/${fmtBigShort(pr.p)}`;
+        const list = [
+          pr.subTri ? {
+            t: pr.subTri,
+            dir: "sub",
+            dirLbl: subAsStringLength ? `弦長${qTxt}` : "減算・辺√",
+            rText: subAsStringLength ? pTxt : qTxt
+          } : null,
+          {
+            t: pr.addTri,
+            dir: "add",
+            dirLbl: subAsStringLength ? "tan·斜辺√" : "加算・斜辺√",
+            rText: pTxt
+          }
+        ].filter(Boolean);
+
+        const cards = [];
+        list.forEach((item, idx) => {
+          const t = item.t;
+          itemLookup.set(`${pr.key}:${idx}`, t);
+          const isLoop = t.gKey === tri.gKey;
+          const tagCls = t.isPyth ? "pyth" : item.dir;
+          const tagTxt = isLoop ? "↺ 同型" : (t.isPyth ? (subAsStringLength ? (item.dir === "sub" ? `整数·${qTxt}` : "整数·加算") : "整数") : item.dirLbl);
+          const nextTxt = t.isPyth
+            ? (isLoop ? "この三角形自身 · 比を選択" : `分岐比をその場で選択`)
+            : `→ [${t.irrText}→${fmtBigShort(t.irrSq)}]`;
+          const inlineChoices = t.isPyth
+            ? `<div class="bn-choices">${getPythRatiosAsc(t).map(it =>
+                `<button type="button" class="bn-choice-btn" data-pair="${pr.key}" data-side="${idx}" data-pick="${it.pk}">${fmtBigShort(it.p)}/${fmtBigShort(it.q)}</button>`
+              ).join('')}</div>`
+            : '';
+          const guideTargets = guidedSteps.get(`${pr.key}:${item.dir}`);
+          const guideBadge = guideTargets
+            ? `<div class="bn-route-badge">→ ${guideTargets.join(' · ')}</div>`
+            : '';
+          cards.push(`
+            <div class="branch-node ${t.isPyth ? 'is-pyth' : ''} ${isLoop ? 'is-loop' : ''} ${guideTargets ? 'is-guided' : ''}"
+                 data-pair="${pr.key}" data-side="${idx}" role="button" tabindex="0">
+              <div class="bn-head">
+                <span class="bn-ratio${item.rText.length > 9 ? ' long' : ''}">${item.rText}</span>
+                <span class="bn-tag ${tagCls}">${tagTxt}</span>
+              </div>
+              <div class="bn-canvas-wrap"><canvas data-pair="${pr.key}" data-side="${idx}"></canvas></div>
+              <div class="bn-sides">(${t.display})</div>
+              <div class="bn-next ${t.isPyth ? 'pyth' : 'sqrt'}">${nextTxt}</div>
+              ${guideBadge}
+              ${inlineChoices}
+            </div>
+          `);
+        });
+
+        const pairHead = subAsStringLength
+          ? (pr.subTri ? `${pTxt} (弦長 ${qTxt})` : pTxt)
+          : `${qTxt} · ${pTxt}`;
+        const ruleInfo = pr.ruleCode === "P" ? pr.tag : `${pr.ruleCode} · T=${pr.tenney.toFixed(1)}`;
+
+        return `
+          <div class="pair-group ${selectedPairKey === pr.key ? 'highlighted' : ''}">
+            <div class="pair-label">
+              <strong>${pairHead}</strong>
+              <span>${ruleInfo}</span>
+            </div>
+            <div class="pair-cards">${cards.join('')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const dpr = window.devicePixelRatio || 1;
+    row.querySelectorAll('canvas[data-pair]').forEach(cv => {
+      const t = itemLookup.get(`${cv.dataset.pair}:${cv.dataset.side}`);
+      if (!t) return;
+      const w = cv.clientWidth || 136;
+      const h = cv.clientHeight || 78;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      const mctx = cv.getContext("2d");
+      mctx.scale(dpr, dpr);
+      drawChapter1Triangle(mctx, w, h, t, Math.asin(t.sinT), null, true);
+    });
+
+    row.querySelectorAll('.bn-choice-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const t = itemLookup.get(`${btn.dataset.pair}:${btn.dataset.side}`);
+        if (!t) return;
+        selectPythRatio(t, btn.dataset.pick, true);
+      });
+    });
+
+    row.querySelectorAll('.branch-node').forEach(el => {
+      const go = () => {
+        const t = itemLookup.get(`${el.dataset.pair}:${el.dataset.side}`);
+        if (!t) return;
+        if (t.gKey === tri.gKey) {
+          playTriangle(t);
+          return;
+        }
+        pushTriangle(t, true, null);
+      };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+  }
+
+  // ==================== Animation Loop ====================
+  function loop() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = mainCanvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      const tw = Math.round(rect.width * dpr);
+      const th = Math.round(rect.height * dpr);
+      if (mainCanvas.width !== tw || mainCanvas.height !== th) {
+        mainCanvas.width = tw;
+        mainCanvas.height = th;
+      }
+      const targetTheta = Math.asin(Math.min(0.9995, Math.max(0.0005, currTri().sinT)));
+      animTheta += (targetTheta - animTheta) * 0.16;
+
+      mainCtx.save();
+      mainCtx.scale(dpr, dpr);
+      drawChapter1Triangle(mainCtx, rect.width, rect.height, currTri(), animTheta, prevTri, false);
+      mainCtx.restore();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // ==================== Song Playback Engine (Fellows in A — 24 bars, 1810 units/bar) ====================
+  const FELLOWS_SCORE = [
+    {"m":1,"names":["A","A","E","C#-","F#-","D","G￬","Bb₁₁"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","33/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":2,"names":["A","A","E","C#-","F#-","D","G￬","F#₅₃"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","53/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":3,"names":["A","A","E","C#-","D","G￬","Bb₁₁","A#-₁₃"],"ratios":["1/1","2/1","3/2","5/4","4/3","7/4","33/32","65/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":4,"names":["A","A","E","C#-","F#-","B-","Bb₁₉","A₃₇"],"ratios":["1/1","2/1","3/2","5/4","5/3","10/9","19/18","37/18"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":5,"names":["D","G￬","Bb₁₁","A#-₁₃","C￬","B₁₃","Db+₁₃","F₁₃"],"ratios":["4/3","7/4","33/32","65/32","7/6","13/12","13/10","13/8"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":6,"names":["F#-","D","C￬","B₁₃","C+","G#-¹¹","D₁₁","G₁₉"],"ratios":["5/3","4/3","7/6","13/12","6/5","20/11","11/8","57/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":7,"names":["A","A","E","C#-","F#-","D","G￬","Bb₁₁"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","33/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":8,"names":["A","A","E","C#-","F#-","D","G￬","F#₅₃"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","53/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":9,"names":["B","G#-","A#₁₇","Bb+","A₃₁","Bb³¹","G#￬","Bbb￪"],"ratios":["9/8","15/8","17/16","16/15","31/16","32/31","63/32","64/63"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":10,"names":["E","C#-","F#-","D","B","G#-","B#-₁₇","A#₁₇"],"ratios":["3/2","5/4","5/3","4/3","9/8","15/8","17/15","17/16"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":11,"names":["A","A","E","C#-","F#-","B-","Bb₁₉","A₃₇"],"ratios":["1/1","2/1","3/2","5/4","5/3","10/9","19/18","37/18"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":12,"names":["C+","B+₁₁","Bb+￬","G#-￪","D￬","Eb+₂₉","D#-²⁹","G₂₉"],"ratios":["6/5","11/10","21/20","40/21","21/16","29/20","40/29","29/16"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":13,"names":["A","A","E","C#-","F#-","D","G￬","Bb₁₁"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","33/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":14,"names":["A","A","E","C#-","F#-","D","G￬","F#₅₃"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","53/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":15,"names":["A","A","E","C#-","D","G￬","Bb₁₁","A#-₁₃"],"ratios":["1/1","2/1","3/2","5/4","4/3","7/4","33/32","65/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":16,"names":["A","A","E","C#-","F#-","B-","Bb₁₉","A₃₇"],"ratios":["1/1","2/1","3/2","5/4","5/3","10/9","19/18","37/18"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":17,"names":["D","G￬","Bb₁₁","A#-₁₃","C￬","B₁₃","Db+₁₃","F₁₃"],"ratios":["4/3","7/4","33/32","65/32","7/6","13/12","13/10","13/8"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":18,"names":["F#-","D","C￬","C#￪","F#￪","A#--","Eb+￬","G#--￪"],"ratios":["5/3","4/3","7/6","9/7","12/7","25/24","7/5","25/14"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":19,"names":["A","A","E","C#-","F#-","D","G￬","Bb₁₁"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","33/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":20,"names":["A","A","E","C#-","F#-","D","G￬","F#₅₃"],"ratios":["1/1","2/1","3/2","5/4","5/3","4/3","7/4","53/32"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":21,"names":["B","G#-","A#₁₇","Bb+","A₃₁","Bb³¹","G#￬","Bbb￪"],"ratios":["9/8","15/8","17/16","16/15","31/16","32/31","63/32","64/63"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":22,"names":["E","F₁₃","B₁₃","Db+₁₃","C+","G₁₁","B+₁₁","A+₆₁"],"ratios":["3/2","13/8","13/12","13/10","12/5","11/6","11/10","61/60"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":23,"names":["C+","B+₁₁","A+₆₁","G₁₁","B¹¹","Ab₂₃","Bb²³","D#₂₃"],"ratios":["6/5","11/10","61/60","11/6","12/11","23/12","48/23","23/16"],"durs":[235,231,224,226,227,232,210,225]},
+    {"m":24,"names":["A","A","E","C#-","D","G+","E#--","A"],"ratios":["1/1","2/1","3/2","5/4","4/3","9/5","25/16","1/1"],"durs":[235,231,224,226,227,232,210,225]}
+  ];
+
+  function toggleScoreDrone(forceState = null) {
+    const nextState = forceState !== null ? forceState : !scoreDroneActive;
+    scoreDroneActive = nextState;
+    const btn = document.getElementById("btnScoreDrone");
+    if (btn) {
+      btn.textContent = scoreDroneActive ? "1/1 ドローン: ON" : "1/1 ドローン: OFF";
+      btn.classList.toggle("active", scoreDroneActive);
+    }
+
+    if (scoreDroneActive) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (!scoreDroneOsc) {
+        scoreDroneOsc = audioCtx.createOscillator();
+        scoreDroneGain = audioCtx.createGain();
+        scoreDroneOsc.type = "sine";
+        scoreDroneOsc.frequency.setValueAtTime(BASE_FREQ, audioCtx.currentTime);
+        scoreDroneGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        scoreDroneGain.gain.linearRampToValueAtTime(0.025, audioCtx.currentTime + 0.4);
+        scoreDroneOsc.connect(scoreDroneGain).connect(audioCtx.destination);
+        scoreDroneOsc.start();
+      }
+    } else if (scoreDroneGain && audioCtx) {
+      scoreDroneGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+      setTimeout(() => {
+        if (scoreDroneOsc) {
+          try { scoreDroneOsc.stop(); } catch (e) {}
+          try { scoreDroneOsc.disconnect(); } catch (e) {}
+          scoreDroneOsc = null;
+          scoreDroneGain = null;
+        }
+      }, 350);
+    }
+  }
+
+  function startScorePlayback() {
+    if (isScorePlaying && !isScorePaused) return;
+    activeGuidedGoal = null;
+    if (isScorePaused) {
+      isScorePaused = false;
+      scoreNextTime = performance.now();
+      const tTag = document.getElementById("scoreStatusTag");
+      if (tTag) { tTag.textContent = "再生中"; tTag.className = "hf-mode-tag pyth"; }
+      const pBtn = document.getElementById("btnScoreStart");
+      if (pBtn) pBtn.textContent = "⏸ 一時停止";
+      const tk = document.getElementById("scoreTicker");
+      if (tk) tk.classList.add("show");
+      scheduleNextScoreStep();
+      return;
+    }
+
+    isScorePlaying = true;
+    isScorePaused = false;
+    scoreBarIdx = 0;
+    scoreNoteIdx = 0;
+    scoreNextTime = performance.now();
+    history = [PRESETS[0].tri];
+
+    const panel = document.getElementById("scorePlayPanel");
+    if (panel) panel.classList.add("show");
+    const tTag = document.getElementById("scoreStatusTag");
+    if (tTag) { tTag.textContent = "再生中"; tTag.className = "hf-mode-tag pyth"; }
+    const pBtn = document.getElementById("btnScoreStart");
+    if (pBtn) pBtn.textContent = "⏸ 一時停止";
+    const tk = document.getElementById("scoreTicker");
+    if (tk) tk.classList.add("show");
+
+    scheduleNextScoreStep();
+  }
+
+  function pauseScorePlayback() {
+    if (!isScorePlaying || isScorePaused) return;
+    isScorePaused = true;
+    if (scoreTimer) { clearTimeout(scoreTimer); scoreTimer = null; }
+    const tTag = document.getElementById("scoreStatusTag");
+    if (tTag) { tTag.textContent = "一時停止"; tTag.className = "hf-mode-tag"; }
+    const pBtn = document.getElementById("btnScoreStart");
+    if (pBtn) pBtn.textContent = "▶ 再開";
+    updateUI();
+  }
+
+  function stopScorePlayback() {
+    const wasActive = isScorePlaying || isScorePaused;
+    isScorePlaying = false;
+    isScorePaused = false;
+    if (scoreTimer) { clearTimeout(scoreTimer); scoreTimer = null; }
+    const tTag = document.getElementById("scoreStatusTag");
+    if (tTag) { tTag.textContent = "待機中"; tTag.className = "hf-mode-tag pyth"; }
+    const pBtn = document.getElementById("btnScoreStart");
+    if (pBtn) pBtn.textContent = "▶ 開始";
+    const tk = document.getElementById("scoreTicker");
+    if (tk) tk.classList.remove("show");
+    if (scoreDroneActive) toggleScoreDrone(false);
+    if (wasActive) updateUI();
+  }
+
+  function scheduleNextScoreStep() {
+    if (!isScorePlaying || isScorePaused) return;
+    if (scoreBarIdx >= FELLOWS_SCORE.length) {
+      stopScorePlayback();
+      const tTag = document.getElementById("scoreStatusTag");
+      if (tTag) tTag.textContent = "演奏完了";
+      return;
+    }
+
+    const mData = FELLOWS_SCORE[scoreBarIdx];
+    const rStr = mData.ratios[scoreNoteIdx];
+    const nName = mData.names[scoreNoteIdx];
+    const units = mData.durs[scoreNoteIdx];
+
+    const [pStr, qStr] = rStr.split('/');
+    const pB = BigInt(pStr), qB = BigInt(qStr);
+    const { subTri, addTri } = pairToTwoTriangles(pB, qB);
+    const targetTri = subTri || addTri;
+
+    pushTriangle(targetTri, false, targetTri.isPyth ? rStr : null, false);
+    playKalimba(pB, qB);
+
+    const speedSel = document.getElementById("selScoreSpeed");
+    const speed = speedSel ? parseFloat(speedSel.value) : 1.0;
+    const stepMs = Math.max(100, units * 1.7 * (1.0 / speed));
+    const hzVal = effFreqFromRatio(pB, qB).toFixed(2);
+    const bpmVal = (60000.0 / stepMs).toFixed(1);
+
+    document.getElementById("tkBarNum").textContent = `${mData.m} / ${FELLOWS_SCORE.length}`;
+    document.getElementById("tkNoteNum").textContent = `${scoreNoteIdx + 1} / ${mData.ratios.length}`;
+    document.getElementById("tkNoteName").textContent = `${nName} (${rStr})`;
+    document.getElementById("tkHz").textContent = `${hzVal} Hz`;
+    document.getElementById("tkDur").textContent = `${units} units (${stepMs.toFixed(0)} ms)`;
+    document.getElementById("tkBpm").textContent = `${bpmVal} BPM`;
+
+    scoreNoteIdx++;
+    if (scoreNoteIdx >= mData.ratios.length) {
+      scoreNoteIdx = 0;
+      scoreBarIdx++;
+    }
+    const now = performance.now();
+    scoreNextTime += stepMs;
+    if (scoreNextTime < now - stepMs) scoreNextTime = now + stepMs;
+    const delay = Math.max(20, scoreNextTime - now);
+    scoreTimer = setTimeout(scheduleNextScoreStep, delay);
+  }
+
+  // ==================== Controls & Modals ====================
+  const btnTheme = document.getElementById("btnTheme");
+  function syncThemeBtn() {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    btnTheme.textContent = isLight ? "Dark" : "Light";
+  }
+  btnTheme.onclick = () => {
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    document.documentElement.setAttribute("data-theme", isLight ? "dark" : "light");
+    syncThemeBtn();
+  };
+  syncThemeBtn();
+
+  mainCanvas.addEventListener("click", () => playTriangle(currTri()));
+
+  document.getElementById("btnGuide").onclick = () => {
+    const sec = document.getElementById("guideSection");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+  };
+
+  document.getElementById("btnFreq").onclick = () => {
+    document.getElementById("inpBaseFreq").value = BASE_FREQ.toString();
+    document.getElementById("freqModal").classList.add("open");
+  };
+  document.getElementById("btnCloseFreq").onclick = () => {
+    document.getElementById("freqModal").classList.remove("open");
+  };
+  document.getElementById("freqModal").onclick = (e) => {
+    if (e.target.id === "freqModal") e.currentTarget.classList.remove("open");
+  };
+  document.querySelectorAll('.freq-preset-btn').forEach(btn => {
+    btn.onclick = () => {
+      setBaseFreq(btn.dataset.freq);
+      document.getElementById("freqModal").classList.remove("open");
+    };
+  });
+  document.getElementById("btnApplyFreq").onclick = () => {
+    const val = document.getElementById("inpBaseFreq").value;
+    if (val) setBaseFreq(val);
+    document.getElementById("freqModal").classList.remove("open");
+  };
+
+  const btnScorePlay = document.getElementById("btnScorePlay");
+  btnScorePlay.onclick = () => {
+    const panel = document.getElementById("scorePlayPanel");
+    const opening = !panel.classList.contains("show");
+    panel.classList.toggle("show", opening);
+    btnScorePlay.classList.toggle("active", opening);
+    if (!opening && (isScorePlaying || isScorePaused)) stopScorePlayback();
+  };
+  document.getElementById("btnScoreStart").onclick = () => {
+    if (isScorePlaying && !isScorePaused) pauseScorePlayback();
+    else startScorePlayback();
+  };
+  document.getElementById("btnScoreStop").onclick = () => {
+    stopScorePlayback();
+    document.getElementById("scorePlayPanel").classList.remove("show");
+    btnScorePlay.classList.remove("active");
+  };
+  document.getElementById("btnScoreDrone").onclick = () => toggleScoreDrone();
+  document.getElementById("selScoreSpeed").onchange = () => {
+    if (isScorePlaying && !isScorePaused) {
+      if (scoreTimer) clearTimeout(scoreTimer);
+      scoreNextTime = performance.now();
+      scheduleNextScoreStep();
+    }
+  };
+
+  document.getElementById("btnBack").onclick = () => {
+    if (history.length > 1) jumpToHistory(history.length - 2);
+  };
+  document.getElementById("btnHome").onclick = () => {
+    startFromPreset(PRESETS[0].tri);
+  };
+  document.getElementById("selPythQuick").onchange = (e) => {
+    const val = e.target.value;
+    if (!val) return;
+    const parts = val.split(':').map(Number);
+    if (parts.length === 3 && parts.every(n => Number.isFinite(n) && n > 0)) {
+      startFromPreset(makePythTriFromSides(parts[0], parts[1], parts[2]));
+    }
+    e.target.value = "";
+  };
+
+  document.getElementById("btnOctMode").onclick = (e) => {
+    foldOctave = !foldOctave;
+    e.currentTarget.textContent = foldOctave ? "1oct内" : "実音";
+    e.currentTarget.classList.toggle("active", foldOctave);
+    updateUI();
+  };
+  document.getElementById("btnSubMode").onclick = (e) => {
+    subAsStringLength = !subAsStringLength;
+    e.currentTarget.textContent = subAsStringLength ? "音程: 倍音列" : "音程: 実比";
+    e.currentTarget.classList.toggle("active", subAsStringLength);
+    updateUI();
+  };
+  document.getElementById("selSort").onchange = (e) => {
+    sortMode = e.target.value;
+    updateUI();
+  };
+  document.getElementById("btnTreeMode").onclick = (e) => {
+    showDualMode = !showDualMode;
+    e.currentTarget.textContent = showDualMode ? "全双対（減算＋加算）" : "減算優先（3規則）";
+    e.currentTarget.classList.toggle("active", !showDualMode);
+    updateUI();
+  };
+
+  // Preset Modal
+  const pGrid = document.getElementById("presetGrid");
+  pGrid.innerHTML = PRESETS.map((p, i) => `
+    <button type="button" class="p-btn" data-pi="${i}">
+      <div class="r">${p.label}</div>
+      <div class="s">(${p.tri.display})</div>
+    </button>
+  `).join('');
+  pGrid.querySelectorAll('.p-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.getElementById("indexModal").classList.remove("open");
+      startFromPreset(PRESETS[Number(btn.dataset.pi)].tri);
+    };
+  });
+
+  document.getElementById("btnJumpSub").onclick = () => {
+    const p = BigInt(Math.max(1, parseInt(document.getElementById("jumpP").value, 10) || 1));
+    const q = BigInt(Math.max(1, parseInt(document.getElementById("jumpQ").value, 10) || 1));
+    if (p === q) return;
+    const { subTri } = pairToTwoTriangles(p, q);
+    if (subTri) {
+      document.getElementById("indexModal").classList.remove("open");
+      startFromPreset(subTri);
+    }
+  };
+  document.getElementById("btnJumpAdd").onclick = () => {
+    const p = BigInt(Math.max(1, parseInt(document.getElementById("jumpP").value, 10) || 1));
+    const q = BigInt(Math.max(1, parseInt(document.getElementById("jumpQ").value, 10) || 1));
+    const { addTri } = pairToTwoTriangles(p, q);
+    document.getElementById("indexModal").classList.remove("open");
+    startFromPreset(addTri);
+  };
+  document.getElementById("btnIndex").onclick = () => {
+    document.getElementById("indexModal").classList.add("open");
+  };
+  document.getElementById("btnCloseIndex").onclick = () => {
+    document.getElementById("indexModal").classList.remove("open");
+  };
+  document.getElementById("indexModal").onclick = (e) => {
+    if (e.target.id === "indexModal") e.currentTarget.classList.remove("open");
+  };
+
+  updateUI();
+  requestAnimationFrame(loop);
+
+  // KaTeX auto-render (matches chapter1.html / ja/chapter1.html)
+  function initKatex() {
+    const k1 = document.createElement("script");
+    k1.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
+    k1.onload = () => {
+      const k2 = document.createElement("script");
+      k2.src = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";
+      k2.onload = () => {
+        if (typeof renderMathInElement !== "function") return;
+        const targets = [
+          document.querySelector(".title-legend"),
+          document.getElementById("guideSection"),
+          document.getElementById("addendumSection")
+        ].filter(Boolean);
+        targets.forEach(el => {
+          try {
+            renderMathInElement(el, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {}
+        });
+      };
+      document.head.appendChild(k2);
+    };
+    document.head.appendChild(k1);
+  }
+  initKatex();
+})();
+</script>
+</body>
+</html>
